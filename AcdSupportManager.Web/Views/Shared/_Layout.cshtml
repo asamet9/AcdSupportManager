@@ -63,10 +63,10 @@
                                 <div class="role-text">@User.FindFirst(System.Security.Claims.ClaimTypes.Role)?.Value Role</div>
                             </div>
                             <hr class="dropdown-divider">
-                            <a class="dropdown-item" href="#">
+                            <a class="dropdown-item" href="@Url.Action("Index", "Profile")">
                                 <i class="fas fa-user"></i>Profile
                             </a>
-                            <a class="dropdown-item" href="#">
+                            <a class="dropdown-item" href="@Url.Action("Settings", "Profile")">
                                 <i class="fas fa-cog"></i>Settings
                             </a>
                             <hr class="dropdown-divider">
@@ -119,7 +119,14 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/js/toastr.min.js"></script>
     <!-- Flatpickr JS -->
     <script src="~/lib/flatpickr/flatpickr.min.js"></script>
+    <!-- Theme Management -->
+    <script src="~/js/theme.js" asp-append-version="true"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
+    
+    <script>
+        // Set user authentication status for theme.js
+        const userAuthenticated = @(User.Identity?.IsAuthenticated == true ? "true" : "false");
+    </script>
     @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html> 

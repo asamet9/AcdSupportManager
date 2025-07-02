@@ -10,4 +10,5 @@ public class User
     public DateTime CreatedAt { get; set; }
     public bool IsActive { get; set; }
     public string Role { get; set; } = string.Empty;
+    public string Theme { get; set; } = "default";
 } 

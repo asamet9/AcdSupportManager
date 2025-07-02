@@ -504,4 +504,10 @@
         justify-content: center;
         padding: var(--space-3) var(--space-4);
     }
+}
+
+/* User dropdown username color fix for dark backgrounds */
+:root .user-dropdown .user-name,
+[data-theme="dark"] .user-dropdown .user-name {
+    color: #fff !important;
 } 

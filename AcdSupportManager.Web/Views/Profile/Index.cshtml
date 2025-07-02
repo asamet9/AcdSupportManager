@@ -1,0 +1,555 @@
+@model AcdSupportManager.Business.DTOs.ProfileDto
+@{
+    ViewData["Title"] = "Profile";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container-fluid">
+    <div class="page-header">
+        <div class="page-header-content">
+            <div class="page-title">
+                <h1><i class="fas fa-user text-primary"></i> My Profile</h1>
+                <p class="page-subtitle">View and manage your account information</p>
+            </div>
+            <div class="page-actions">
+                <a asp-action="Settings" class="btn btn-outline-primary">
+                    <i class="fas fa-cog"></i> Settings
+                </a>
+            </div>
+        </div>
+    </div>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            <i class="fas fa-check-circle"></i> @TempData["SuccessMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            <i class="fas fa-exclamation-circle"></i> @TempData["ErrorMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    <div class="row">
+        <!-- Profile Card -->
+        <div class="col-xl-4 col-lg-5">
+            <div class="profile-card">
+                <div class="profile-header">
+                    <div class="profile-avatar">
+                        @Model.FullName.Substring(0, 1).ToUpper()
+                    </div>
+                    <div class="profile-info">
+                        <h3 class="profile-name">@Model.FullName</h3>
+                        <p class="profile-username">@@@Model.UserName</p>
+                        <div class="profile-role">
+                            @if (Model.Role == "Admin")
+                            {
+                                <span class="badge bg-danger">
+                                    <i class="fas fa-crown"></i> Administrator
+                                </span>
+                            }
+                            else if (Model.Role == "Developer")
+                            {
+                                <span class="badge bg-warning">
+                                    <i class="fas fa-code"></i> Developer
+                                </span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-secondary">
+                                    <i class="fas fa-user"></i> User
+                                </span>
+                            }
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="profile-details">
+                    <div class="detail-item">
+                        <div class="detail-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="detail-content">
+                            <label>Email Address</label>
+                            <span>@Model.Email</span>
+                        </div>
+                    </div>
+                    
+                    <div class="detail-item">
+                        <div class="detail-icon">
+                            <i class="fas fa-calendar"></i>
+                        </div>
+                        <div class="detail-content">
+                            <label>Member Since</label>
+                            <span>@Model.CreatedAt.ToString("MMMM dd, yyyy")</span>
+                        </div>
+                    </div>
+                    
+                    <div class="detail-item">
+                        <div class="detail-icon">
+                            <i class="fas fa-palette"></i>
+                        </div>
+                        <div class="detail-content">
+                            <label>Current Theme</label>
+                            <span class="theme-indicator theme-@Model.Theme">
+                                @(Model.Theme.Substring(0, 1).ToUpper() + Model.Theme.Substring(1))
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="profile-actions">
+                    <a asp-action="Settings" class="btn btn-primary btn-block">
+                        <i class="fas fa-cog"></i> Account Settings
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Statistics and Activity -->
+        <div class="col-xl-8 col-lg-7">
+            <!-- Activity Statistics -->
+            <div class="row mb-4">
+                <div class="col-md-6">
+                    <div class="stats-card stats-primary">
+                        <div class="stats-icon">
+                            <i class="fas fa-upload"></i>
+                        </div>
+                        <div class="stats-content">
+                            <h3>@Model.TotalUploads</h3>
+                            <p>Files Uploaded</p>
+                            <small class="text-muted">Total files you've uploaded to the system</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="stats-card stats-info">
+                        <div class="stats-icon">
+                            <i class="fas fa-database"></i>
+                        </div>
+                        <div class="stats-content">
+                            <h3>@((Model.TotalUploadSize / (1024.0 * 1024.0)).ToString("F1")) MB</h3>
+                            <p>Total Upload Size</p>
+                            <small class="text-muted">Combined size of all your uploads</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Account Information -->
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h5 class="card-title mb-0">
+                        <i class="fas fa-info-circle text-primary"></i> Account Information
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="info-group">
+                                <h6>Personal Details</h6>
+                                <div class="info-item">
+                                    <strong>Full Name:</strong>
+                                    <span>@Model.FullName</span>
+                                </div>
+                                <div class="info-item">
+                                    <strong>Username:</strong>
+                                    <span>@Model.UserName</span>
+                                </div>
+                                <div class="info-item">
+                                    <strong>Email:</strong>
+                                    <span>@Model.Email</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="info-group">
+                                <h6>Account Status</h6>
+                                <div class="info-item">
+                                    <strong>Role:</strong>
+                                    <span class="role-badge role-@Model.Role.ToLower()">@Model.Role</span>
+                                </div>
+                                <div class="info-item">
+                                    <strong>Account Created:</strong>
+                                    <span>@Model.CreatedAt.ToString("MMM dd, yyyy")</span>
+                                </div>
+                                <div class="info-item">
+                                    <strong>Days Active:</strong>
+                                    <span>@((DateTime.Now - Model.CreatedAt).Days) days</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Recent Activity -->
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="card-title mb-0">
+                        <i class="fas fa-clock text-primary"></i> Quick Actions
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="quick-actions">
+                        @if (User.IsInRole("Developer") || User.IsInRole("Admin"))
+                        {
+                            <a href="@Url.Action("Index", "Projects")" class="quick-action-item">
+                                <div class="action-icon bg-primary">
+                                    <i class="fas fa-folder-open"></i>
+                                </div>
+                                <div class="action-content">
+                                    <h6>View Projects</h6>
+                                    <p>Browse and manage deployment projects</p>
+                                </div>
+                            </a>
+                            
+                            <a href="@Url.Action("Upload", "Deployment")" class="quick-action-item">
+                                <div class="action-icon bg-success">
+                                    <i class="fas fa-upload"></i>
+                                </div>
+                                <div class="action-content">
+                                    <h6>Upload Files</h6>
+                                    <p>Upload new deployment files</p>
+                                </div>
+                            </a>
+                        }
+                        
+                        <a href="@Url.Action("Settings", "Profile")" class="quick-action-item">
+                            <div class="action-icon bg-warning">
+                                <i class="fas fa-cog"></i>
+                            </div>
+                            <div class="action-content">
+                                <h6>Account Settings</h6>
+                                <p>Update preferences and change password</p>
+                            </div>
+                        </a>
+                        
+                        @if (User.IsInRole("Admin"))
+                        {
+                            <a href="@Url.Action("Index", "Users")" class="quick-action-item">
+                                <div class="action-icon bg-danger">
+                                    <i class="fas fa-users"></i>
+                                </div>
+                                <div class="action-content">
+                                    <h6>User Management</h6>
+                                    <p>Manage system users and permissions</p>
+                                </div>
+                            </a>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <style>
+        .page-header {
+            margin-bottom: 2rem;
+        }
+        
+        .page-header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        
+        .page-title h1 {
+            font-size: 1.875rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+        
+        .page-subtitle {
+            color: var(--text-secondary);
+            margin: 0;
+        }
+
+        .profile-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 1rem;
+            overflow: hidden;
+            margin-bottom: 2rem;
+        }
+
+        .profile-header {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-hover) 100%);
+            padding: 2rem;
+            text-align: center;
+            color: white;
+        }
+
+        .profile-avatar {
+            width: 5rem;
+            height: 5rem;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: 700;
+            margin: 0 auto 1rem;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .profile-name {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .profile-username {
+            opacity: 0.9;
+            margin-bottom: 1rem;
+        }
+
+        .profile-details {
+            padding: 1.5rem;
+        }
+
+        .detail-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .detail-item:last-child {
+            border-bottom: none;
+        }
+
+        .detail-icon {
+            width: 2.5rem;
+            height: 2.5rem;
+            border-radius: 0.5rem;
+            background: rgba(var(--primary-color), 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-color);
+        }
+
+        .detail-content {
+            flex: 1;
+        }
+
+        .detail-content label {
+            display: block;
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.25rem;
+        }
+
+        .detail-content span {
+            color: var(--text-primary);
+            font-weight: 500;
+        }
+
+        .profile-actions {
+            padding: 1.5rem;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .btn-block {
+            width: 100%;
+        }
+
+        .stats-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            transition: all 0.3s ease;
+            margin-bottom: 1rem;
+        }
+
+        .stats-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--box-shadow-lg);
+        }
+
+        .stats-icon {
+            width: 3rem;
+            height: 3rem;
+            border-radius: 0.75rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+        }
+
+        .stats-primary .stats-icon {
+            background: rgba(99, 102, 241, 0.1);
+            color: var(--primary-color);
+        }
+
+        .stats-info .stats-icon {
+            background: rgba(59, 130, 246, 0.1);
+            color: var(--info-color);
+        }
+
+        .stats-content h3 {
+            font-size: 1.875rem;
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+            color: var(--text-primary);
+        }
+
+        .stats-content p {
+            color: var(--text-primary);
+            margin-bottom: 0.25rem;
+            font-weight: 500;
+        }
+
+        .stats-content small {
+            font-size: 0.75rem;
+        }
+
+        .info-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .info-group h6 {
+            color: var(--text-primary);
+            font-weight: 600;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        .info-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .info-item:last-child {
+            border-bottom: none;
+        }
+
+        .info-item strong {
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        .role-badge {
+            padding: 0.25rem 0.75rem;
+            border-radius: 0.375rem;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .role-admin {
+            background: rgba(220, 53, 69, 0.1);
+            color: var(--danger-color);
+        }
+
+        .role-developer {
+            background: rgba(253, 126, 20, 0.1);
+            color: var(--warning-color);
+        }
+
+        .role-user {
+            background: rgba(108, 117, 125, 0.1);
+            color: var(--secondary-color);
+        }
+
+        .quick-actions {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .quick-action-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            border: 1px solid var(--border-color);
+            border-radius: 0.5rem;
+            text-decoration: none;
+            color: var(--text-primary);
+            transition: all 0.3s ease;
+        }
+
+        .quick-action-item:hover {
+            border-color: var(--primary-color);
+            background: rgba(var(--primary-color), 0.05);
+            transform: translateX(0.25rem);
+            color: var(--text-primary);
+        }
+
+        .action-icon {
+            width: 3rem;
+            height: 3rem;
+            border-radius: 0.75rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.25rem;
+        }
+
+        .action-content h6 {
+            margin-bottom: 0.25rem;
+            font-weight: 600;
+        }
+
+        .action-content p {
+            margin: 0;
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+        }
+
+        .theme-indicator {
+            padding: 0.25rem 0.5rem;
+            border-radius: 0.375rem;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .theme-default {
+            background: rgba(99, 102, 241, 0.1);
+            color: var(--primary-color);
+        }
+
+        .theme-dark {
+            background: rgba(55, 65, 81, 0.1);
+            color: #374151;
+        }
+
+        .theme-colorful {
+            background: rgba(251, 113, 133, 0.1);
+            color: #f43f5e;
+        }
+
+        @@media (max-width: 768px) {
+            .stats-card {
+                text-align: center;
+                flex-direction: column;
+            }
+            
+            .stats-icon {
+                margin: 0 auto;
+            }
+        }
+    </style>
+} 
