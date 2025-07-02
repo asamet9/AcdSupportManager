@@ -1,0 +1,487 @@
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<!-- Main Dashboard Container -->
+<div class="dashboard-container">
+    <!-- Dashboard Cards -->
+    <div class="dashboard-cards">
+        <!-- Projects Card - Herkese gösterilir -->
+        <div class="dashboard-card">
+            <div class="card-header">
+                <div class="card-icon projects">
+                    <i class="fas fa-folder-open"></i>
+                </div>
+                <h3 class="card-title">Projects</h3>
+            </div>
+            <p class="card-description">Manage your deployment files, upload new versions, and organize your project resources efficiently.</p>
+            <div class="card-actions">
+                <a href="@Url.Action("Index", "Projects")" class="btn btn-outline">
+                    <i class="fas fa-eye"></i>
+                    View All
+                </a>
+                @if (User.IsInRole("Developer") || User.IsInRole("Admin"))
+                {
+                    <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#uploadModal">
+                        <i class="fas fa-upload"></i>
+                        Upload Files
+                    </button>
+                }
+                else if (User.Identity!.IsAuthenticated)
+                {
+                    <button type="button" class="btn btn-outline" disabled title="Upload permission required">
+                        <i class="fas fa-lock"></i>
+                        Upload Files
+                    </button>
+                }
+                else
+                {
+                    <a href="@Url.Action("Login", "Account")" class="btn btn-outline">
+                        <i class="fas fa-sign-in-alt"></i>
+                        Login to Upload
+                    </a>
+                }
+            </div>
+            @if (User.IsInRole("Admin"))
+            {
+                <div class="role-badge admin">
+                    ADMIN ACCESS: FULL PROJECT MANAGEMENT CAPABILITIES
+                </div>
+            }
+            else if (User.IsInRole("Developer"))
+            {
+                <div class="role-badge developer">
+                    DEVELOPER ACCESS: UPLOAD AND MANAGE FILES
+                </div>
+            }
+            else if (User.Identity!.IsAuthenticated)
+            {
+                <div class="role-badge user">
+                    USER ACCESS: VIEW ONLY
+                </div>
+            }
+        </div>
+
+        <!-- Notifications Card -->
+        <div class="dashboard-card">
+            <div class="card-header">
+                <div class="card-icon notifications">
+                    <i class="fas fa-bell"></i>
+                </div>
+                <h3 class="card-title">Notifications</h3>
+            </div>
+            <p class="card-description">Stay informed with real-time updates about new deployments, system changes, and important announcements.</p>
+            <div class="card-actions">
+                <button type="button" class="btn btn-primary">
+                    <i class="fas fa-bell"></i>
+                    View Notifications
+                </button>
+                <button type="button" class="btn btn-outline">
+                    <i class="fas fa-cog"></i>
+                    Settings
+                </button>
+            </div>
+            <div class="card-meta">
+                <small class="status-indicator">
+                    <i class="fas fa-circle text-success"></i>
+                    Last updated: Just now
+                </small>
+            </div>
+        </div>
+    </div>
+</div>
+
+@if (User.IsInRole("Developer") || User.IsInRole("Admin"))
+{
+    <!-- Upload Modal -->
+    <div class="modal fade" id="uploadModal" tabindex="-1" aria-labelledby="uploadModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="uploadModalLabel">
+                        <i class="fas fa-upload"></i>
+                        Upload Deployment Files
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <form id="uploadForm" enctype="multipart/form-data">
+                    <div class="modal-body">
+                        @Html.AntiForgeryToken()
+                        
+                        <div class="form-group mb-3">
+                            <label for="projectSelect" class="form-label">Select Project</label>
+                            <select id="projectSelect" name="ProjectId" class="form-select" required>
+                                <option value="">Choose a project...</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label for="notesInput" class="form-label">Notes (Optional)</label>
+                            <textarea id="notesInput" name="Notes" class="form-control" rows="3" 
+                                      placeholder="Release notes, changes, etc."></textarea>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label class="form-label">Select Files</label>
+                            <div class="upload-area" id="uploadArea">
+                                <div class="upload-content">
+                                    <i class="fas fa-cloud-upload-alt upload-icon"></i>
+                                    <h4>Drag & Drop Files Here</h4>
+                                    <p>or click to browse files/folders</p>
+                                    <input type="file" id="fileInput" name="File" multiple style="display: none;">
+                                </div>
+                            </div>
+                            <div class="upload-options">
+                                <button type="button" class="btn btn-sm btn-outline" onclick="selectFiles()">
+                                    <i class="fas fa-file"></i> Select Files
+                                </button>
+                                <button type="button" class="btn btn-sm btn-outline" onclick="selectFolder()">
+                                    <i class="fas fa-folder"></i> Select Folder
+                                </button>
+                            </div>
+                            <div id="filePreview" class="file-preview"></div>
+                        </div>
+
+                        <div id="uploadProgress" class="upload-progress" style="display: none;">
+                            <div class="progress">
+                                <div class="progress-bar" role="progressbar" style="width: 0%"></div>
+                            </div>
+                            <span class="progress-text">Uploading...</span>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                        <button type="submit" id="uploadBtn" class="btn btn-primary">
+                            <i class="fas fa-upload"></i>
+                            Upload Files
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+}
+
+@section Scripts {
+    <script>
+        let selectedFiles = [];
+
+        document.addEventListener('DOMContentLoaded', function() {
+            loadProjects();
+            initializeUpload();
+        });
+
+        function selectFiles() {
+            const fileInput = document.getElementById('fileInput');
+            fileInput.removeAttribute('webkitdirectory');
+            fileInput.setAttribute('multiple', 'multiple');
+            fileInput.click();
+        }
+
+        function selectFolder() {
+            const fileInput = document.getElementById('fileInput');
+            fileInput.setAttribute('webkitdirectory', 'webkitdirectory');
+            fileInput.removeAttribute('multiple');
+            fileInput.click();
+        }
+
+        function loadProjects() {
+            // Only load projects if user has required role
+            @if (User.IsInRole("Developer") || User.IsInRole("Admin"))
+            {
+                <text>
+                fetch('/Projects/GetActiveProjects')
+                    .then(response => {
+                        if (!response.ok) {
+                            if (response.status === 403 || response.status === 401) {
+                                console.log('User not authorized to load projects');
+                                return [];
+                            }
+                            throw new Error(`HTTP error! status: ${response.status}`);
+                        }
+                        return response.json();
+                    })
+                    .then(projects => {
+                        const projectSelect = document.getElementById('projectSelect');
+                        if (projectSelect) {
+                            projectSelect.innerHTML = '<option value="">Choose a project...</option>';
+                            
+                            if (Array.isArray(projects)) {
+                                projects.forEach(project => {
+                                    const option = document.createElement('option');
+                                    option.value = project.id;
+                                    option.textContent = project.name;
+                                    projectSelect.appendChild(option);
+                                });
+                            }
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Failed to load projects:', error);
+                        const projectSelect = document.getElementById('projectSelect');
+                        if (projectSelect) {
+                            projectSelect.innerHTML = '<option value="">Failed to load projects</option>';
+                        }
+                    });
+                </text>
+            }
+            else
+            {
+                <text>
+                console.log('User does not have permission to load projects');
+                </text>
+            }
+        }
+
+        function initializeUpload() {
+            const uploadArea = document.getElementById('uploadArea');
+            const fileInput = document.getElementById('fileInput');
+
+            if (!uploadArea || !fileInput) return;
+
+            // Click to upload
+            uploadArea.addEventListener('click', () => {
+                fileInput.click();
+            });
+
+            // Drag and drop
+            uploadArea.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                uploadArea.classList.add('drag-over');
+            });
+
+            uploadArea.addEventListener('dragleave', () => {
+                uploadArea.classList.remove('drag-over');
+            });
+
+            uploadArea.addEventListener('drop', (e) => {
+                e.preventDefault();
+                uploadArea.classList.remove('drag-over');
+                handleFiles(e.dataTransfer.files);
+            });
+
+            // File input change
+            fileInput.addEventListener('change', (e) => {
+                handleFiles(e.target.files);
+            });
+
+            // Form submit
+            document.getElementById('uploadForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                uploadFiles();
+            });
+        }
+
+        function handleFiles(files) {
+            selectedFiles = Array.from(files);
+            displayFilePreview();
+        }
+
+        function displayFilePreview() {
+            const preview = document.getElementById('filePreview');
+            if (!preview) return;
+
+            if (selectedFiles.length === 0) {
+                preview.innerHTML = '';
+                preview.style.display = 'none';
+                return;
+            }
+
+            preview.style.display = 'block';
+            preview.innerHTML = '<div class="file-list"></div>';
+            const fileList = preview.querySelector('.file-list');
+
+            selectedFiles.forEach((file, index) => {
+                const fileItem = document.createElement('div');
+                fileItem.className = 'file-item';
+                fileItem.innerHTML = `
+                    <div class="file-info">
+                        <i class="fas fa-file file-icon"></i>
+                        <div class="file-details">
+                            <div class="file-name">${file.name}</div>
+                            <div class="file-size">${formatFileSize(file.size)}</div>
+                        </div>
+                    </div>
+                    <button type="button" class="btn btn-sm btn-danger" onclick="removeFile(${index})">
+                        <i class="fas fa-times"></i>
+                    </button>
+                `;
+                fileList.appendChild(fileItem);
+            });
+        }
+
+        function removeFile(index) {
+            selectedFiles.splice(index, 1);
+            displayFilePreview();
+
+            // Update file input
+            const fileInput = document.getElementById('fileInput');
+            const dt = new DataTransfer();
+            selectedFiles.forEach(file => dt.items.add(file));
+            fileInput.files = dt.files;
+        }
+
+        function formatFileSize(bytes) {
+            if (bytes === 0) return '0 Bytes';
+            const k = 1024;
+            const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+            const i = Math.floor(Math.log(bytes) / Math.log(k));
+            return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+        }
+
+        async function uploadFiles() {
+            const projectId = document.getElementById('projectSelect').value;
+            const notes = document.getElementById('notesInput').value;
+
+            if (!projectId) {
+                alert('Please select a project.');
+                return;
+            }
+
+            if (selectedFiles.length === 0) {
+                alert('Please select at least one file.');
+                return;
+            }
+
+            const uploadBtn = document.getElementById('uploadBtn');
+            const progress = document.getElementById('uploadProgress');
+            const progressBar = progress.querySelector('.progress-bar');
+            const progressText = progress.querySelector('.progress-text');
+
+            uploadBtn.disabled = true;
+            progress.style.display = 'block';
+
+            let completed = 0;
+            const total = selectedFiles.length;
+
+            for (let i = 0; i < selectedFiles.length; i++) {
+                const file = selectedFiles[i];
+                const formData = new FormData();
+
+                // Get anti-forgery token
+                const token = document.querySelector('input[name="__RequestVerificationToken"]').value;
+                formData.append('__RequestVerificationToken', token);
+                formData.append('ProjectId', projectId);
+                formData.append('Notes', notes);
+                formData.append('File', file);
+
+                try {
+                    const response = await fetch('/Deployment/Upload', {
+                        method: 'POST',
+                        body: formData
+                    });
+
+                    if (response.ok) {
+                        completed++;
+                        const percentage = Math.round((completed / total) * 100);
+                        progressBar.style.width = percentage + '%';
+                        progressText.textContent = `Uploaded ${completed} of ${total} files (${percentage}%)`;
+                    } else {
+                        const error = await response.text();
+                        console.error(`Failed to upload ${file.name}:`, error);
+                    }
+                } catch (error) {
+                    console.error(`Error uploading ${file.name}:`, error);
+                }
+            }
+
+            if (completed === total) {
+                progressText.textContent = 'Upload completed successfully!';
+                setTimeout(() => {
+                    const modal = bootstrap.Modal.getInstance(document.getElementById('uploadModal'));
+                    modal.hide();
+                    
+                    // Reset form
+                    document.getElementById('uploadForm').reset();
+                    selectedFiles = [];
+                    displayFilePreview();
+                    progress.style.display = 'none';
+                    uploadBtn.disabled = false;
+                    progressBar.style.width = '0%';
+                }, 2000);
+            } else {
+                progressText.textContent = `Upload completed with errors. ${completed} of ${total} files uploaded.`;
+                uploadBtn.disabled = false;
+            }
+        }
+    </script>
+}
+
+<style>
+    .upload-area {
+        border: 2px dashed #ddd;
+        border-radius: 8px;
+        padding: 40px 20px;
+        text-align: center;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+    
+    .upload-area:hover, .upload-area.drag-over {
+        border-color: #007bff;
+        background-color: #f8f9fa;
+    }
+    
+    .upload-icon {
+        font-size: 48px;
+        color: #6c757d;
+        margin-bottom: 16px;
+    }
+    
+    .upload-options {
+        display: flex;
+        gap: 10px;
+        justify-content: center;
+        margin-top: 15px;
+        margin-bottom: 15px;
+    }
+    
+    .upload-options .btn {
+        padding: 8px 16px;
+        font-size: 14px;
+    }
+    
+    .file-preview {
+        max-height: 200px;
+        overflow-y: auto;
+    }
+    
+    .modal {
+        z-index: 1050;
+    }
+    
+    .modal-backdrop {
+        z-index: 1040;
+        background-color: rgba(0,0,0,0.5);
+    }
+    
+    .modal-open {
+        overflow: hidden;
+    }
+    
+    .role-badge {
+        margin-top: 10px;
+        padding: 8px 12px;
+        border-radius: 6px;
+        font-size: 12px;
+        font-weight: 600;
+        text-align: center;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+    
+    .role-badge.admin {
+        background-color: #dc3545;
+        color: white;
+    }
+    
+    .role-badge.developer {
+        background-color: #007bff;
+        color: white;
+    }
+    
+    .role-badge.user {
+        background-color: #6c757d;
+        color: white;
+    }
+</style> 

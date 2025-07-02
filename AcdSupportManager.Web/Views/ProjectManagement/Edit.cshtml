@@ -1,0 +1,75 @@
+@model AcdSupportManager.Core.Entities.Project
+@{
+    ViewData["Title"] = "Edit Project";
+}
+
+<div class="page-header">
+    <div class="page-title">
+        <i class="fas fa-edit"></i>
+        <h1>Edit Project</h1>
+        <p>Update project information</p>
+    </div>
+    <div class="page-actions">
+        <a asp-action="Index" class="btn btn-secondary">
+            <i class="fas fa-arrow-left"></i>
+            Back to Projects
+        </a>
+    </div>
+</div>
+
+<div class="content-container">
+    <div class="form-container">
+        <form asp-action="Edit" method="post">
+            <input asp-for="Id" type="hidden" />
+            <input asp-for="CreatedAt" type="hidden" />
+            <input asp-for="CreatedByUserId" type="hidden" />
+            
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            
+            <div class="form-group">
+                <label asp-for="Name" class="form-label">
+                    <i class="fas fa-project-diagram"></i>
+                    Project Name
+                </label>
+                <input asp-for="Name" class="form-control" placeholder="Enter project name..." />
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Description" class="form-label">
+                    <i class="fas fa-align-left"></i>
+                    Description
+                </label>
+                <textarea asp-for="Description" class="form-control" rows="4" 
+                         placeholder="Enter project description (optional)..."></textarea>
+                <span asp-validation-for="Description" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <div class="form-check">
+                    <input asp-for="IsActive" class="form-check-input" type="checkbox" />
+                    <label asp-for="IsActive" class="form-check-label">
+                        <i class="fas fa-toggle-on"></i>
+                        Active Project
+                    </label>
+                </div>
+                <span asp-validation-for="IsActive" class="text-danger"></span>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-save"></i>
+                    Update Project
+                </button>
+                <a asp-action="Index" class="btn btn-secondary">
+                    <i class="fas fa-times"></i>
+                    Cancel
+                </a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+} 

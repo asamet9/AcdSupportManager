@@ -1,0 +1,15 @@
+D:\Projects\AcdSupportManager\AcdSupportManager.Business\bin\Debug\net8.0\AcdSupportManager.Business.deps.json
+D:\Projects\AcdSupportManager\AcdSupportManager.Business\bin\Debug\net8.0\AcdSupportManager.Business.dll
+D:\Projects\AcdSupportManager\AcdSupportManager.Business\bin\Debug\net8.0\AcdSupportManager.Business.pdb
+D:\Projects\AcdSupportManager\AcdSupportManager.Business\bin\Debug\net8.0\AcdSupportManager.Core.dll
+D:\Projects\AcdSupportManager\AcdSupportManager.Business\bin\Debug\net8.0\AcdSupportManager.Core.pdb
+D:\Projects\AcdSupportManager\AcdSupportManager.Business\obj\Debug\net8.0\AcdSupportManager.Business.csproj.AssemblyReference.cache
+D:\Projects\AcdSupportManager\AcdSupportManager.Business\obj\Debug\net8.0\AcdSupportManager.Business.GeneratedMSBuildEditorConfig.editorconfig
+D:\Projects\AcdSupportManager\AcdSupportManager.Business\obj\Debug\net8.0\AcdSupportManager.Business.AssemblyInfoInputs.cache
+D:\Projects\AcdSupportManager\AcdSupportManager.Business\obj\Debug\net8.0\AcdSupportManager.Business.AssemblyInfo.cs
+D:\Projects\AcdSupportManager\AcdSupportManager.Business\obj\Debug\net8.0\AcdSupportManager.Business.csproj.CoreCompileInputs.cache
+D:\Projects\AcdSupportManager\AcdSupportManager.Business\obj\Debug\net8.0\AcdSuppo.A6670DC0.Up2Date
+D:\Projects\AcdSupportManager\AcdSupportManager.Business\obj\Debug\net8.0\AcdSupportManager.Business.dll
+D:\Projects\AcdSupportManager\AcdSupportManager.Business\obj\Debug\net8.0\refint\AcdSupportManager.Business.dll
+D:\Projects\AcdSupportManager\AcdSupportManager.Business\obj\Debug\net8.0\AcdSupportManager.Business.pdb
+D:\Projects\AcdSupportManager\AcdSupportManager.Business\obj\Debug\net8.0\ref\AcdSupportManager.Business.dll

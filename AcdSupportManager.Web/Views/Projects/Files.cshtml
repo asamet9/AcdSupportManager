@@ -1,0 +1,90 @@
+@using System.IO
+@model IEnumerable<AcdSupportManager.Business.DTOs.DeployFileDto>
+
+@{
+    ViewBag.CanUpload = ViewBag.CanUpload ?? false;
+    ViewBag.CanDelete = ViewBag.CanDelete ?? false;
+}
+
+@if (Model.Any())
+{
+    <div class="file-list-container">
+        @foreach (var file in Model.OrderByDescending(f => f.UploadedAt))
+        {
+            <div class="file-list-item">
+                <div class="file-info">
+                    <i class="fas fa-file file-icon @GetFileTypeClass(file.OriginalFileName)"></i>
+                    <div class="file-details">
+                        <div class="file-name">@file.OriginalFileName</div>
+                        <div class="file-version">Version @file.Version</div>
+                        <div class="file-meta">
+                            <span>@file.FileSizeFormatted</span>
+                            <span>•</span>
+                            <span>@file.UploadedAt.ToString("MMM dd, yyyy HH:mm")</span>
+                            @if (!string.IsNullOrEmpty(file.UploadedByUserName))
+                            {
+                                <span>•</span>
+                                <span>by @file.UploadedByUserName</span>
+                            }
+                        </div>
+                        @if (!string.IsNullOrEmpty(file.Notes))
+                        {
+                            <div class="file-notes">
+                                <small class="text-muted">@file.Notes</small>
+                            </div>
+                        }
+                    </div>
+                </div>
+                <div class="file-actions">
+                    <button type="button" class="btn btn-sm btn-outline" onclick="downloadFile(@file.Id)" title="Download">
+                        <i class="fas fa-download"></i>
+                    </button>
+                    
+                    @if (ViewBag.CanDelete)
+                    {
+                        <button type="button" class="btn btn-sm btn-outline-danger" onclick="deleteFile(@file.Id, '@file.OriginalFileName')" title="Delete">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    }
+                </div>
+            </div>
+        }
+    </div>
+}
+else
+{
+    <div class="empty-state">
+        <div class="empty-icon">
+            <i class="fas fa-folder-open"></i>
+        </div>
+        <h3>No Files Yet</h3>
+        <p>This project doesn't have any deployment files yet.</p>
+        @if (ViewBag.CanUpload)
+        {
+            <button type="button" class="btn btn-primary" onclick="showUploadModal(@ViewBag.ProjectId, '@ViewBag.ProjectName')">
+                <i class="fas fa-upload"></i>
+                Upload First File
+            </button>
+        }
+    </div>
+}
+
+@functions {
+    private string GetFileTypeClass(string fileName)
+    {
+        var extension = System.IO.Path.GetExtension(fileName).ToLower();
+        
+        if (extension == ".zip") return "zip";
+        if (extension == ".exe") return "exe";
+        if (extension == ".msi") return "msi";
+        if (extension == ".dll") return "dll";
+        if (extension == ".pdf") return "pdf";
+        if (extension == ".txt") return "txt";
+        if (extension == ".log") return "log";
+        if (extension == ".xml") return "xml";
+        if (extension == ".config") return "config";
+        if (extension == ".sql") return "sql";
+        
+        return "";
+    }
+} 

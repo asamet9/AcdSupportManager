@@ -1,0 +1,337 @@
+@model IEnumerable<AcdSupportManager.Core.Entities.Project>
+@{
+    ViewData["Title"] = "Project Management";
+}
+
+<div class="page-header">
+    <div class="page-title">
+        <i class="fas fa-project-diagram"></i>
+        <h1>Project Management</h1>
+        <p>Create and manage system projects</p>
+    </div>
+    <div class="page-actions">
+        <a asp-action="Create" class="btn btn-primary">
+            <i class="fas fa-plus"></i>
+            Create New Project
+        </a>
+    </div>
+</div>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        <i class="fas fa-check-circle"></i>
+        @TempData["SuccessMessage"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+        <i class="fas fa-exclamation-circle"></i>
+        @TempData["ErrorMessage"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+<div class="content-container">
+    @if (Model.Any())
+    {
+        <div class="projects-grid">
+            @foreach (var project in Model.OrderByDescending(p => p.CreatedAt))
+            {
+                <div class="project-card @(project.IsActive ? "active" : "inactive")">
+                    <div class="project-header">
+                        <div class="project-icon">
+                            <i class="fas fa-folder-open"></i>
+                        </div>
+                        <div class="project-status">
+                            @if (project.IsActive)
+                            {
+                                <span class="status-badge active">
+                                    <i class="fas fa-check-circle"></i>
+                                    Active
+                                </span>
+                            }
+                            else
+                            {
+                                <span class="status-badge inactive">
+                                    <i class="fas fa-pause-circle"></i>
+                                    Inactive
+                                </span>
+                            }
+                        </div>
+                    </div>
+                    
+                    <div class="project-content">
+                        <h3 class="project-name">@project.Name</h3>
+                        <p class="project-description">
+                            @if (!string.IsNullOrEmpty(project.Description))
+                            {
+                                @project.Description
+                            }
+                            else
+                            {
+                                <span class="no-description">No description provided</span>
+                            }
+                        </p>
+                    </div>
+                    
+                    <div class="project-meta">
+                        <div class="meta-item">
+                            <i class="fas fa-calendar"></i>
+                            <span>Created @project.CreatedAt.ToString("MMM dd, yyyy")</span>
+                        </div>
+                        <div class="meta-item">
+                            <i class="fas fa-user"></i>
+                            <span>by @(project.CreatedByUser?.FullName ?? "System")</span>
+                        </div>
+                        <div class="meta-item">
+                            <i class="fas fa-hashtag"></i>
+                            <span>ID: @project.Id</span>
+                        </div>
+                    </div>
+                    
+                    <div class="project-actions">
+                        <a asp-action="Edit" asp-route-id="@project.Id" class="btn btn-sm btn-outline-primary">
+                            <i class="fas fa-edit"></i>
+                            Edit
+                        </a>
+                        
+                        @if (project.IsActive)
+                        {
+                            <form asp-action="Delete" asp-route-id="@project.Id" method="post" class="d-inline" 
+                                  onsubmit="return confirm('Are you sure you want to deactivate this project? This will hide it from active project lists.')">
+                                <button type="submit" class="btn btn-sm btn-outline-warning">
+                                    <i class="fas fa-pause"></i>
+                                    Deactivate
+                                </button>
+                            </form>
+                        }
+                        else
+                        {
+                            <form asp-action="Activate" asp-route-id="@project.Id" method="post" class="d-inline" 
+                                  onsubmit="return confirm('Are you sure you want to activate this project?')">
+                                <button type="submit" class="btn btn-sm btn-outline-success">
+                                    <i class="fas fa-play"></i>
+                                    Activate
+                                </button>
+                            </form>
+                        }
+                    </div>
+                </div>
+            }
+        </div>
+        
+        <div class="projects-summary">
+            <div class="summary-stats">
+                <div class="stat-item">
+                    <span class="stat-number">@Model.Count()</span>
+                    <span class="stat-label">Total Projects</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">@Model.Count(p => p.IsActive)</span>
+                    <span class="stat-label">Active</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">@Model.Count(p => !p.IsActive)</span>
+                    <span class="stat-label">Inactive</span>
+                </div>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="empty-state">
+            <div class="empty-icon">
+                <i class="fas fa-folder-plus"></i>
+            </div>
+            <h3>No Projects Yet</h3>
+            <p>Create your first project to start managing deployment files.</p>
+            <a asp-action="Create" class="btn btn-primary btn-lg">
+                <i class="fas fa-plus"></i>
+                Create Your First Project
+            </a>
+        </div>
+    }
+</div>
+
+<style>
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.project-card {
+    background: var(--bg-primary);
+    border: 1px solid var(--border-primary);
+    border-radius: var(--radius-lg);
+    padding: 1.5rem;
+    transition: var(--transition-base);
+    position: relative;
+}
+
+.project-card:hover {
+    border-color: var(--primary-300);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.project-card.inactive {
+    opacity: 0.7;
+    background: var(--bg-secondary);
+}
+
+.project-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 1rem;
+}
+
+.project-icon {
+    width: 48px;
+    height: 48px;
+    background: var(--gradient-primary);
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1.25rem;
+}
+
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.25rem 0.75rem;
+    border-radius: var(--radius-full);
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+
+.status-badge.active {
+    background: var(--success-50);
+    color: var(--success-700);
+}
+
+.status-badge.inactive {
+    background: var(--gray-100);
+    color: var(--gray-600);
+}
+
+.project-content {
+    margin-bottom: 1.5rem;
+}
+
+.project-name {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin: 0 0 0.5rem 0;
+}
+
+.project-description {
+    color: var(--text-secondary);
+    line-height: 1.5;
+    margin: 0;
+}
+
+.no-description {
+    color: var(--text-muted);
+    font-style: italic;
+}
+
+.project-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border-secondary);
+}
+
+.meta-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+    color: var(--text-muted);
+}
+
+.meta-item i {
+    width: 16px;
+    color: var(--primary-500);
+}
+
+.project-actions {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+.projects-summary {
+    background: var(--bg-primary);
+    border: 1px solid var(--border-primary);
+    border-radius: var(--radius-lg);
+    padding: 1.5rem;
+    margin-top: 2rem;
+}
+
+.summary-stats {
+    display: flex;
+    gap: 2rem;
+    justify-content: center;
+}
+
+.stat-item {
+    text-align: center;
+}
+
+.stat-number {
+    display: block;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--primary-600);
+    line-height: 1;
+}
+
+.stat-label {
+    display: block;
+    font-size: 0.875rem;
+    color: var(--text-muted);
+    margin-top: 0.25rem;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 3rem 1rem;
+}
+
+.empty-state .empty-icon {
+    width: 80px;
+    height: 80px;
+    background: var(--gradient-primary);
+    border-radius: var(--radius-full);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.5rem;
+    color: white;
+    font-size: 2rem;
+}
+
+.empty-state h3 {
+    font-size: 1.5rem;
+    color: var(--text-primary);
+    margin-bottom: 0.5rem;
+}
+
+.empty-state p {
+    color: var(--text-secondary);
+    margin-bottom: 1.5rem;
+}
+</style> 

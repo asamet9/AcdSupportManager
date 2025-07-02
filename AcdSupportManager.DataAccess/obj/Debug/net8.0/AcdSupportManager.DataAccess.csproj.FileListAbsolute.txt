@@ -1,0 +1,15 @@
+D:\Projects\AcdSupportManager\AcdSupportManager.DataAccess\bin\Debug\net8.0\AcdSupportManager.DataAccess.deps.json
+D:\Projects\AcdSupportManager\AcdSupportManager.DataAccess\bin\Debug\net8.0\AcdSupportManager.DataAccess.dll
+D:\Projects\AcdSupportManager\AcdSupportManager.DataAccess\bin\Debug\net8.0\AcdSupportManager.DataAccess.pdb
+D:\Projects\AcdSupportManager\AcdSupportManager.DataAccess\bin\Debug\net8.0\AcdSupportManager.Core.dll
+D:\Projects\AcdSupportManager\AcdSupportManager.DataAccess\bin\Debug\net8.0\AcdSupportManager.Core.pdb
+D:\Projects\AcdSupportManager\AcdSupportManager.DataAccess\obj\Debug\net8.0\AcdSupportManager.DataAccess.csproj.AssemblyReference.cache
+D:\Projects\AcdSupportManager\AcdSupportManager.DataAccess\obj\Debug\net8.0\AcdSupportManager.DataAccess.GeneratedMSBuildEditorConfig.editorconfig
+D:\Projects\AcdSupportManager\AcdSupportManager.DataAccess\obj\Debug\net8.0\AcdSupportManager.DataAccess.AssemblyInfoInputs.cache
+D:\Projects\AcdSupportManager\AcdSupportManager.DataAccess\obj\Debug\net8.0\AcdSupportManager.DataAccess.AssemblyInfo.cs
+D:\Projects\AcdSupportManager\AcdSupportManager.DataAccess\obj\Debug\net8.0\AcdSupportManager.DataAccess.csproj.CoreCompileInputs.cache
+D:\Projects\AcdSupportManager\AcdSupportManager.DataAccess\obj\Debug\net8.0\AcdSuppo.C610370C.Up2Date
+D:\Projects\AcdSupportManager\AcdSupportManager.DataAccess\obj\Debug\net8.0\AcdSupportManager.DataAccess.dll
+D:\Projects\AcdSupportManager\AcdSupportManager.DataAccess\obj\Debug\net8.0\refint\AcdSupportManager.DataAccess.dll
+D:\Projects\AcdSupportManager\AcdSupportManager.DataAccess\obj\Debug\net8.0\AcdSupportManager.DataAccess.pdb
+D:\Projects\AcdSupportManager\AcdSupportManager.DataAccess\obj\Debug\net8.0\ref\AcdSupportManager.DataAccess.dll

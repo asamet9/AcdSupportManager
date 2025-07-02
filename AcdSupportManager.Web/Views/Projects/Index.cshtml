@@ -1,0 +1,556 @@
+@model IEnumerable<AcdSupportManager.Business.DTOs.DeployFileDto>
+
+@{
+    ViewData["Title"] = "Projects - Deployment Files";
+}
+
+<div class="page-header">
+    <div class="page-header-content">
+        <h1 class="page-title">
+            <i class="fas fa-folder-open"></i>
+            Deployment Files
+        </h1>
+        <p class="page-description">Manage and track all deployment files across projects</p>
+    </div>
+    <div class="page-actions">
+        @if (ViewBag.CanUpload)
+        {
+            <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#uploadModal">
+                <i class="fas fa-upload"></i>
+                Upload Files
+            </button>
+        }
+        <div class="dropdown">
+            <button class="btn btn-outline dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                <i class="fas fa-filter"></i>
+                Filter
+            </button>
+            <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="#" onclick="filterByProject('all')">All Projects</a></li>
+                <li><hr class="dropdown-divider"></li>
+                <li><a class="dropdown-item" href="#" onclick="filterByProject('Project A')">Project A</a></li>
+                <li><a class="dropdown-item" href="#" onclick="filterByProject('Project B')">Project B</a></li>
+                <li><a class="dropdown-item" href="#" onclick="filterByProject('Project C')">Project C</a></li>
+                <li><a class="dropdown-item" href="#" onclick="filterByProject('Project D')">Project D</a></li>
+                <li><a class="dropdown-item" href="#" onclick="filterByProject('Project E')">Project E</a></li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<div class="files-container">
+    <div class="search-section mb-4">
+        <div class="row">
+            <div class="col-md-6">
+                <div class="search-box">
+                    <input type="text" id="fileSearch" placeholder="Search files, versions, or notes..." class="form-control">
+                    <i class="fas fa-search search-icon"></i>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="view-options">
+                    <div class="btn-group" role="group">
+                        <input type="radio" class="btn-check" name="viewType" id="listView" checked>
+                        <label class="btn btn-outline-secondary" for="listView">
+                            <i class="fas fa-list"></i>
+                        </label>
+                        <input type="radio" class="btn-check" name="viewType" id="cardView">
+                        <label class="btn btn-outline-secondary" for="cardView">
+                            <i class="fas fa-th"></i>
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @if (Model.Any())
+    {
+        <div class="files-table-container">
+            <table class="table files-table">
+                <thead>
+                    <tr>
+                        <th><i class="fas fa-file-alt"></i> File</th>
+                        <th><i class="fas fa-tag"></i> Version</th>
+                        <th><i class="fas fa-folder"></i> Project</th>
+                        <th><i class="fas fa-user"></i> Uploaded By</th>
+                        <th><i class="fas fa-calendar"></i> Upload Date</th>
+                        <th><i class="fas fa-weight"></i> Size</th>
+                        <th><i class="fas fa-cog"></i> Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var file in Model)
+                    {
+                        <tr class="file-row" data-project="@file.ProjectName">
+                            <td class="file-info-cell">
+                                <div class="file-info">
+                                    <i class="@GetFileIcon(file.OriginalFileName) file-type-icon"></i>
+                                    <div class="file-details">
+                                        <div class="file-name">@file.OriginalFileName</div>
+                                        @if (!string.IsNullOrEmpty(file.Notes))
+                                        {
+                                            <div class="file-notes">
+                                                <small class="text-muted">@file.Notes</small>
+                                            </div>
+                                        }
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                <span class="version-badge">@file.Version</span>
+                            </td>
+                            <td>
+                                <span class="project-name">@file.ProjectName</span>
+                            </td>
+                            <td>
+                                <div class="user-info">
+                                    <i class="fas fa-user-circle text-primary"></i>
+                                    <span>@file.UploadedByUserName</span>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="date-info">
+                                    <div class="upload-date">@file.UploadedAt.ToString("MMM dd, yyyy")</div>
+                                    <div class="upload-time">@file.UploadedAt.ToString("HH:mm")</div>
+                                </div>
+                            </td>
+                            <td>
+                                <span class="file-size">@file.FileSizeFormatted</span>
+                            </td>
+                            <td>
+                                <div class="action-buttons">
+                                    <!-- Debug: Show what file.Id contains -->
+                                    <small class="text-muted">Debug ID: @file.Id</small><br/>
+                                    
+                                    <button type="button" class="btn btn-sm btn-outline-primary" onclick="downloadFile(@file.Id)" title="Download">
+                                        <i class="fas fa-download"></i>
+                                    </button>
+                                    <button type="button" class="btn btn-sm btn-outline-info" onclick="showFileDetails(@file.Id)" title="Details">
+                                        <i class="fas fa-info-circle"></i>
+                                    </button>
+                                    @if (ViewBag.CanDelete)
+                                    {
+                                        <button type="button" class="btn btn-sm btn-outline-danger" onclick="deleteFile(@file.Id, '@file.OriginalFileName')" title="Delete">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    }
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        <div class="files-stats">
+            <div class="stats-summary">
+                <span class="stat-item">
+                    <strong>@Model.Count()</strong> files
+                </span>
+                <span class="stat-item">
+                    <strong>@FormatTotalSize(Model.Sum(f => f.FileSizeInBytes))</strong> total size
+                </span>
+                <span class="stat-item">
+                    <strong>@Model.Select(f => f.ProjectName).Distinct().Count()</strong> projects
+                </span>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="empty-state">
+            <div class="empty-icon">
+                <i class="fas fa-folder-open"></i>
+            </div>
+            <h3>No Files Yet</h3>
+            <p>No deployment files have been uploaded yet. Start by uploading your first files.</p>
+            @if (ViewBag.CanUpload)
+            {
+                <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#uploadModal">
+                    <i class="fas fa-upload"></i>
+                    Upload First Files
+                </button>
+            }
+        </div>
+    }
+</div>
+
+@if (ViewBag.CanUpload)
+{
+    <!-- Upload Modal -->
+    <div class="modal fade" id="uploadModal" tabindex="-1" aria-labelledby="uploadModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="uploadModalLabel">
+                        <i class="fas fa-upload"></i>
+                        Upload Deployment Files
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <form id="uploadForm" enctype="multipart/form-data">
+                    <div class="modal-body">
+                        @Html.AntiForgeryToken()
+                        
+                        <div class="form-group mb-3">
+                            <label for="projectSelect" class="form-label">Select Project</label>
+                            <select id="projectSelect" name="ProjectId" class="form-select" required>
+                                <option value="">Choose a project...</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label for="notesInput" class="form-label">Notes (Optional)</label>
+                            <textarea id="notesInput" name="Notes" class="form-control" rows="3" 
+                                      placeholder="Release notes, changes, etc."></textarea>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label class="form-label">Select Files</label>
+                            <div class="upload-area" id="uploadArea">
+                                <div class="upload-content">
+                                    <i class="fas fa-cloud-upload-alt upload-icon"></i>
+                                    <h4>Drag & Drop Files Here</h4>
+                                    <p>or click to browse files</p>
+                                    <input type="file" id="fileInput" name="File" multiple style="display: none;">
+                                </div>
+                            </div>
+                            <div id="filePreview" class="file-preview"></div>
+                        </div>
+
+                        <div id="uploadProgress" class="upload-progress" style="display: none;">
+                            <div class="progress">
+                                <div class="progress-bar" role="progressbar" style="width: 0%"></div>
+                            </div>
+                            <span class="progress-text">Uploading...</span>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                        <button type="submit" id="uploadBtn" class="btn btn-primary">
+                            <i class="fas fa-upload"></i>
+                            Upload Files
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+}
+
+@functions {
+    private string GetFileIcon(string fileName)
+    {
+        var extension = System.IO.Path.GetExtension(fileName).ToLower();
+        
+        return extension switch
+        {
+            ".zip" => "fas fa-file-archive text-warning",
+            ".exe" => "fas fa-file-code text-info",
+            ".msi" => "fas fa-cog text-info",
+            ".dll" => "fas fa-puzzle-piece text-secondary",
+            ".pdf" => "fas fa-file-pdf text-danger",
+            ".txt" => "fas fa-file-alt text-muted",
+            ".log" => "fas fa-file-alt text-muted",
+            ".xml" => "fas fa-code text-success",
+            ".config" => "fas fa-cogs text-info",
+            ".sql" => "fas fa-database text-primary",
+            _ => "fas fa-file text-secondary"
+        };
+    }
+
+    private string FormatTotalSize(long bytes)
+    {
+        if (bytes == 0) return "0 B";
+        
+        string[] sizes = { "B", "KB", "MB", "GB", "TB" };
+        double len = bytes;
+        int order = 0;
+        while (len >= 1024 && order < sizes.Length - 1)
+        {
+            order++;
+            len = len / 1024;
+        }
+        return $"{len:0.##} {sizes[order]}";
+    }
+}
+
+@section Scripts {
+    <script>
+        // Global variables
+        let selectedFiles = [];
+
+        $(document).ready(function() {
+            loadProjects();
+            initializeUpload();
+            initializeSearch();
+            initializeFilters();
+        });
+
+        function loadProjects() {
+            $.get('/Projects/GetActiveProjects')
+                .done(function(projects) {
+                    const projectSelect = $('#projectSelect');
+                    projectSelect.empty().append('<option value="">Choose a project...</option>');
+                    
+                    projects.forEach(project => {
+                        projectSelect.append(`<option value="${project.id}">${project.name}</option>`);
+                    });
+                })
+                .fail(function() {
+                    toastr.error('Failed to load projects');
+                });
+        }
+
+        function initializeSearch() {
+            $('#fileSearch').on('input', function() {
+                const searchTerm = $(this).val().toLowerCase();
+                const fileRows = $('.file-row');
+                
+                fileRows.each(function() {
+                    const fileName = $(this).find('.file-name').text().toLowerCase();
+                    const version = $(this).find('.version-badge').text().toLowerCase();
+                    const notes = $(this).find('.file-notes').text().toLowerCase();
+                    const project = $(this).find('.project-name').text().toLowerCase();
+                    
+                    if (fileName.includes(searchTerm) || version.includes(searchTerm) || 
+                        notes.includes(searchTerm) || project.includes(searchTerm)) {
+                        $(this).show();
+                    } else {
+                        $(this).hide();
+                    }
+                });
+            });
+        }
+
+        function initializeFilters() {
+            // Project filter functionality is already implemented in filterByProject function
+        }
+
+        function filterByProject(projectName) {
+            const fileRows = $('.file-row');
+            
+            if (projectName === 'all') {
+                fileRows.show();
+            } else {
+                fileRows.each(function() {
+                    const rowProject = $(this).data('project');
+                    if (rowProject === projectName) {
+                        $(this).show();
+                    } else {
+                        $(this).hide();
+                    }
+                });
+            }
+        }
+
+        function initializeUpload() {
+            const uploadArea = document.getElementById('uploadArea');
+            const fileInput = document.getElementById('fileInput');
+
+            // Click to upload
+            uploadArea.addEventListener('click', () => {
+                fileInput.click();
+            });
+
+            // Drag and drop
+            uploadArea.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                uploadArea.classList.add('drag-over');
+            });
+
+            uploadArea.addEventListener('dragleave', () => {
+                uploadArea.classList.remove('drag-over');
+            });
+
+            uploadArea.addEventListener('drop', (e) => {
+                e.preventDefault();
+                uploadArea.classList.remove('drag-over');
+                handleFiles(e.dataTransfer.files);
+            });
+
+            // File input change
+            fileInput.addEventListener('change', (e) => {
+                handleFiles(e.target.files);
+            });
+
+            // Form submit
+            $('#uploadForm').on('submit', function(e) {
+                e.preventDefault();
+                uploadFiles();
+            });
+        }
+
+        function handleFiles(files) {
+            selectedFiles = Array.from(files);
+            displayFilePreview();
+        }
+
+        function displayFilePreview() {
+            const filePreview = document.getElementById('filePreview');
+            filePreview.innerHTML = '';
+
+            if (selectedFiles.length === 0) return;
+
+            const fileList = document.createElement('div');
+            fileList.className = 'file-list';
+
+            selectedFiles.forEach((file, index) => {
+                const fileItem = document.createElement('div');
+                fileItem.className = 'file-item';
+                fileItem.innerHTML = `
+                    <div class="file-info">
+                        <i class="fas fa-file file-icon"></i>
+                        <div class="file-details">
+                            <div class="file-name">${file.name}</div>
+                            <div class="file-size">${formatFileSize(file.size)}</div>
+                        </div>
+                    </div>
+                    <button type="button" class="btn btn-sm btn-outline-danger" onclick="removeFile(${index})">
+                        <i class="fas fa-times"></i>
+                    </button>
+                `;
+                fileList.appendChild(fileItem);
+            });
+
+            filePreview.appendChild(fileList);
+        }
+
+        function removeFile(index) {
+            selectedFiles.splice(index, 1);
+            displayFilePreview();
+        }
+
+        function formatFileSize(bytes) {
+            if (bytes === 0) return '0 Bytes';
+            const k = 1024;
+            const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+            const i = Math.floor(Math.log(bytes) / Math.log(k));
+            return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+        }
+
+        function uploadFiles() {
+            const projectId = document.getElementById('projectSelect').value;
+            const notes = document.getElementById('notesInput').value;
+
+            if (!projectId) {
+                toastr.error('Please select a project');
+                return;
+            }
+
+            if (selectedFiles.length === 0) {
+                toastr.error('Please select at least one file');
+                return;
+            }
+
+            // Generate simple timestamp-based version
+            const now = new Date();
+            const dateStr = now.toISOString().slice(0, 10).replace(/-/g, '');
+            const timeStr = now.toTimeString().slice(0, 8).replace(/:/g, '');
+            const version = `${dateStr}_${timeStr}`;
+
+            const uploadBtn = document.getElementById('uploadBtn');
+            const uploadProgress = document.getElementById('uploadProgress');
+            
+            uploadBtn.disabled = true;
+            uploadProgress.style.display = 'block';
+
+            // Upload files sequentially
+            uploadFilesSequentially(0, projectId, version, notes);
+        }
+
+        function uploadFilesSequentially(index, projectId, version, notes) {
+            if (index >= selectedFiles.length) {
+                // All files uploaded successfully
+                $('#uploadModal').modal('hide');
+                toastr.success('All files uploaded successfully!');
+                setTimeout(() => {
+                    location.reload();
+                }, 1000);
+                return;
+            }
+
+            const file = selectedFiles[index];
+            const formData = new FormData();
+            formData.append('File', file);
+            formData.append('ProjectId', projectId);
+            formData.append('Version', version);
+            formData.append('Notes', notes);
+            formData.append('__RequestVerificationToken', $('input[name="__RequestVerificationToken"]').val());
+
+            const xhr = new XMLHttpRequest();
+
+            xhr.upload.addEventListener('progress', (e) => {
+                if (e.lengthComputable) {
+                    const percentComplete = (e.loaded / e.total) * 100;
+                    const progressBar = document.querySelector('.progress-bar');
+                    const progressText = document.querySelector('.progress-text');
+                    
+                    progressBar.style.width = percentComplete + '%';
+                    progressText.textContent = `Uploading ${file.name} (${Math.round(percentComplete)}%)`;
+                }
+            });
+
+            xhr.addEventListener('load', () => {
+                if (xhr.status === 200) {
+                    // Upload next file
+                    uploadFilesSequentially(index + 1, projectId, version, notes);
+                } else {
+                    toastr.error(`Failed to upload ${file.name}`);
+                    resetUploadForm();
+                }
+            });
+
+            xhr.addEventListener('error', () => {
+                toastr.error(`Error uploading ${file.name}`);
+                resetUploadForm();
+            });
+
+            xhr.open('POST', '/Deployment/Upload');
+            xhr.send(formData);
+        }
+
+        function resetUploadForm() {
+            document.getElementById('uploadBtn').disabled = false;
+            document.getElementById('uploadProgress').style.display = 'none';
+            document.querySelector('.progress-bar').style.width = '0%';
+            selectedFiles = [];
+            displayFilePreview();
+            document.getElementById('projectSelect').value = '';
+            document.getElementById('notesInput').value = '';
+        }
+
+        function downloadFile(fileId) {
+            window.location.href = '/Deployment/Download/' + fileId;
+        }
+
+        function deleteFile(fileId, fileName) {
+            if (confirm(`Are you sure you want to delete "${fileName}"?`)) {
+                $.ajax({
+                    url: '/Deployment/Delete/' + fileId,
+                    type: 'POST',
+                    data: {
+                        __RequestVerificationToken: $('input[name="__RequestVerificationToken"]').val()
+                    },
+                    success: function(response) {
+                        if (response.success) {
+                            toastr.success(response.message);
+                            location.reload();
+                        } else {
+                            toastr.error(response.message);
+                        }
+                    },
+                    error: function() {
+                        toastr.error('Failed to delete file');
+                    }
+                });
+            }
+        }
+
+        function showFileDetails(fileId) {
+            // TODO: Implement file details modal
+            toastr.info('File details feature coming soon!');
+        }
+    </script>
+} 

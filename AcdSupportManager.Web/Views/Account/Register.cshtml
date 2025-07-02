@@ -1,0 +1,132 @@
+@model AcdSupportManager.Business.DTOs.RegisterDto
+@{
+    ViewData["Title"] = "Register";
+    Layout = null; // Use custom layout for auth pages
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - ACD Support Manager</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link href="~/css/site.css" rel="stylesheet" asp-append-version="true" />
+</head>
+<body>
+    <div class="auth-wrapper">
+        <div class="auth-card animate-fade-in-up">
+            <div class="auth-header">
+                <div class="auth-logo">
+                    <i class="fas fa-rocket"></i>
+                    <span>ACD</span>
+                </div>
+                <h1 class="auth-title">Create Account</h1>
+                <p class="auth-subtitle">Join us and start managing your deployments</p>
+            </div>
+
+            <form asp-action="Register" method="post" novalidate>
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-4"></div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label asp-for="FullName" class="form-label required">Full Name</label>
+                        <div class="form-icon">
+                            <input asp-for="FullName" class="form-control" placeholder="Enter your full name" autocomplete="name" required />
+                            <i class="fas fa-user form-icon-left"></i>
+                        </div>
+                        <span asp-validation-for="FullName" class="invalid-feedback"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label asp-for="UserName" class="form-label required">Username</label>
+                        <div class="form-icon">
+                            <input asp-for="UserName" class="form-control" placeholder="Choose a username" autocomplete="username" required />
+                            <i class="fas fa-at form-icon-left"></i>
+                        </div>
+                        <span asp-validation-for="UserName" class="invalid-feedback"></span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="Email" class="form-label required">Email Address</label>
+                    <div class="form-icon">
+                        <input asp-for="Email" class="form-control" placeholder="Enter your email address" autocomplete="email" required />
+                        <i class="fas fa-envelope form-icon-left"></i>
+                    </div>
+                    <span asp-validation-for="Email" class="invalid-feedback"></span>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label asp-for="Password" class="form-label required">Password</label>
+                        <div class="form-icon">
+                            <input asp-for="Password" class="form-control" placeholder="Create a password" autocomplete="new-password" required />
+                            <i class="fas fa-lock form-icon-left"></i>
+                        </div>
+                        <span asp-validation-for="Password" class="invalid-feedback"></span>
+                        <div class="form-text">Password must be at least 6 characters long</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label asp-for="ConfirmPassword" class="form-label required">Confirm Password</label>
+                        <div class="form-icon">
+                            <input asp-for="ConfirmPassword" class="form-control" placeholder="Confirm your password" autocomplete="new-password" required />
+                            <i class="fas fa-lock form-icon-left"></i>
+                        </div>
+                        <span asp-validation-for="ConfirmPassword" class="invalid-feedback"></span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <button type="submit" class="btn btn-primary btn-block btn-lg">
+                        <i class="fas fa-user-plus"></i>
+                        Create Account
+                    </button>
+                </div>
+            </form>
+
+            <div class="auth-divider">
+                <span>Already have an account?</span>
+            </div>
+
+            <div class="auth-footer">
+                <a asp-action="Login" class="auth-link">
+                    <i class="fas fa-sign-in-alt"></i>
+                    Sign in instead
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    <script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+    <script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+    
+    <script>
+        // Custom validation for password confirmation
+        document.addEventListener('DOMContentLoaded', function() {
+            const password = document.getElementById('@Html.IdFor(m => m.Password)');
+            const confirmPassword = document.getElementById('@Html.IdFor(m => m.ConfirmPassword)');
+            
+            function validatePasswordMatch() {
+                if (confirmPassword.value && password.value !== confirmPassword.value) {
+                    confirmPassword.setCustomValidity('Passwords do not match');
+                } else {
+                    confirmPassword.setCustomValidity('');
+                }
+            }
+            
+            password.addEventListener('input', validatePasswordMatch);
+            confirmPassword.addEventListener('input', validatePasswordMatch);
+        });
+    </script>
+</body>
+</html> 

@@ -1,0 +1,46 @@
+# AcdSupportManager - Practical Implementation Rules
+
+## Core Requirements
+- ASP.NET 8 MVC with 4-layer architecture
+- ADO.NET only (NO Entity Framework)
+- Repository pattern with BaseRepository
+- Service layer pattern - controllers only call services
+- Modern, responsive UI with Bootstrap 5.3
+
+## Development Approach
+- Build incrementally - each phase must be fully functional
+- Include complete SQL scripts in code
+- No placeholders - everything must work
+- Test each phase before moving to next
+
+## Architecture
+- Core: Entities and interfaces only
+- Business: Services, DTOs, validation, mappings
+- DataAccess: Repositories, connection factory, SQL scripts
+- Web: Controllers, views, viewcomponents, middleware
+
+## Coding Standards
+- Use async/await for all database operations
+- Parameterized queries always (SQL injection prevention)
+- Proper using statements for connections
+- Do nut use '<summary>', use only '//' simply
+- Password hashing for authentication
+
+## Phase Requirements
+Phase 1: Working authentication and homepage
+Phase 2: Dynamic role-based menu system  
+Phase 3: File upload with role restrictions
+Phase 4: SignalR real-time notifications
+
+## UI/UX Guidelines
+- Modern design with CSS variables for theming
+- Transparent navbar
+- Card-based layouts
+- Responsive design
+- Toast notifications with Toastr.js
+
+## Testing Focus
+- Each phase must be fully testable
+- Default users: admin/Admin123!, developer/Dev123!, user/User123!
+- All features must work in browser
+- No mock implementations

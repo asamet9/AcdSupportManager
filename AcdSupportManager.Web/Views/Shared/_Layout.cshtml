@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - ACD Support Manager</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <!-- Toastr CSS -->
+    <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/css/toastr.min.css">
+    <!-- Custom CSS -->
+    <link href="~/css/site.css" rel="stylesheet" asp-append-version="true" />
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <!-- Brand -->
+            <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">
+                <i class="fas fa-rocket brand-icon"></i>
+                <span class="brand-text">
+                    <span class="brand-primary">ACD</span> Support Manager
+                </span>
+            </a>
+            
+            <!-- Mobile toggle -->
+            <button class="mobile-toggle" type="button" aria-label="Toggle navigation">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <!-- Dynamic Navigation Menu -->
+            @if (User.Identity!.IsAuthenticated)
+            {
+                @await Component.InvokeAsync("NavigationMenu")
+            }
+            
+            <!-- Navigation items -->
+            <div class="navbar-nav">
+                @if (User.Identity!.IsAuthenticated)
+                {
+                    <!-- Welcome message -->
+                    <div class="welcome-message">
+                        Welcome back, @User.Identity.Name!
+                    </div>
+                    
+                    <!-- User dropdown -->
+                    <div class="nav-item user-dropdown">
+                        <div class="user-dropdown-toggle">
+                            <div class="user-avatar">
+                                @User.Identity.Name?.Substring(0, 1).ToUpper()
+                            </div>
+                            <div class="user-info desktop-only">
+                                <div class="user-name">@User.Identity.Name</div>
+                                <div class="user-role">@User.FindFirst(System.Security.Claims.ClaimTypes.Role)?.Value</div>
+                            </div>
+                            <i class="fas fa-chevron-down dropdown-icon"></i>
+                        </div>
+                        <div class="dropdown-menu">
+                            <div class="dropdown-header">
+                                <div class="user-avatar-large">
+                                    @User.Identity.Name?.Substring(0, 1).ToUpper()
+                                </div>
+                                <h6>@User.FindFirst(System.Security.Claims.ClaimTypes.GivenName)?.Value</h6>
+                                <div class="role-text">@User.FindFirst(System.Security.Claims.ClaimTypes.Role)?.Value Role</div>
+                            </div>
+                            <hr class="dropdown-divider">
+                            <a class="dropdown-item" href="#">
+                                <i class="fas fa-user"></i>Profile
+                            </a>
+                            <a class="dropdown-item" href="#">
+                                <i class="fas fa-cog"></i>Settings
+                            </a>
+                            <hr class="dropdown-divider">
+                            <form asp-controller="Account" asp-action="Logout" method="post" class="m-0">
+                                <button type="submit" class="dropdown-item text-danger">
+                                    <i class="fas fa-sign-out-alt"></i>Logout
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                }
+                else
+                {
+                    <!-- Auth buttons -->
+                    <div class="auth-buttons">
+                        <a class="btn-login" asp-controller="Account" asp-action="Login">
+                            <i class="fas fa-sign-in-alt"></i>Login
+                        </a>
+                        <a class="btn-register" asp-controller="Account" asp-action="Register">
+                            <i class="fas fa-user-plus"></i>Register
+                        </a>
+                    </div>
+                }
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main content -->
+    <main class="main-content">
+        @RenderBody()
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-text">
+                    <i class="fas fa-copyright"></i>
+                    2024 ACD Support Manager - Professional Deployment File Management
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="~/lib/jquery/jquery.min.js"></script>
+    <!-- Bootstrap JS for modal functionality only -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Toastr for notifications -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/js/toastr.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html> 

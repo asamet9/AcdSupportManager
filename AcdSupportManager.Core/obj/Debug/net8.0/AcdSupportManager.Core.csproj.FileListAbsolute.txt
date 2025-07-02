@@ -1,0 +1,11 @@
+D:\Projects\AcdSupportManager\AcdSupportManager.Core\bin\Debug\net8.0\AcdSupportManager.Core.deps.json
+D:\Projects\AcdSupportManager\AcdSupportManager.Core\bin\Debug\net8.0\AcdSupportManager.Core.dll
+D:\Projects\AcdSupportManager\AcdSupportManager.Core\bin\Debug\net8.0\AcdSupportManager.Core.pdb
+D:\Projects\AcdSupportManager\AcdSupportManager.Core\obj\Debug\net8.0\AcdSupportManager.Core.GeneratedMSBuildEditorConfig.editorconfig
+D:\Projects\AcdSupportManager\AcdSupportManager.Core\obj\Debug\net8.0\AcdSupportManager.Core.AssemblyInfoInputs.cache
+D:\Projects\AcdSupportManager\AcdSupportManager.Core\obj\Debug\net8.0\AcdSupportManager.Core.AssemblyInfo.cs
+D:\Projects\AcdSupportManager\AcdSupportManager.Core\obj\Debug\net8.0\AcdSupportManager.Core.csproj.CoreCompileInputs.cache
+D:\Projects\AcdSupportManager\AcdSupportManager.Core\obj\Debug\net8.0\AcdSupportManager.Core.dll
+D:\Projects\AcdSupportManager\AcdSupportManager.Core\obj\Debug\net8.0\refint\AcdSupportManager.Core.dll
+D:\Projects\AcdSupportManager\AcdSupportManager.Core\obj\Debug\net8.0\AcdSupportManager.Core.pdb
+D:\Projects\AcdSupportManager\AcdSupportManager.Core\obj\Debug\net8.0\ref\AcdSupportManager.Core.dll
