@@ -445,6 +445,57 @@
     color: var(--primary-600);
 }
 
+/* Search Box Styles */
+.search-box {
+    position: relative;
+}
+
+.search-box .form-control {
+    padding-left: 2.5rem;
+}
+
+.search-icon {
+    position: absolute;
+    left: 0.75rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-muted);
+    pointer-events: none;
+}
+
+.search-box.with-addon .form-control {
+    padding-right: 3.5rem; /* Space for the addon button */
+}
+
+.search-addon {
+    position: absolute;
+    right: 0.25rem;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+}
+
+.btn.btn-icon {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    font-size: 1rem;
+    padding: 0.5rem;
+    border-radius: var(--radius-md);
+    transition: var(--transition-base);
+}
+
+.btn.btn-icon:hover {
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+}
+
+.btn.btn-icon.active {
+    background: var(--primary-100);
+    color: var(--primary-600);
+}
+
 /* Date Filter Styles */
 .date-filter {
     position: relative;
@@ -454,9 +505,10 @@
     background: var(--bg-primary);
     border: 1px solid var(--border-primary);
     border-radius: var(--radius-md);
-    padding: 0.5rem 0.75rem;
+    padding: 0.5rem 2.5rem 0.5rem 0.75rem;
     font-size: 0.9rem;
     transition: var(--transition-base);
+    cursor: pointer;
 }
 
 .date-filter .form-control:focus {
@@ -464,10 +516,64 @@
     box-shadow: 0 0 0 3px rgba(var(--primary-500), 0.1);
 }
 
+.date-picker-icon,
+.date-picker-clear {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-muted);
+    pointer-events: none;
+}
+
+.date-picker-icon {
+    right: 2rem;
+}
+
+.date-picker-clear {
+    right: 0.75rem;
+    cursor: pointer;
+    pointer-events: all;
+    transition: var(--transition-base);
+}
+
+.date-picker-clear:hover {
+    color: var(--danger-500);
+}
+
+/* Details Modal Styles */
+.modal-body h6 {
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-top: 1rem;
+    margin-bottom: 0.5rem;
+}
+
+.modal-body p {
+    color: var(--text-secondary);
+    background: var(--bg-secondary);
+    padding: 0.75rem;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-secondary);
+}
+
+.modal-body pre {
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    font-family: var(--font-family-sans);
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    background: var(--bg-secondary);
+    padding: 0.75rem;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-secondary);
+    max-height: 200px;
+    overflow-y: auto;
+}
+
 /* Responsive adjustments for project filter cards */
 @media (max-width: 1024px) {
     .project-filter-cards {
-        grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+        grid-template-columns: 1fr;
     }
 }
 
@@ -828,202 +934,17 @@
     font-weight: var(--font-weight-medium);
 }
 
-/* Search Box */
-.search-box {
-    position: relative;
-    display: inline-block;
-    min-width: 250px;
+/* Search Section */
+.search-section {
+    margin-bottom: var(--space-6);
 }
 
-.search-box .form-control {
-    padding-right: var(--space-10);
+.view-options {
+    text-align: right;
 }
 
-.search-icon {
-    position: absolute;
-    right: var(--space-3);
-    top: 50%;
-    transform: translateY(-50%);
-    color: var(--text-muted);
-    pointer-events: none;
-}
-
-/* Loading State */
-.loading-state {
-    text-align: center;
-    padding: var(--space-12) var(--space-6);
-    color: var(--text-muted);
-}
-
-.loading-spinner {
-    font-size: var(--font-size-3xl);
-    margin-bottom: var(--space-4);
-    color: var(--primary-500);
-}
-
-.loading-spinner i {
-    animation: spin 1s linear infinite;
-}
-
-@keyframes spin {
-    from { transform: rotate(0deg); }
-    to { transform: rotate(360deg); }
-}
-
-.loading-state p {
-    font-size: var(--font-size-base);
-    margin: 0;
-}
-
-/* Files Section */
-.files-section {
-    background: var(--bg-primary);
-    border: 1px solid var(--border-primary);
-    border-radius: var(--radius-xl);
-    padding: var(--space-6);
-    box-shadow: var(--shadow-sm);
-}
-
-/* File List Items */
-.file-list-container {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-3);
-    margin-top: var(--space-4);
-}
-
-.file-list-item {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: var(--space-4);
-    background: var(--bg-secondary);
-    border: 1px solid var(--border-primary);
-    border-radius: var(--radius-lg);
-    transition: var(--transition-base);
-}
-
-.file-list-item:hover {
-    background: var(--bg-tertiary);
-    box-shadow: var(--shadow-sm);
-}
-
-.file-list-item .file-info {
-    display: flex;
-    align-items: center;
-    gap: var(--space-3);
-    flex: 1;
-}
-
-.file-list-item .file-icon {
-    font-size: var(--font-size-xl);
-    color: var(--primary-500);
-    width: 24px;
-    text-align: center;
-}
-
-.file-list-item .file-details {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-1);
-    flex: 1;
-}
-
-.file-list-item .file-name {
-    font-size: var(--font-size-base);
-    font-weight: var(--font-weight-medium);
-    color: var(--text-primary);
-}
-
-.file-list-item .file-version {
-    font-size: var(--font-size-sm);
-    color: var(--primary-600);
-    font-weight: var(--font-weight-medium);
-}
-
-.file-list-item .file-meta {
-    font-size: var(--font-size-xs);
-    color: var(--text-muted);
-    display: flex;
-    align-items: center;
-    gap: var(--space-3);
-}
-
-.file-list-item .file-actions {
-    display: flex;
-    align-items: center;
-    gap: var(--space-2);
-}
-
-/* File Type Icons */
-.file-icon.zip { color: var(--warning-500); }
-.file-icon.exe { color: var(--danger-500); }
-.file-icon.msi { color: var(--info-500); }
-.file-icon.dll { color: var(--purple-500); }
-.file-icon.pdf { color: var(--danger-500); }
-.file-icon.txt { color: var(--gray-500); }
-.file-icon.log { color: var(--gray-600); }
-.file-icon.xml { color: var(--success-500); }
-.file-icon.config { color: var(--info-500); }
-.file-icon.sql { color: var(--blue-500); }
-
-/* Responsive Design for Cards */
-@media (max-width: 768px) {
-    .projects-grid {
-        grid-template-columns: 1fr;
-        gap: var(--space-4);
-    }
-
-    .project-stats-bar {
-        grid-template-columns: repeat(3, 1fr);
-        gap: var(--space-3);
-    }
-
-    .project-header {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: var(--space-2);
-    }
-
-    .project-actions {
-        width: 100%;
-        justify-content: flex-start;
-    }
-
-    .search-box {
-        min-width: 200px;
-    }
-
-    .file-list-item {
-        flex-direction: column;
-        align-items: stretch;
-        gap: var(--space-3);
-    }
-
-    .file-list-item .file-actions {
-        justify-content: flex-end;
-    }
-
-    .project-meta {
-        flex-direction: column;
-        gap: var(--space-2);
-    }
-}
-
-@media (max-width: 480px) {
-    .project-stats-bar {
-        grid-template-columns: 1fr;
-    }
-
-    .stat-card {
-        padding: var(--space-3) var(--space-4);
-    }
-
-    .file-list-item .file-meta {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: var(--space-1);
-    }
+.view-options .btn-group .btn {
+    padding: var(--space-2) var(--space-3);
 }
 
 /* Files Table Styles */
@@ -1222,71 +1143,6 @@
 .stats-summary .stat-item strong {
     color: var(--primary-500);
     font-weight: var(--font-weight-bold);
-}
-
-/* Search Section */
-.search-section {
-    margin-bottom: var(--space-6);
-}
-
-.view-options {
-    text-align: right;
-}
-
-.view-options .btn-group .btn {
-    padding: var(--space-2) var(--space-3);
-}
-
-/* Responsive Table */
-@media (max-width: 1024px) {
-    .files-table thead th {
-        padding: var(--space-3) var(--space-2);
-        font-size: var(--font-size-xs);
-    }
-    
-    .files-table tbody td {
-        padding: var(--space-3) var(--space-2);
-    }
-    
-    .action-buttons {
-        flex-direction: column;
-        gap: var(--space-1);
-    }
-    
-    .stats-summary {
-        gap: var(--space-4);
-    }
-}
-
-@media (max-width: 768px) {
-    .files-table-container {
-        overflow-x: auto;
-    }
-    
-    .files-table {
-        min-width: 800px;
-    }
-    
-    .search-section .row {
-        flex-direction: column;
-        gap: var(--space-3);
-    }
-    
-    .view-options {
-        text-align: left;
-    }
-    
-    .stats-summary {
-        flex-direction: column;
-        gap: var(--space-2);
-        text-align: center;
-    }
-    
-    .file-info {
-        flex-direction: column;
-        align-items: flex-start !important;
-        gap: var(--space-2) !important;
-    }
 }
 
 /* Page Actions Enhancement */

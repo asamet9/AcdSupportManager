@@ -42,6 +42,15 @@
     box-shadow: var(--shadow-xs);
 }
 
+.auth-wrapper .form-control {
+    background-color: var(--bg-secondary);
+    border-color: var(--border-secondary);
+}
+
+.auth-wrapper .form-control::placeholder {
+    color: var(--text-muted);
+}
+
 .form-control:focus {
     outline: none;
     border-color: var(--primary-color);

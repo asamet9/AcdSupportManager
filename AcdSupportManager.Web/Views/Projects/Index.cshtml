@@ -81,18 +81,13 @@
 
     <div class="search-section mb-4">
         <div class="row">
-            <div class="col-md-4">
+            <div class="col-md-6">
                 <div class="search-box">
                     <input type="text" id="fileSearch" placeholder="Search files, versions, or notes..." class="form-control">
                     <i class="fas fa-search search-icon"></i>
                 </div>
             </div>
-            <div class="col-md-4">
-                <div class="date-filter">
-                    <input type="date" id="dateFilter" class="form-control" placeholder="Filter by upload date">
-                </div>
-            </div>
-            <div class="col-md-4">
+            <div class="col-md-6">
                 <div class="view-options">
                     <div class="btn-group" role="group">
                         <input type="radio" class="btn-check" name="viewType" id="listView" checked>
@@ -127,7 +122,13 @@
                 <tbody>
                     @foreach (var file in Model)
                     {
-                        <tr class="file-row" data-project="@file.ProjectName" data-project-id="@file.ProjectId">
+                        <tr class="file-row" 
+                            data-project="@file.ProjectName" 
+                            data-project-id="@file.ProjectId" 
+                            data-file-size-bytes="@file.FileSizeInBytes"
+                            data-notes="@file.Notes"
+                            data-file-name="@file.OriginalFileName"
+                            data-version="@file.Version">
                             <td class="file-info-cell">
                                 <div class="file-info">
                                     <i class="@GetFileIcon(file.OriginalFileName) file-type-icon"></i>
@@ -165,13 +166,10 @@
                             </td>
                             <td>
                                 <div class="action-buttons">
-                                    <!-- Debug: Show what file.Id contains -->
-                                    <small class="text-muted">Debug ID: @file.Id</small><br/>
-                                    
                                     <button type="button" class="btn btn-sm btn-outline-primary" onclick="downloadFile(@file.Id)" title="Download">
                                         <i class="fas fa-download"></i>
                                     </button>
-                                    <button type="button" class="btn btn-sm btn-outline-info" onclick="showFileDetails(@file.Id)" title="Details">
+                                    <button type="button" class="btn btn-sm btn-outline-info" onclick="showFileDetails(this)" title="Details">
                                         <i class="fas fa-info-circle"></i>
                                     </button>
                                     @if (ViewBag.CanDelete)
@@ -284,6 +282,33 @@
     </div>
 }
 
+<!-- File Details Modal -->
+<div class="modal fade" id="fileDetailsModal" tabindex="-1" aria-labelledby="fileDetailsModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="fileDetailsModalLabel">
+                    <i class="fas fa-file-alt"></i> File Details
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <h6>File Name</h6>
+                <p id="modalFileName"></p>
+                
+                <h6>Version</h6>
+                <p id="modalFileVersion"></p>
+                
+                <h6>Release Notes</h6>
+                <pre id="modalFileNotes"></pre>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
 @functions {
     private string GetFileIcon(string fileName)
     {
@@ -329,7 +354,6 @@
         $(document).ready(function() {
             loadProjects();
             initializeUpload();
-            initializeSearch();
             initializeFilters();
         });
 
@@ -348,20 +372,12 @@
                 });
         }
 
-        function initializeSearch() {
-            $('#fileSearch').on('input', function() {
-                applyAllFilters();
-            });
-            
-            $('#dateFilter').on('change', function() {
-                applyAllFilters();
-            });
-        }
-
         function initializeFilters() {
-            // Project filter functionality is handled by filterFilesByProject function
+             $('#fileSearch').on('input', function() {
+                applyAllFilters();
+            });
         }
-
+        
         // Global variable to track current project filter
         let currentProjectFilter = 'all';
 
@@ -377,26 +393,25 @@
 
         function applyAllFilters() {
             const searchTerm = $('#fileSearch').val().toLowerCase();
-            const dateFilter = $('#dateFilter').val();
             const fileRows = $('.file-row');
             
             fileRows.each(function() {
                 let showRow = true;
+                const row = $(this);
                 
                 // Project filter
                 if (currentProjectFilter !== 'all') {
-                    const rowProjectId = $(this).data('project-id') || $(this).find('[data-project-id]').data('project-id');
-                    if (rowProjectId != currentProjectFilter) {
+                    if (row.data('project-id') != currentProjectFilter) {
                         showRow = false;
                     }
                 }
                 
                 // Search filter
                 if (showRow && searchTerm) {
-                    const fileName = $(this).find('.file-name').text().toLowerCase();
-                    const version = $(this).find('.version-badge').text().toLowerCase();
-                    const notes = $(this).find('.file-notes').text().toLowerCase();
-                    const project = $(this).find('.project-name').text().toLowerCase();
+                    const fileName = row.find('.file-name').text().toLowerCase();
+                    const version = row.find('.version-badge').text().toLowerCase();
+                    const notes = (row.data('notes') || '').toLowerCase();
+                    const project = row.find('.project-name').text().toLowerCase();
                     
                     if (!fileName.includes(searchTerm) && !version.includes(searchTerm) && 
                         !notes.includes(searchTerm) && !project.includes(searchTerm)) {
@@ -404,67 +419,64 @@
                     }
                 }
                 
-                // Date filter
-                if (showRow && dateFilter) {
-                    const uploadDate = $(this).find('.upload-date').text();
-                    const rowDate = new Date(uploadDate);
-                    const filterDate = new Date(dateFilter);
-                    
-                    if (rowDate.toDateString() !== filterDate.toDateString()) {
-                        showRow = false;
-                    }
-                }
-                
-                if (showRow) {
-                    $(this).show();
-                } else {
-                    $(this).hide();
-                }
+                row.toggle(showRow);
             });
             
             updateFileStats();
         }
 
+        function formatBytes(bytes, decimals = 2) {
+            if (!+bytes) return '0 Bytes'
+
+            const k = 1024;
+            const dm = decimals < 0 ? 0 : decimals;
+            const sizes = ['Bytes', 'KB', 'MB', 'GB', 'TB'];
+
+            const i = Math.floor(Math.log(bytes) / Math.log(k));
+
+            return `${parseFloat((bytes / Math.pow(k, i)).toFixed(dm))} ${sizes[i]}`
+        }
+
         function updateFileStats() {
             const visibleRows = $('.file-row:visible');
             const totalFiles = visibleRows.length;
-            let totalSize = 0;
+            let totalSizeBytes = 0;
+            const visibleProjects = new Set();
             
             visibleRows.each(function() {
-                const sizeText = $(this).find('.file-size').text();
-                // Basic size calculation - you might want to improve this
-                if (sizeText.includes('MB')) {
-                    totalSize += parseFloat(sizeText) * 1024 * 1024;
-                } else if (sizeText.includes('KB')) {
-                    totalSize += parseFloat(sizeText) * 1024;
-                } else if (sizeText.includes('GB')) {
-                    totalSize += parseFloat(sizeText) * 1024 * 1024 * 1024;
-                }
+                totalSizeBytes += Number($(this).data('file-size-bytes'));
+                visibleProjects.add($(this).data('project-id'));
             });
             
-            // Update stats
-            $('.stats-summary .stat-item:first strong').text(totalFiles);
+            // Update stats in the footer
+            const statsSummary = $('.stats-summary');
+            statsSummary.find('.stat-item:nth-child(1) strong').text(totalFiles);
+            statsSummary.find('.stat-item:nth-child(2) strong').text(formatBytes(totalSizeBytes));
+            statsSummary.find('.stat-item:nth-child(3) strong').text(visibleProjects.size);
             
             // Update project counts in filter cards
-            $('.project-filter-card').each(function() {
+            $('#all-count').text($('.file-row').length);
+            $('.project-filter-card[data-project-id!="all"]').each(function() {
                 const projectId = $(this).data('project-id');
-                let count = 0;
-                
-                if (projectId === 'all') {
-                    count = $('.file-row').length;
-                } else {
-                    count = $(`.file-row[data-project-id="${projectId}"]`).length;
-                }
-                
+                const count = $(`.file-row[data-project-id="${projectId}"]`).length;
                 $(this).find('.project-count-badge').text(count);
             });
         }
 
-        function filterByProject(projectName) {
-            // Legacy function for compatibility
-            filterFilesByProject(projectName === 'all' ? 'all' : projectName);
+        function showFileDetails(button) {
+            const row = $(button).closest('.file-row');
+            const fileName = row.data('file-name');
+            const version = row.data('version');
+            const notes = row.data('notes');
+            
+            $('#modalFileName').text(fileName);
+            $('#modalFileVersion').text(version);
+            $('#modalFileNotes').text(notes || "No notes provided for this file.");
+            
+            const detailsModal = new bootstrap.Modal(document.getElementById('fileDetailsModal'));
+            detailsModal.show();
         }
-
+        
         function initializeUpload() {
             const uploadArea = document.getElementById('uploadArea');
             const fileInput = document.getElementById('fileInput');
@@ -642,7 +654,7 @@
         }
 
         function downloadFile(fileId) {
-            window.location.href = '/Deployment/Download/' + fileId;
+            window.location.href = `/Deployment/Download/${fileId}`;
         }
 
         function deleteFile(fileId, fileName) {
@@ -666,11 +678,6 @@
                     }
                 });
             }
-        }
-
-        function showFileDetails(fileId) {
-            // TODO: Implement file details modal
-            toastr.info('File details feature coming soon!');
         }
     </script>
 } 

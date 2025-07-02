@@ -9,6 +9,10 @@
     {
       "library": "jquery@3.7.0",
       "destination": "wwwroot/lib/jquery/"
+    },
+    {
+      "library": "flatpickr@4.6.13",
+      "destination": "wwwroot/lib/flatpickr"
     }
   ]
-} 
+}
