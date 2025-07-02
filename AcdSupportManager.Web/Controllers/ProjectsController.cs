@@ -46,6 +46,9 @@ public class ProjectsController : Controller
             return Forbid();
         }
         
+        // Get active projects for the filter cards
+        var activeProjects = await _projectService.GetActiveProjectsAsync();
+        
         // Get all deploy files with project and user information
         var allFiles = await _fileManagementService.GetAllFilesWithDetailsAsync();
         
@@ -66,6 +69,7 @@ public class ProjectsController : Controller
             };
         }).OrderByDescending(f => f.UploadedAt).ToList();
 
+        ViewBag.ActiveProjects = activeProjects;
         ViewBag.CanUpload = (userRole == "Developer" || userRole == "Admin");
         ViewBag.CanDelete = (userRole == "Admin");
 

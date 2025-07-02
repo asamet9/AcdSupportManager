@@ -322,6 +322,186 @@
     margin-top: var(--space-8);
 }
 
+/* Project Filter Cards Styles */
+.project-filter-section {
+    margin-bottom: 2rem;
+}
+
+.filter-section-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.filter-section-title i {
+    color: var(--primary-500);
+}
+
+.project-filter-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1rem;
+}
+
+.project-filter-card {
+    background: var(--bg-primary);
+    border: 2px solid var(--border-primary);
+    border-radius: var(--radius-lg);
+    padding: 1rem;
+    cursor: pointer;
+    transition: var(--transition-base);
+    position: relative;
+    overflow: hidden;
+}
+
+.project-filter-card:hover {
+    border-color: var(--primary-300);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    transform: translateY(-2px);
+}
+
+.project-filter-card.active {
+    border-color: var(--primary-500);
+    background: linear-gradient(135deg, var(--primary-50) 0%, var(--primary-100) 100%);
+    box-shadow: 0 4px 12px rgba(var(--primary-500), 0.2);
+}
+
+.project-filter-card.active::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: var(--gradient-primary);
+}
+
+.project-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.75rem;
+}
+
+.project-card-icon {
+    width: 36px;
+    height: 36px;
+    background: var(--gradient-primary);
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1rem;
+}
+
+.project-count-badge {
+    background: var(--primary-500);
+    color: white;
+    padding: 0.25rem 0.5rem;
+    border-radius: var(--radius-full);
+    font-size: 0.75rem;
+    font-weight: 600;
+    min-width: 24px;
+    text-align: center;
+}
+
+.project-filter-card.active .project-count-badge {
+    background: var(--primary-600);
+}
+
+.project-card-content {
+    flex: 1;
+}
+
+.project-card-name {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin: 0 0 0.25rem 0;
+    line-height: 1.3;
+}
+
+.project-card-description {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    line-height: 1.4;
+    margin: 0;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.project-filter-card.active .project-card-name {
+    color: var(--primary-700);
+}
+
+.project-filter-card.active .project-card-description {
+    color: var(--primary-600);
+}
+
+/* Date Filter Styles */
+.date-filter {
+    position: relative;
+}
+
+.date-filter .form-control {
+    background: var(--bg-primary);
+    border: 1px solid var(--border-primary);
+    border-radius: var(--radius-md);
+    padding: 0.5rem 0.75rem;
+    font-size: 0.9rem;
+    transition: var(--transition-base);
+}
+
+.date-filter .form-control:focus {
+    border-color: var(--primary-500);
+    box-shadow: 0 0 0 3px rgba(var(--primary-500), 0.1);
+}
+
+/* Responsive adjustments for project filter cards */
+@media (max-width: 1024px) {
+    .project-filter-cards {
+        grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .project-filter-cards {
+        grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+        gap: 0.75rem;
+    }
+    
+    .project-filter-card {
+        padding: 0.75rem;
+    }
+    
+    .project-card-icon {
+        width: 32px;
+        height: 32px;
+        font-size: 0.9rem;
+    }
+    
+    .project-card-name {
+        font-size: 0.85rem;
+    }
+    
+    .project-card-description {
+        font-size: 0.75rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .project-filter-cards {
+        grid-template-columns: 1fr;
+    }
+}
+
 /* Project Card Styles */
 .project-card {
     background: var(--bg-primary);

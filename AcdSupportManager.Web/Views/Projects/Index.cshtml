@@ -20,34 +20,79 @@
                 Upload Files
             </button>
         }
-        <div class="dropdown">
-            <button class="btn btn-outline dropdown-toggle" type="button" data-bs-toggle="dropdown">
-                <i class="fas fa-filter"></i>
-                Filter
-            </button>
-            <ul class="dropdown-menu">
-                <li><a class="dropdown-item" href="#" onclick="filterByProject('all')">All Projects</a></li>
-                <li><hr class="dropdown-divider"></li>
-                <li><a class="dropdown-item" href="#" onclick="filterByProject('Project A')">Project A</a></li>
-                <li><a class="dropdown-item" href="#" onclick="filterByProject('Project B')">Project B</a></li>
-                <li><a class="dropdown-item" href="#" onclick="filterByProject('Project C')">Project C</a></li>
-                <li><a class="dropdown-item" href="#" onclick="filterByProject('Project D')">Project D</a></li>
-                <li><a class="dropdown-item" href="#" onclick="filterByProject('Project E')">Project E</a></li>
-            </ul>
-        </div>
     </div>
 </div>
 
 <div class="files-container">
+    <!-- Project Filter Cards -->
+    @if (ViewBag.ActiveProjects != null && ((IEnumerable<AcdSupportManager.Core.Entities.Project>)ViewBag.ActiveProjects).Any())
+    {
+        <div class="project-filter-section mb-4">
+            <h5 class="filter-section-title">
+                <i class="fas fa-filter"></i>
+                Filter by Project
+            </h5>
+            <div class="project-filter-cards">
+                <div class="project-filter-card active" data-project-id="all" onclick="filterFilesByProject('all')">
+                    <div class="project-card-header">
+                        <div class="project-card-icon">
+                            <i class="fas fa-globe"></i>
+                        </div>
+                        <div class="project-card-status">
+                            <span class="project-count-badge" id="all-count">@Model.Count()</span>
+                        </div>
+                    </div>
+                    <div class="project-card-content">
+                        <h6 class="project-card-name">All Projects</h6>
+                        <p class="project-card-description">Show all deployment files</p>
+                    </div>
+                </div>
+                
+                @foreach (var project in (IEnumerable<AcdSupportManager.Core.Entities.Project>)ViewBag.ActiveProjects)
+                {
+                    var projectFileCount = Model.Count(f => f.ProjectId == project.Id);
+                    <div class="project-filter-card" data-project-id="@project.Id" onclick="filterFilesByProject(@project.Id)">
+                        <div class="project-card-header">
+                            <div class="project-card-icon">
+                                <i class="fas fa-folder-open"></i>
+                            </div>
+                            <div class="project-card-status">
+                                <span class="project-count-badge">@projectFileCount</span>
+                            </div>
+                        </div>
+                        <div class="project-card-content">
+                            <h6 class="project-card-name">@project.Name</h6>
+                            <p class="project-card-description">
+                                @if (!string.IsNullOrEmpty(project.Description))
+                                {
+                                    @project.Description
+                                }
+                                else
+                                {
+                                    <span class="text-muted">@projectFileCount files available</span>
+                                }
+                            </p>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    }
+
     <div class="search-section mb-4">
         <div class="row">
-            <div class="col-md-6">
+            <div class="col-md-4">
                 <div class="search-box">
                     <input type="text" id="fileSearch" placeholder="Search files, versions, or notes..." class="form-control">
                     <i class="fas fa-search search-icon"></i>
                 </div>
             </div>
-            <div class="col-md-6">
+            <div class="col-md-4">
+                <div class="date-filter">
+                    <input type="date" id="dateFilter" class="form-control" placeholder="Filter by upload date">
+                </div>
+            </div>
+            <div class="col-md-4">
                 <div class="view-options">
                     <div class="btn-group" role="group">
                         <input type="radio" class="btn-check" name="viewType" id="listView" checked>
@@ -82,7 +127,7 @@
                 <tbody>
                     @foreach (var file in Model)
                     {
-                        <tr class="file-row" data-project="@file.ProjectName">
+                        <tr class="file-row" data-project="@file.ProjectName" data-project-id="@file.ProjectId">
                             <td class="file-info-cell">
                                 <div class="file-info">
                                     <i class="@GetFileIcon(file.OriginalFileName) file-type-icon"></i>
@@ -305,44 +350,119 @@
 
         function initializeSearch() {
             $('#fileSearch').on('input', function() {
-                const searchTerm = $(this).val().toLowerCase();
-                const fileRows = $('.file-row');
+                applyAllFilters();
+            });
+            
+            $('#dateFilter').on('change', function() {
+                applyAllFilters();
+            });
+        }
+
+        function initializeFilters() {
+            // Project filter functionality is handled by filterFilesByProject function
+        }
+
+        // Global variable to track current project filter
+        let currentProjectFilter = 'all';
+
+        function filterFilesByProject(projectId) {
+            currentProjectFilter = projectId;
+            
+            // Update active state of project cards
+            $('.project-filter-card').removeClass('active');
+            $(`.project-filter-card[data-project-id="${projectId}"]`).addClass('active');
+            
+            applyAllFilters();
+        }
+
+        function applyAllFilters() {
+            const searchTerm = $('#fileSearch').val().toLowerCase();
+            const dateFilter = $('#dateFilter').val();
+            const fileRows = $('.file-row');
+            
+            fileRows.each(function() {
+                let showRow = true;
                 
-                fileRows.each(function() {
+                // Project filter
+                if (currentProjectFilter !== 'all') {
+                    const rowProjectId = $(this).data('project-id') || $(this).find('[data-project-id]').data('project-id');
+                    if (rowProjectId != currentProjectFilter) {
+                        showRow = false;
+                    }
+                }
+                
+                // Search filter
+                if (showRow && searchTerm) {
                     const fileName = $(this).find('.file-name').text().toLowerCase();
                     const version = $(this).find('.version-badge').text().toLowerCase();
                     const notes = $(this).find('.file-notes').text().toLowerCase();
                     const project = $(this).find('.project-name').text().toLowerCase();
                     
-                    if (fileName.includes(searchTerm) || version.includes(searchTerm) || 
-                        notes.includes(searchTerm) || project.includes(searchTerm)) {
-                        $(this).show();
-                    } else {
-                        $(this).hide();
+                    if (!fileName.includes(searchTerm) && !version.includes(searchTerm) && 
+                        !notes.includes(searchTerm) && !project.includes(searchTerm)) {
+                        showRow = false;
                     }
-                });
+                }
+                
+                // Date filter
+                if (showRow && dateFilter) {
+                    const uploadDate = $(this).find('.upload-date').text();
+                    const rowDate = new Date(uploadDate);
+                    const filterDate = new Date(dateFilter);
+                    
+                    if (rowDate.toDateString() !== filterDate.toDateString()) {
+                        showRow = false;
+                    }
+                }
+                
+                if (showRow) {
+                    $(this).show();
+                } else {
+                    $(this).hide();
+                }
+            });
+            
+            updateFileStats();
+        }
+
+        function updateFileStats() {
+            const visibleRows = $('.file-row:visible');
+            const totalFiles = visibleRows.length;
+            let totalSize = 0;
+            
+            visibleRows.each(function() {
+                const sizeText = $(this).find('.file-size').text();
+                // Basic size calculation - you might want to improve this
+                if (sizeText.includes('MB')) {
+                    totalSize += parseFloat(sizeText) * 1024 * 1024;
+                } else if (sizeText.includes('KB')) {
+                    totalSize += parseFloat(sizeText) * 1024;
+                } else if (sizeText.includes('GB')) {
+                    totalSize += parseFloat(sizeText) * 1024 * 1024 * 1024;
+                }
+            });
+            
+            // Update stats
+            $('.stats-summary .stat-item:first strong').text(totalFiles);
+            
+            // Update project counts in filter cards
+            $('.project-filter-card').each(function() {
+                const projectId = $(this).data('project-id');
+                let count = 0;
+                
+                if (projectId === 'all') {
+                    count = $('.file-row').length;
+                } else {
+                    count = $(`.file-row[data-project-id="${projectId}"]`).length;
+                }
+                
+                $(this).find('.project-count-badge').text(count);
             });
         }
 
-        function initializeFilters() {
-            // Project filter functionality is already implemented in filterByProject function
-        }
-
         function filterByProject(projectName) {
-            const fileRows = $('.file-row');
-            
-            if (projectName === 'all') {
-                fileRows.show();
-            } else {
-                fileRows.each(function() {
-                    const rowProject = $(this).data('project');
-                    if (rowProject === projectName) {
-                        $(this).show();
-                    } else {
-                        $(this).hide();
-                    }
-                });
-            }
+            // Legacy function for compatibility
+            filterFilesByProject(projectName === 'all' ? 'all' : projectName);
         }
 
         function initializeUpload() {
