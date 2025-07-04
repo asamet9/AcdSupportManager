@@ -1,0 +1,46 @@
+# Visual Studio
+.vs/
+*.user
+*.suo
+
+# Build çıktıları
+bin/
+obj/
+*.exe
+*.dll
+*.app
+*.log
+
+# Rider / JetBrains klasörleri
+.idea/
+
+# ASP.NET / dotnet configleri
+appsettings.Development.json
+appsettings.Local.json
+appsettings.*.json
+launchSettings.json
+
+# Paketler (nuget vs)
+*.nupkg
+packages/
+.nuget/
+
+# Temporary
+*.tmp
+*.bak
+*.cache
+
+# Publish çıktıları
+publish/
+out/
+
+# Git merge/rebase geçici dosyaları
+*.orig
+
+# OS dosyaları
+Thumbs.db
+.DS_Store
+
+# wwwroot dışı dış kütüphaneler (kendin ayarlayabilirsin)
+node_modules/
+wwwroot/lib/

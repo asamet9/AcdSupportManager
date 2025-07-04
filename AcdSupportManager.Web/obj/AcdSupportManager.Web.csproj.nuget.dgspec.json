@@ -1,23 +1,23 @@
 {
   "format": 1,
   "restore": {
-    "D:\\Projects\\AcdSupportManager\\AcdSupportManager.Web\\AcdSupportManager.Web.csproj": {}
+    "C:\\repos\\AcdSupportManager\\AcdSupportManager.Web\\AcdSupportManager.Web.csproj": {}
   },
   "projects": {
-    "D:\\Projects\\AcdSupportManager\\AcdSupportManager.Business\\AcdSupportManager.Business.csproj": {
+    "C:\\repos\\AcdSupportManager\\AcdSupportManager.Business\\AcdSupportManager.Business.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "D:\\Projects\\AcdSupportManager\\AcdSupportManager.Business\\AcdSupportManager.Business.csproj",
+        "projectUniqueName": "C:\\repos\\AcdSupportManager\\AcdSupportManager.Business\\AcdSupportManager.Business.csproj",
         "projectName": "AcdSupportManager.Business",
-        "projectPath": "D:\\Projects\\AcdSupportManager\\AcdSupportManager.Business\\AcdSupportManager.Business.csproj",
-        "packagesPath": "C:\\Users\\MERT\\.nuget\\packages\\",
-        "outputPath": "D:\\Projects\\AcdSupportManager\\AcdSupportManager.Business\\obj\\",
+        "projectPath": "C:\\repos\\AcdSupportManager\\AcdSupportManager.Business\\AcdSupportManager.Business.csproj",
+        "packagesPath": "C:\\Users\\Ali Samet\\.nuget\\packages\\",
+        "outputPath": "C:\\repos\\AcdSupportManager\\AcdSupportManager.Business\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
         ],
         "configFilePaths": [
-          "C:\\Users\\MERT\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\Ali Samet\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
@@ -26,15 +26,14 @@
         ],
         "sources": {
           "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
-          "C:\\Program Files\\dotnet\\library-packs": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
           "net8.0": {
             "targetAlias": "net8.0",
             "projectReferences": {
-              "D:\\Projects\\AcdSupportManager\\AcdSupportManager.Core\\AcdSupportManager.Core.csproj": {
-                "projectPath": "D:\\Projects\\AcdSupportManager\\AcdSupportManager.Core\\AcdSupportManager.Core.csproj"
+              "C:\\repos\\AcdSupportManager\\AcdSupportManager.Core\\AcdSupportManager.Core.csproj": {
+                "projectPath": "C:\\repos\\AcdSupportManager\\AcdSupportManager.Core\\AcdSupportManager.Core.csproj"
               }
             }
           }
@@ -96,20 +95,20 @@
         }
       }
     },
-    "D:\\Projects\\AcdSupportManager\\AcdSupportManager.Core\\AcdSupportManager.Core.csproj": {
+    "C:\\repos\\AcdSupportManager\\AcdSupportManager.Core\\AcdSupportManager.Core.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "D:\\Projects\\AcdSupportManager\\AcdSupportManager.Core\\AcdSupportManager.Core.csproj",
+        "projectUniqueName": "C:\\repos\\AcdSupportManager\\AcdSupportManager.Core\\AcdSupportManager.Core.csproj",
         "projectName": "AcdSupportManager.Core",
-        "projectPath": "D:\\Projects\\AcdSupportManager\\AcdSupportManager.Core\\AcdSupportManager.Core.csproj",
-        "packagesPath": "C:\\Users\\MERT\\.nuget\\packages\\",
-        "outputPath": "D:\\Projects\\AcdSupportManager\\AcdSupportManager.Core\\obj\\",
+        "projectPath": "C:\\repos\\AcdSupportManager\\AcdSupportManager.Core\\AcdSupportManager.Core.csproj",
+        "packagesPath": "C:\\Users\\Ali Samet\\.nuget\\packages\\",
+        "outputPath": "C:\\repos\\AcdSupportManager\\AcdSupportManager.Core\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
         ],
         "configFilePaths": [
-          "C:\\Users\\MERT\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\Ali Samet\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
@@ -118,7 +117,6 @@
         ],
         "sources": {
           "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
-          "C:\\Program Files\\dotnet\\library-packs": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
@@ -162,20 +160,20 @@
         }
       }
     },
-    "D:\\Projects\\AcdSupportManager\\AcdSupportManager.DataAccess\\AcdSupportManager.DataAccess.csproj": {
+    "C:\\repos\\AcdSupportManager\\AcdSupportManager.DataAccess\\AcdSupportManager.DataAccess.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "D:\\Projects\\AcdSupportManager\\AcdSupportManager.DataAccess\\AcdSupportManager.DataAccess.csproj",
+        "projectUniqueName": "C:\\repos\\AcdSupportManager\\AcdSupportManager.DataAccess\\AcdSupportManager.DataAccess.csproj",
         "projectName": "AcdSupportManager.DataAccess",
-        "projectPath": "D:\\Projects\\AcdSupportManager\\AcdSupportManager.DataAccess\\AcdSupportManager.DataAccess.csproj",
-        "packagesPath": "C:\\Users\\MERT\\.nuget\\packages\\",
-        "outputPath": "D:\\Projects\\AcdSupportManager\\AcdSupportManager.DataAccess\\obj\\",
+        "projectPath": "C:\\repos\\AcdSupportManager\\AcdSupportManager.DataAccess\\AcdSupportManager.DataAccess.csproj",
+        "packagesPath": "C:\\Users\\Ali Samet\\.nuget\\packages\\",
+        "outputPath": "C:\\repos\\AcdSupportManager\\AcdSupportManager.DataAccess\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
         ],
         "configFilePaths": [
-          "C:\\Users\\MERT\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\Ali Samet\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
@@ -184,15 +182,14 @@
         ],
         "sources": {
           "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
-          "C:\\Program Files\\dotnet\\library-packs": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
           "net8.0": {
             "targetAlias": "net8.0",
             "projectReferences": {
-              "D:\\Projects\\AcdSupportManager\\AcdSupportManager.Core\\AcdSupportManager.Core.csproj": {
-                "projectPath": "D:\\Projects\\AcdSupportManager\\AcdSupportManager.Core\\AcdSupportManager.Core.csproj"
+              "C:\\repos\\AcdSupportManager\\AcdSupportManager.Core\\AcdSupportManager.Core.csproj": {
+                "projectPath": "C:\\repos\\AcdSupportManager\\AcdSupportManager.Core\\AcdSupportManager.Core.csproj"
               }
             }
           }
@@ -238,20 +235,20 @@
         }
       }
     },
-    "D:\\Projects\\AcdSupportManager\\AcdSupportManager.Web\\AcdSupportManager.Web.csproj": {
+    "C:\\repos\\AcdSupportManager\\AcdSupportManager.Web\\AcdSupportManager.Web.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "D:\\Projects\\AcdSupportManager\\AcdSupportManager.Web\\AcdSupportManager.Web.csproj",
+        "projectUniqueName": "C:\\repos\\AcdSupportManager\\AcdSupportManager.Web\\AcdSupportManager.Web.csproj",
         "projectName": "AcdSupportManager.Web",
-        "projectPath": "D:\\Projects\\AcdSupportManager\\AcdSupportManager.Web\\AcdSupportManager.Web.csproj",
-        "packagesPath": "C:\\Users\\MERT\\.nuget\\packages\\",
-        "outputPath": "D:\\Projects\\AcdSupportManager\\AcdSupportManager.Web\\obj\\",
+        "projectPath": "C:\\repos\\AcdSupportManager\\AcdSupportManager.Web\\AcdSupportManager.Web.csproj",
+        "packagesPath": "C:\\Users\\Ali Samet\\.nuget\\packages\\",
+        "outputPath": "C:\\repos\\AcdSupportManager\\AcdSupportManager.Web\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
         ],
         "configFilePaths": [
-          "C:\\Users\\MERT\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\Ali Samet\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
@@ -260,21 +257,20 @@
         ],
         "sources": {
           "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
-          "C:\\Program Files\\dotnet\\library-packs": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
           "net8.0": {
             "targetAlias": "net8.0",
             "projectReferences": {
-              "D:\\Projects\\AcdSupportManager\\AcdSupportManager.Business\\AcdSupportManager.Business.csproj": {
-                "projectPath": "D:\\Projects\\AcdSupportManager\\AcdSupportManager.Business\\AcdSupportManager.Business.csproj"
+              "C:\\repos\\AcdSupportManager\\AcdSupportManager.Business\\AcdSupportManager.Business.csproj": {
+                "projectPath": "C:\\repos\\AcdSupportManager\\AcdSupportManager.Business\\AcdSupportManager.Business.csproj"
               },
-              "D:\\Projects\\AcdSupportManager\\AcdSupportManager.Core\\AcdSupportManager.Core.csproj": {
-                "projectPath": "D:\\Projects\\AcdSupportManager\\AcdSupportManager.Core\\AcdSupportManager.Core.csproj"
+              "C:\\repos\\AcdSupportManager\\AcdSupportManager.Core\\AcdSupportManager.Core.csproj": {
+                "projectPath": "C:\\repos\\AcdSupportManager\\AcdSupportManager.Core\\AcdSupportManager.Core.csproj"
               },
-              "D:\\Projects\\AcdSupportManager\\AcdSupportManager.DataAccess\\AcdSupportManager.DataAccess.csproj": {
-                "projectPath": "D:\\Projects\\AcdSupportManager\\AcdSupportManager.DataAccess\\AcdSupportManager.DataAccess.csproj"
+              "C:\\repos\\AcdSupportManager\\AcdSupportManager.DataAccess\\AcdSupportManager.DataAccess.csproj": {
+                "projectPath": "C:\\repos\\AcdSupportManager\\AcdSupportManager.DataAccess\\AcdSupportManager.DataAccess.csproj"
               }
             }
           }

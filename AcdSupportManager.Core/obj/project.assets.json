@@ -8,23 +8,23 @@
     "net8.0": []
   },
   "packageFolders": {
-    "C:\\Users\\MERT\\.nuget\\packages\\": {},
+    "C:\\Users\\Ali Samet\\.nuget\\packages\\": {},
     "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages": {}
   },
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "D:\\Projects\\AcdSupportManager\\AcdSupportManager.Core\\AcdSupportManager.Core.csproj",
+      "projectUniqueName": "C:\\repos\\AcdSupportManager\\AcdSupportManager.Core\\AcdSupportManager.Core.csproj",
       "projectName": "AcdSupportManager.Core",
-      "projectPath": "D:\\Projects\\AcdSupportManager\\AcdSupportManager.Core\\AcdSupportManager.Core.csproj",
-      "packagesPath": "C:\\Users\\MERT\\.nuget\\packages\\",
-      "outputPath": "D:\\Projects\\AcdSupportManager\\AcdSupportManager.Core\\obj\\",
+      "projectPath": "C:\\repos\\AcdSupportManager\\AcdSupportManager.Core\\AcdSupportManager.Core.csproj",
+      "packagesPath": "C:\\Users\\Ali Samet\\.nuget\\packages\\",
+      "outputPath": "C:\\repos\\AcdSupportManager\\AcdSupportManager.Core\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
         "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
       ],
       "configFilePaths": [
-        "C:\\Users\\MERT\\AppData\\Roaming\\NuGet\\NuGet.Config",
+        "C:\\Users\\Ali Samet\\AppData\\Roaming\\NuGet\\NuGet.Config",
         "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
         "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
       ],
@@ -33,7 +33,6 @@
       ],
       "sources": {
         "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
-        "C:\\Program Files\\dotnet\\library-packs": {},
         "https://api.nuget.org/v3/index.json": {}
       },
       "frameworks": {

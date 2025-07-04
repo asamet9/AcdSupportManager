@@ -57,9 +57,9 @@ BEGIN
     
     -- Definitions sub-menus (Level 2) - Only Admin can access
     INSERT INTO Menus (Name, Description, Icon, Url, Controller, [Action], [Order], IsActive, RequiredRole, MenuType, ParentId, CreatedAt) VALUES
-    ('Users', 'Manage system users and roles', 'fas fa-users', '/Definitions/Users', 'Definitions', 'Users', 1, 1, 'Admin', 'Navigation', @DefinitionsId, GETUTCDATE()),
-    ('Menus', 'Manage system navigation menus', 'fas fa-sitemap', '/Definitions/Menus', 'Definitions', 'Menus', 2, 1, 'Admin', 'Navigation', @DefinitionsId, GETUTCDATE()),
-    ('Projects', 'Manage project definitions', 'fas fa-project-diagram', '/Definitions/Projects', 'Definitions', 'Projects', 3, 1, 'Admin', 'Navigation', @DefinitionsId, GETUTCDATE()),
+    ('Users', 'Manage system users and roles', 'fas fa-users', '/Users/Index', 'Definitions', 'Users', 1, 1, 'Admin', 'Navigation', @DefinitionsId, GETUTCDATE()),
+    ('Menus', 'Manage system navigation menus', 'fas fa-sitemap', '/Menus/Index', 'Definitions', 'Menus', 2, 1, 'Admin', 'Navigation', @DefinitionsId, GETUTCDATE()),
+    ('Projects', 'Manage project definitions', 'fas fa-project-diagram', '/ProjectManagement/Index', 'Definitions', 'Projects', 3, 1, 'Admin', 'Navigation', @DefinitionsId, GETUTCDATE()),
     ('Customers', 'Manage customer definitions', 'fas fa-handshake', '/Definitions/Customers', 'Definitions', 'Customers', 4, 1, 'Admin', 'Navigation', @DefinitionsId, GETUTCDATE());
     
     PRINT 'Default menu items inserted successfully.';
