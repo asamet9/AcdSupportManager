@@ -11,7 +11,7 @@ public interface IFileManagementService
     Task<IEnumerable<DeployFile>> GetProjectFilesAsync(int projectId);
     Task<IEnumerable<DeployFile>> GetUserFilesAsync(int userId);
     Task<IEnumerable<DeployFile>> GetRecentFilesAsync(int count = 10);
-    Task<IEnumerable<DeployFile>> GetAllFilesWithDetailsAsync();
+    Task<IEnumerable<DeployFile>> GetAllFilesWithDetailsAsync(); // tüm dosyalarý getirme komutu revize edildi
     Task<DeployFile?> GetFileByIdAsync(int fileId);
     Task<string> GenerateFileNameAsync(string originalFileName, string projectName, string version);
     Task<bool> ValidateFileAsync(IFormFile file);

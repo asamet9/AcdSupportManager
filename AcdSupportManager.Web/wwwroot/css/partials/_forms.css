@@ -11,13 +11,13 @@
     display: block;
     font-size: var(--font-size-sm);
     font-weight: 600;
-    color: var(--text-primary);
+    color: #d32f2f;
     margin-bottom: 0.5rem;
     line-height: var(--line-height-normal);
 }
 
 .form-label i {
-    color: var(--primary-color);
+    color: palevioletred;
     margin-right: 0.5rem;
 }
 
@@ -297,6 +297,7 @@ select.form-control {
 .form-row .form-group {
     flex: 1;
     margin-bottom: 0;
+    color:red;
 }
 
 .form-inline {
@@ -556,8 +557,14 @@ select.form-control {
     opacity: 0.6;
 }
 
-.btn-disabled:hover {
-    background-color: var(--bg-light);
-    color: var(--text-muted);
-    border-color: var(--border-color);
+    .btn-disabled:hover {
+        background-color: var(--bg-light);
+        color: var(--text-muted);
+        border-color: var(--border-color);
+        label .form-label, label.form-label.required
+
+{
+    color: #1a73e8 !important; 
+}
+
 } 

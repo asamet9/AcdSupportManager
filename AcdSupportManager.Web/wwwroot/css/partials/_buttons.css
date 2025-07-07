@@ -379,4 +379,8 @@
     .form-actions.between {
         flex-direction: column-reverse;
     }
-} 
+}
+
+.btn btn-sm btn-outline-success {
+    color: #fff !important;
+}

@@ -383,18 +383,19 @@
     align-items: center;
     gap: var(--space-2);
     padding: var(--space-2) var(--space-4);
-    color: #0F172A;
+    color: azure;
     font-weight: var(--font-weight-medium);
     border-radius: var(--radius-md);
     transition: var(--transition-base);
     text-decoration: none;
 }
 
-.btn-login:hover {
-    color: var(--primary-500);
-    background-color: var(--bg-secondary);
-    text-decoration: none;
-}
+    .btn-login:hover {
+        color: var(--primary-500);
+        background-color: var(--bg-secondary);
+        text-decoration: none;
+       
+    }
 
 .btn-register {
     display: flex;

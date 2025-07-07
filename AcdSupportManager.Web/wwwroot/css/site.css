@@ -68,7 +68,7 @@
 .auth-title {
     font-size: var(--font-size-xl);
     font-weight: var(--font-weight-semibold);
-    color: var(--text-primary);
+    color: #6366F1 !important;
     margin-bottom: var(--space-2);
 }
 
@@ -83,6 +83,7 @@
     position: relative;
     color: var(--text-muted);
     font-size: var(--font-size-sm);
+
 }
 
 .auth-divider::before {
@@ -96,12 +97,17 @@
     z-index: 1;
 }
 
-.auth-divider span {
-    background: var(--bg-primary);
-    padding: 0 var(--space-4);
-    position: relative;
-    z-index: 2;
-}
+    .auth-divider span {
+        position: relative !important;
+        z-index: 2 !important;
+        position: relative;
+        background: #1E293B !important; /* Arka plan rengi */
+        border-radius: 1.5rem !important; /* Yuvarlak köþe */
+        padding: 0.25em 1em !important; /* Ýç boþluk */
+        box-shadow: 0 1px 6px rgba(0,0,0,0.04) !important; /* Hafif gölge */
+        display: inline-block !important;
+        border: 1px solid #eee !important; /* Ýsteðe baðlý: hafif kenarlýk */
+    }
 
 .auth-footer {
     text-align: center;
@@ -314,4 +320,22 @@
     .no-page-break {
         page-break-inside: avoid;
     }
-} 
+}
+.btn-outline-danger:hover,
+.btn-outline-danger:focus,
+.btn-outline-danger:active {
+    color: #fff !important;
+    background-color: var(--primary-500) !important; /* Projenin ana moru */
+    border-color: var(--primary-500) !important;
+}
+.btn-outline-danger:hover,
+.btn-outline-danger:focus,
+.btn-outline-danger:active {
+    color: #fff !important;
+    background-color: var(--primary-500) !important;
+    border-color: var(--primary-500) !important;
+}
+.btn-outline-success,
+.btn-outline-warning {
+    color: white !important;
+}
