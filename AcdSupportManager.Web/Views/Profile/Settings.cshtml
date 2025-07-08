@@ -6,7 +6,7 @@
     var currentTheme = ViewBag.CurrentTheme as string ?? "default";
 }
 
-<div class="container-fluid">
+<div class="container-fluid centered-settings">
     <div class="page-header">
         <div class="page-header-content">
             <div class="page-title">
@@ -392,6 +392,75 @@
     </script>
     
     <style>
+        .centered-settings {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .settings-card {
+            margin-bottom: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.05);
+        }
+
+        /* Tema kartlarýný yan yana göstermek için grid */
+
+
+        .settings-content .theme-grid {
+            display: flex !important;
+            flex-wrap: wrap !important;
+            gap: 20px !important;
+            justify-content: center !important;
+        }
+
+    
+
+        .theme-card {
+            width: 220px;
+            padding: 15px;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            background: white;
+            display:inline-block;
+        }
+
+            .theme-card.selected {
+                border-color: #007bff;
+                box-shadow: 0 0 10px rgba(0, 123, 255, 0.3);
+            }
+
+        .theme-preview {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .theme-colors {
+            display: flex;
+            gap: 5px;
+            margin-bottom: 10px;
+        }
+
+        .color-sample {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+        }
+
+        .theme-actions {
+            margin-top: 10px;
+            text-align: center;
+        }
+
+
+
+
+
+
+
+
+
+    // adsas
         .page-header {
             margin-bottom: 2rem;
         }

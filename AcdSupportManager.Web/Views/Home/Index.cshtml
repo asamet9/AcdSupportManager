@@ -126,7 +126,7 @@
                             <div class="upload-area" id="uploadArea">
                                 <div class="upload-content">
                                     <i class="fas fa-cloud-upload-alt upload-icon"></i>
-                                    <h4>Drag & Drop Files Here</h4>
+                                    <h4 class="dadfiles">Drag & Drop Files Here</h4>
                                     <p>or click to browse files/folders</p>
                                     <input type="file" id="fileInput" name="File" multiple style="display: none;">
                                 </div>
@@ -408,6 +408,7 @@
 }
 
 <style>
+   
     .upload-area {
         border: 2px dashed #ddd;
         border-radius: 8px;
@@ -419,12 +420,13 @@
     
     .upload-area:hover, .upload-area.drag-over {
         border-color: #007bff;
-        background-color: #f8f9fa;
+        background-color: #6F42C1;
+      
     }
     
     .upload-icon {
         font-size: 48px;
-        color: #6c757d;
+        color: #fff;
         margin-bottom: 16px;
     }
     
@@ -484,4 +486,5 @@
         background-color: #6c757d;
         color: white;
     }
+    
 </style> 

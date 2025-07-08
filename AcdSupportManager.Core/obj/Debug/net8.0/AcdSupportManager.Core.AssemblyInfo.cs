@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("AcdSupportManager.Core")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+5994613bfd472c3e77ed59f70714a52553019dbb")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+821eb745afed7b91eef0518ef405571396083889")]
 [assembly: System.Reflection.AssemblyProductAttribute("AcdSupportManager.Core")]
 [assembly: System.Reflection.AssemblyTitleAttribute("AcdSupportManager.Core")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

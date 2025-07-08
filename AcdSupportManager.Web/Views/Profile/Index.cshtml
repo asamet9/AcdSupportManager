@@ -115,7 +115,7 @@
         <div class="col-xl-8 col-lg-7">
             <!-- Activity Statistics -->
             <div class="row mb-4">
-                <div class="col-md-6">
+                <div class="col-md-6" id="_col-md-6">
                     <div class="stats-card stats-primary">
                         <div class="stats-icon">
                             <i class="fas fa-upload"></i>
@@ -127,7 +127,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="col-md-6">
+                <div class="col-md-6" id="_col-md-6">
                     <div class="stats-card stats-info">
                         <div class="stats-icon">
                             <i class="fas fa-database"></i>
@@ -204,8 +204,8 @@
                                     <i class="fas fa-folder-open"></i>
                                 </div>
                                 <div class="action-content">
-                                    <h6>View Projects</h6>
-                                    <p>Browse and manage deployment projects</p>
+                                    <h6>My Projects</h6>
+                                    <p>See the projects you're working on and the files uploaded to them.</p>
                                 </div>
                             </a>
                             
@@ -214,8 +214,8 @@
                                     <i class="fas fa-upload"></i>
                                 </div>
                                 <div class="action-content">
-                                    <h6>Upload Files</h6>
-                                    <p>Upload new deployment files</p>
+                                    <h6>Uploaded files</h6>
+                                    <p>See all the files you have uploaded to the system so far.</p>
                                 </div>
                             </a>
                         }
@@ -251,6 +251,16 @@
 
 @section Scripts {
     <style>
+
+        .btn:hover{
+
+           color:white;
+
+        }
+
+        #_col-md-6{
+            display: inline-block;
+        }
         .page-header {
             margin-bottom: 2rem;
         }

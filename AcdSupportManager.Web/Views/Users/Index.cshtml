@@ -38,6 +38,7 @@
     <!-- User Statistics Cards -->
     <div class="row mb-4">
         <div class="col-md-3">
+            
             <div class="stats-card stats-primary">
                 <div class="stats-icon">
                     <i class="fas fa-users"></i>
@@ -46,9 +47,12 @@
                     <h3>@Model.Count()</h3>
                     <p>Total Users</p>
                 </div>
-            </div>
+                </div>
+            
+        
         </div>
         <div class="col-md-3">
+           
             <div class="stats-card stats-success">
                 <div class="stats-icon">
                     <i class="fas fa-user-check"></i>
@@ -60,6 +64,7 @@
             </div>
         </div>
         <div class="col-md-3">
+           
             <div class="stats-card stats-warning">
                 <div class="stats-icon">
                     <i class="fas fa-user-shield"></i>
@@ -233,6 +238,61 @@
 
 @section Scripts {
     <style>
+
+
+        .table td,
+        .table th {
+            padding: 14px 20px; /* Yukarý-aþaðý 14px, sað-sol 20px */
+            vertical-align: middle;
+        }
+
+       
+        .table tbody tr {
+            border-bottom: 1px dashed #dee2e6; /* Ýnce ve silik gri çizgi */
+        }
+
+        .table {
+            border-collapse: collapse; /* Tabloda çizgilerin düzgün görünmesini saðlar */
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 10p.action-buttons > *
+
+        {
+            margin-right: 6px;
+        }
+
+        x; /* avatar ve metin arasý boþluk */
+        }
+
+        .user-avatar-small {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background-color: #6c757d;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+        }
+
+        .contact-info {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .action-buttons > * {
+            margin-right: 6px;
+        }
+
+        .col-md-3{
+            display: inline-block;
+
+        }
         .page-header {
             margin-bottom: 2rem;
         }
@@ -267,6 +327,7 @@
             gap: 1rem;
             transition: all 0.3s ease;
             margin-bottom: 1rem;
+            
         }
 
         .stats-card:hover {
@@ -339,11 +400,13 @@
         .user-details .user-name {
             font-weight: 600;
             color: var(--text-primary);
+            text-align: center;
         }
 
         .user-details .username {
             font-size: 0.8rem;
             color: var(--text-muted);
+            text-align:center;
         }
 
         .contact-info {
