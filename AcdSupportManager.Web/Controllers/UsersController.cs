@@ -313,4 +313,55 @@ public class UsersController : Controller
             return Json(false);
         }
     }
+
+    // POST: Users/UpdateRole
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> UpdateRole(int userId, string newRole)
+    {
+        try
+        {
+            // Get current user
+            var user = await _userService.GetUserByIdAsync(userId);
+            if (user == null)
+            {
+                return Json(new { success = false, message = "User not found." });
+            }
+
+            // Validate role
+            var availableRoles = await _userService.GetAvailableRolesAsync();
+            if (!availableRoles.Contains(newRole))
+            {
+                return Json(new { success = false, message = "Invalid role." });
+            }
+
+            // Create update DTO with only role change
+            var updateDto = new UpdateUserDto
+            {
+                Id = user.Id,
+                UserName = user.UserName,
+                Email = user.Email,
+                FullName = user.FullName,
+                Role = newRole,
+                IsActive = user.IsActive,
+                Theme = user.Theme
+            };
+
+            // Update user
+            var success = await _userService.UpdateUserAsync(updateDto);
+            if (success)
+            {
+                return Json(new { success = true, message = $"User role updated to {newRole} successfully." });
+            }
+            else
+            {
+                return Json(new { success = false, message = "Failed to update user role." });
+            }
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Error occurred while updating user role for ID: {UserId}", userId);
+            return Json(new { success = false, message = "Error occurred while updating user role." });
+        }
+    }
 } 

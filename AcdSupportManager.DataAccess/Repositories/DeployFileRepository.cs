@@ -66,15 +66,15 @@ public class DeployFileRepository : BaseRepository, IDeployFileRepository
 
     public async Task<IEnumerable<DeployFile>> GetByUserIdAsync(int userId)
     {
-        const string query = @"
-            SELECT df.Id, df.Version, df.Notes, df.FilePath, df.OriginalFileName, 
-                   df.FileSizeInBytes, df.UploadedAt, df.ProjectId, df.UploadedByUserId,
-                   p.Name as ProjectName, u.UserName as UploadedByUserName, u.FullName as UploadedByFullName
-            FROM DeployFiles df
-            LEFT JOIN Projects p ON df.ProjectId = p.Id
-            LEFT JOIN Users u ON df.UploadedByUserId = u.Id
-            WHERE df.UploadedByUserId = @UserId
-            ORDER BY df.UploadedAt DESC";
+        const string query = @"SELECT df.Id, df.Version, df.Notes, df.FilePath, df.OriginalFileName, 
+       df.FileSizeInBytes, df.UploadedAt, df.ProjectId, df.UploadedByUserId,
+       p.Name as ProjectName, u.UserName as UploadedByUserName, u.FullName as UploadedByFullName
+FROM DeployFiles df
+LEFT JOIN Projects p ON df.ProjectId = p.Id
+LEFT JOIN Users u ON df.UploadedByUserId = u.Id
+WHERE df.UploadedByUserId = @UserId
+  AND p.IsActive = 1
+ORDER BY df.UploadedAt DESC";
 
         using var connection = _connectionFactory.CreateConnection();
         using var command = new SqlCommand(query, connection);

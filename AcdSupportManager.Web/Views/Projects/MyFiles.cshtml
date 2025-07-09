@@ -1,0 +1,330 @@
+﻿@model IEnumerable<AcdSupportManager.Business.DTOs.DeployFileDto>
+
+@{
+    ViewData["Title"] = "Projects - Deployment Files";
+}
+
+<div class="page-header">
+    <div class="page-header-content">
+        <h1 class="page-title d-flex align-items-center gap-2">
+            <span class="action-icon bg-success" style="display:inline-flex;align-items:center;justify-content:center;width:2.5rem;height:2.5rem;border-radius:0.5rem;">
+                <i class="fas fa-upload" style="color:#fff;font-size:1.25rem;"></i>
+            </span>
+            Uploaded files
+        </h1>
+        <p class="page-description">Manage and track files you have uploaded so far</p>
+    </div>
+    <div class="page-actions">
+    </div>
+</div>
+
+<div class="files-container">
+    <!-- Project Filter Cards -->
+    @if (ViewBag.ActiveProjects != null && ((IEnumerable<AcdSupportManager.Core.Entities.Project>)ViewBag.ActiveProjects).Any())
+    {
+        <div class="project-filter-section mb-4">
+            <h5 class="filter-section-title">
+                <i class="fas fa-filter"></i>
+                Filter by Project
+            </h5>
+            <div class="project-filter-cards">
+                <div class="project-filter-card active" data-project-id="all" onclick="filterFilesByProject('all')">
+                    <div class="project-card-header">
+                        <div class="project-card-icon">
+                            <i class="fas fa-globe"></i>
+                        </div>
+                        <div class="project-card-status">
+                            <span class="project-count-badge" id="all-count">@Model.Count()</span>
+                        </div>
+                    </div>
+                    <div class="project-card-content">
+                        <h6 class="project-card-name">All Projects</h6>
+                        <p class="project-card-description">Show all deployment files</p>
+                    </div>
+                </div>
+
+                @foreach (var project in (IEnumerable<AcdSupportManager.Core.Entities.Project>)ViewBag.ActiveProjects)
+                {
+                    var projectFileCount = Model.Count(f => f.ProjectId == project.Id);
+                    <div class="project-filter-card" data-project-id="@project.Id" onclick="filterFilesByProject(@project.Id)">
+                        <div class="project-card-header">
+                            <div class="project-card-icon">
+                                <i class="fas fa-folder-open"></i>
+                            </div>
+                            <div class="project-card-status">
+                                <span class="project-count-badge">@projectFileCount</span>
+                            </div>
+                        </div>
+                        <div class="project-card-content">
+                            <h6 class="project-card-name">@project.Name</h6>
+                            <p class="project-card-description">
+                                @if (!string.IsNullOrEmpty(project.Description))
+                                {
+                                    @project.Description
+                                }
+                                else
+                                {
+                                    <span class="text-muted">@projectFileCount files available</span>
+                                }
+                            </p>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    }
+
+    <div class="search-section mb-4">
+        <div class="row">
+            <div class="col-md-6">
+                <div class="search-box">
+                    <input type="text" id="fileSearch" placeholder="Search files, versions, or notes..." class="form-control">
+                    <i class="fas fa-search search-icon"></i>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="view-options">
+                    <div class="btn-group" role="group">
+                        <input type="radio" class="btn-check" name="viewType" id="listView" checked>
+                        <label class="btn btn-outline-secondary" for="listView">
+                            <i class="fas fa-list"></i>
+                        </label>
+                        <input type="radio" class="btn-check" name="viewType" id="cardView">
+                        <label class="btn btn-outline-secondary" for="cardView">
+                            <i class="fas fa-th"></i>
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @if (Model.Any())
+    {
+        <div class="files-table-container">
+            <table class="table files-table">
+                <thead>
+                    <tr>
+                        <th><i class="fas fa-file-alt"></i> File</th>
+                        <th><i class="fas fa-tag"></i> Version</th>
+                        <th><i class="fas fa-folder"></i> Project</th>
+                        <th><i class="fas fa-user"></i> Uploaded By</th>
+                        <th><i class="fas fa-calendar"></i> Upload Date</th>
+                        <th><i class="fas fa-weight"></i> Size</th>
+                        <th><i class="fas fa-cog"></i> Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model.Any())
+                    {
+                        foreach (var file in Model)
+                        {
+                            <tr class="file-row"
+                                data-project="@file.ProjectName"
+                                data-project-id="@file.ProjectId"
+                                data-file-size-bytes="@file.FileSizeInBytes"
+                                data-notes="@file.Notes"
+                                data-file-name="@file.OriginalFileName"
+                                data-version="@file.Version">
+                                <td class="file-info-cell">
+                                    <div class="file-info">
+                                        <i class="@GetFileIcon(file.OriginalFileName) file-type-icon"></i>
+                                        <div class="file-details">
+                                            <div class="file-name">@file.OriginalFileName</div>
+                                            @if (!string.IsNullOrEmpty(file.Notes))
+                                            {
+                                                <div class="file-notes">
+                                                    <small class="text-muted">@file.Notes</small>
+                                                </div>
+                                            }
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <span class="version-badge">@file.Version</span>
+                                </td>
+                                <td>
+                                    <span class="project-name">@file.ProjectName</span>
+                                </td>
+                                <td>
+                                    <div class="user-info">
+                                        <i class="fas fa-user-circle text-primary"></i>
+                                        <span>@file.UploadedByUserName</span>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="date-info">
+                                        <div class="upload-date">@file.UploadedAt.ToString("MMM dd, yyyy")</div>
+                                        <div class="upload-time">@file.UploadedAt.ToString("HH:mm")</div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <span class="file-size">@file.FileSizeFormatted</span>
+                                </td>
+                                <td>
+                                    <div class="action-buttons">
+                                        <button type="button" class="btn btn-sm btn-outline-primary" onclick="downloadFile(@file.Id)" title="Download">
+                                            <i class="fas fa-download"></i>
+                                        </button>
+                                        <button type="button" class="btn btn-sm btn-outline-info" onclick="showFileDetails(this)" title="Details">
+                                            <i class="fas fa-info-circle"></i>
+                                        </button>
+                                        @if (ViewBag.CanDelete)
+                                        {
+                                            <button type="button" class="btn btn-sm btn-outline-danger" onclick="deleteFile(@file.Id, '@file.OriginalFileName')" title="Delete">
+                                                <i class="fas fa-trash"></i>
+                                            </button>
+                                        }
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="7" class="text-center text-muted">Hiç dosya yüklemediniz.</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        <div class="files-stats">
+            <div class="stats-summary">
+                <span class="stat-item">
+                    <strong>@Model.Count()</strong> files
+                </span>
+                <span class="stat-item">
+                    <strong>@FormatTotalSize(Model.Sum(f => f.FileSizeInBytes))</strong> total size
+                </span>
+                <span class="stat-item">
+                    <strong>@Model.Select(f => f.ProjectName).Distinct().Count()</strong> projects
+                </span>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="empty-state">
+            <div class="empty-icon">
+                <i class="fas fa-folder-open"></i>
+            </div>
+            <h3>No Files Yet</h3>
+            <p>No deployment files have been uploaded yet. Start by uploading your first files.</p>
+            @if (ViewBag.CanUpload)
+            {
+                <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#uploadModal">
+                    <i class="fas fa-upload"></i>
+                    Upload First Files
+                </button>
+            }
+        </div>
+    }
+</div>
+
+<!-- File Details Modal -->
+<div class="modal fade" id="fileDetailsModal" tabindex="-1" aria-labelledby="fileDetailsModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="fileDetailsModalLabel">
+                    <i class="fas fa-file-alt"></i> File Details
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <h6>File Name</h6>
+                <p id="modalFileName"></p>
+
+                <h6>Version</h6>
+                <p id="modalFileVersion"></p>
+
+                <h6>Release Notes</h6>
+                <pre id="modalFileNotes"></pre>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@functions {
+    private string GetFileIcon(string fileName)
+    {
+        var extension = System.IO.Path.GetExtension(fileName).ToLower();
+
+        return extension switch
+        {
+            ".zip" => "fas fa-file-archive text-warning",
+            ".exe" => "fas fa-file-code text-info",
+            ".msi" => "fas fa-cog text-info",
+            ".dll" => "fas fa-puzzle-piece text-secondary",
+            ".pdf" => "fas fa-file-pdf text-danger",
+            ".txt" => "fas fa-file-alt text-muted",
+            ".log" => "fas fa-file-alt text-muted",
+            ".xml" => "fas fa-code text-success",
+            ".config" => "fas fa-cogs text-info",
+            ".sql" => "fas fa-database text-primary",
+            _ => "fas fa-file text-secondary"
+        };
+    }
+
+    private string FormatTotalSize(long bytes)
+    {
+        if (bytes == 0) return "0 B";
+
+        string[] sizes = { "B", "KB", "MB", "GB", "TB" };
+        double len = bytes;
+        int order = 0;
+        while (len >= 1024 && order < sizes.Length - 1)
+        {
+            order++;
+            len = len / 1024;
+        }
+        return $"{len:0.##} {sizes[order]}";
+    }
+}
+
+@section Scripts {
+    <script>
+        // Upload ile ilgili fonksiyonlar kaldırıldı, sadece detay, silme ve indirme fonksiyonları bırakıldı
+        function downloadFile(fileId) {
+            window.location.href = `/Deployment/Download/${fileId}`;
+        }
+        function deleteFile(fileId, fileName) {
+            if (confirm(`Are you sure you want to delete "${fileName}"?`)) {
+                $.ajax({
+                    url: '/Deployment/Delete/' + fileId,
+                    type: 'POST',
+                    data: {
+                        __RequestVerificationToken: $('input[name="__RequestVerificationToken"]').val()
+                    },
+                    success: function(response) {
+                        if (response.success) {
+                            toastr.success(response.message);
+                            location.reload();
+                        } else {
+                            toastr.error(response.message);
+                        }
+                    },
+                    error: function() {
+                        toastr.error('Failed to delete file');
+                    }
+                });
+            }
+        }
+        function showFileDetails(button) {
+            const row = $(button).closest('.file-row');
+            const fileName = row.data('file-name');
+            const version = row.data('version');
+            const notes = row.data('notes');
+            $('#modalFileName').text(fileName);
+            $('#modalFileVersion').text(version);
+            $('#modalFileNotes').text(notes || "No notes provided for this file.");
+            const detailsModal = new bootstrap.Modal(document.getElementById('fileDetailsModal'));
+            detailsModal.show();
+        }
+    </script>
+}

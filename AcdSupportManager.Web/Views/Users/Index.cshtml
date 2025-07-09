@@ -2,6 +2,7 @@
 @{
     ViewData["Title"] = "User Management";
     Layout = "~/Views/Shared/_Layout.cshtml";
+    var isCurrentUserAdmin = User.IsInRole("Admin");
 }
 
 <div class="container-fluid">
@@ -131,23 +132,58 @@
                                         </div>
                                     </td>
                                     <td>
-                                        @if (user.Role == "Admin")
+                                        @if (isCurrentUserAdmin)
                                         {
-                                            <span class="badge bg-danger">
-                                                <i class="fas fa-crown"></i> Admin
-                                            </span>
-                                        }
-                                        else if (user.Role == "Developer")
-                                        {
-                                            <span class="badge bg-warning">
-                                                <i class="fas fa-code"></i> Developer
-                                            </span>
+                                            <select class="form-select form-select-sm role-dropdown" 
+                                                    data-user-id="@user.Id" 
+                                                    data-current-role="@user.Role"
+                                                    style="min-width: 120px;">
+                                                @if (user.Role == "User")
+                                                {
+                                                    <option value="User" selected>User</option>
+                                                    <option value="Developer">Developer</option>
+                                                    <option value="Admin">Admin</option>
+                                                }
+                                                else if (user.Role == "Developer")
+                                                {
+                                                    <option value="User">User</option>
+                                                    <option value="Developer" selected>Developer</option>
+                                                    <option value="Admin">Admin</option>
+                                                }
+                                                else if (user.Role == "Admin")
+                                                {
+                                                    <option value="User">User</option>
+                                                    <option value="Developer">Developer</option>
+                                                    <option value="Admin" selected>Admin</option>
+                                                }
+                                                else
+                                                {
+                                                    <option value="User">User</option>
+                                                    <option value="Developer">Developer</option>
+                                                    <option value="Admin">Admin</option>
+                                                }
+                                            </select>
                                         }
                                         else
                                         {
-                                            <span class="badge bg-secondary">
-                                                <i class="fas fa-user"></i> User
-                                            </span>
+                                            @if (user.Role == "Admin")
+                                            {
+                                                <span class="badge bg-danger">
+                                                    <i class="fas fa-crown"></i> Admin
+                                                </span>
+                                            }
+                                            else if (user.Role == "Developer")
+                                            {
+                                                <span class="badge bg-warning">
+                                                    <i class="fas fa-code"></i> Developer
+                                                </span>
+                                            }
+                                            else
+                                            {
+                                                <span class="badge bg-secondary">
+                                                    <i class="fas fa-user"></i> User
+                                                </span>
+                                            }
                                         }
                                     </td>
                                     <td>
@@ -242,17 +278,17 @@
 
         .table td,
         .table th {
-            padding: 14px 20px; /* Yukarý-aþaðý 14px, sað-sol 20px */
+            padding: 14px 20px; /* Yukarï¿½-aï¿½aï¿½ï¿½ 14px, saï¿½-sol 20px */
             vertical-align: middle;
         }
 
        
         .table tbody tr {
-            border-bottom: 1px dashed #dee2e6; /* Ýnce ve silik gri çizgi */
+            border-bottom: 1px dashed #dee2e6; /* ï¿½nce ve silik gri ï¿½izgi */
         }
 
         .table {
-            border-collapse: collapse; /* Tabloda çizgilerin düzgün görünmesini saðlar */
+            border-collapse: collapse; /* Tabloda ï¿½izgilerin dï¿½zgï¿½n gï¿½rï¿½nmesini saï¿½lar */
         }
 
         .user-info {
@@ -264,7 +300,7 @@
             margin-right: 6px;
         }
 
-        x; /* avatar ve metin arasý boþluk */
+        x; /* avatar ve metin arasï¿½ boï¿½luk */
         }
 
         .user-avatar-small {
