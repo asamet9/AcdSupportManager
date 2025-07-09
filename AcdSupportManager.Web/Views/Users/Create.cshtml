@@ -22,7 +22,7 @@
     </div>
 
     <div class="row justify-content-center">
-        <div class="col-xl-8 col-lg-10">
+        <div class="col-xl-8 col-lg-10 user-info-narrow">
             <div class="card">
                 <div class="card-header">
                     <h5 class="card-title mb-0">
@@ -33,145 +33,101 @@
                     <form asp-action="Create" method="post" novalidate>
                         <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
 
-                        <div class="row">
+                     
                             <!-- Personal Information -->
-                            <div class="col-md-6">
-                                <div class="form-section">
-                                    <h6 class="form-section-title">
-                                        <i class="fas fa-user"></i> Personal Information
-                                    </h6>
-                                    
-                                    <div class="mb-3">
-                                        <label asp-for="FullName" class="form-label">Full Name</label>
-                                        <input asp-for="FullName" class="form-control" placeholder="Enter full name" />
-                                        <span asp-validation-for="FullName" class="text-danger small"></span>
-                                    </div>
-
-                                    <div class="mb-3">
-                                        <label asp-for="Email" class="form-label">Email Address</label>
-                                        <div class="input-group">
-                                            <span class="input-group-text">
-                                                <i class="fas fa-envelope"></i>
-                                            </span>
-                                            <input asp-for="Email" type="email" class="form-control" 
-                                                   placeholder="Enter email address" />
+                            <div class="row justify-content-center custom-block-row">
+                                <div class="col-md-6 block">
+                                    <div class="form-section">
+                                        <h6 class="form-section-title">
+                                            <i class="fas fa-user"></i> Personal Information
+                                        </h6>
+                                        
+                                        <div class="mb-3">
+                                            <label asp-for="FullName" class="form-label">Full Name</label>
+                                            <input asp-for="FullName" class="form-control" placeholder="Enter full name" />
+                                            <span asp-validation-for="FullName" class="text-danger small"></span>
                                         </div>
-                                        <span asp-validation-for="Email" class="text-danger small"></span>
-                                        <div class="email-availability-feedback"></div>
+
+                                        <div class="mb-3">
+                                            <label asp-for="Email" class="form-label">Email Address</label>
+                                            <input asp-for="Email" type="email" class="form-control" placeholder="Enter email address" />
+                                            <span asp-validation-for="Email" class="text-danger small"></span>
+                                            <div class="email-availability-feedback"></div>
+                                        </div>
                                     </div>
                                 </div>
-                            </div>
-
-                            <!-- Account Information -->
-                            <div class="col-md-6">
-                                <div class="form-section">
-                                    <h6 class="form-section-title">
-                                        <i class="fas fa-key"></i> Account Information
-                                    </h6>
-                                    
-                                    <div class="mb-3">
-                                        <label asp-for="UserName" class="form-label">Username</label>
-                                        <div class="input-group">
-                                            <span class="input-group-text">@@</span>
-                                            <input asp-for="UserName" class="form-control" 
-                                                   placeholder="Enter username" />
+                                <div class="col-md-6 block">
+                                    <div class="form-section">
+                                        <h6 class="form-section-title">
+                                            <i class="fas fa-key"></i> Account Information
+                                        </h6>
+                                        
+                                        <div class="mb-3 username-group">
+                                            <label asp-for="UserName" class="form-label">Username</label>
+                                            <div class="input-with-icon">
+                                                <input asp-for="UserName" class="form-control" placeholder="Enter username" autocomplete="off" />
+                                                <span class="username-availability-icon"></span>
+                                            </div>
+                                            <!-- Tooltip için boş alan -->
+                                            <div class="username-tooltip"></div>
                                         </div>
-                                        <span asp-validation-for="UserName" class="text-danger small"></span>
-                                        <div class="username-availability-feedback"></div>
-                                    </div>
 
-                                    <div class="mb-3">
-                                        <label asp-for="Password" class="form-label">Password</label>
-                                        <div class="input-group">
-                                            <input asp-for="Password" type="password" class="form-control" 
-                                                   placeholder="Enter password" />
-                                            <button type="button" class="btn btn-outline-secondary toggle-password">
-                                                <i class="fas fa-eye"></i>
-                                            </button>
-                                        </div>
-                                        <span asp-validation-for="Password" class="text-danger small"></span>
-                                        <div class="password-strength-meter">
-                                            <div class="password-strength-bar"></div>
-                                            <small class="password-strength-text">Password strength</small>
+                                        <div class="mb-3 password-group">
+                                            <label asp-for="Password" class="form-label">Password</label>
+                                            <div class="input-with-icon">
+                                                <input asp-for="Password" type="password" class="form-control" placeholder="Enter password" />
+                                                <button type="button" class="btn btn-link p-0 toggle-password">
+                                                    <i class="fas fa-eye"></i>
+                                                </button>
+                                            </div>
+                                            <span asp-validation-for="Password" class="text-danger small"></span>
+                                            <div class="password-strength-meter">
+                                                <div class="password-strength-bar"></div>
+                                                <small class="password-strength-text">Password strength</small>
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
                             </div>
-                        </div>
-
-                        <!-- Role and Settings -->
-                        <div class="row">
-                            <div class="col-md-6">
-                                <div class="form-section">
-                                    <h6 class="form-section-title">
-                                        <i class="fas fa-shield-alt"></i> Role & Permissions
-                                    </h6>
-                                    
-                                    <div class="mb-3">
-                                        <label asp-for="Role" class="form-label">User Role</label>
-                                        <select asp-for="Role" class="form-select">
-                                            @foreach (var role in availableRoles)
-                                            {
-                                                <option value="@role">@role</option>
-                                            }
-                                        </select>
-                                        <span asp-validation-for="Role" class="text-danger small"></span>
-                                        <div class="role-description">
-                                            <small class="text-muted">
-                                                <span id="role-help-text">Select a role to see permissions</span>
-                                            </small>
-                                        </div>
-                                    </div>
-
-                                    <div class="mb-3">
-                                        <div class="form-check form-switch">
-                                            <input asp-for="IsActive" class="form-check-input" type="checkbox" checked />
-                                            <label asp-for="IsActive" class="form-check-label">
-                                                Active User
-                                            </label>
-                                        </div>
-                                        <small class="text-muted">
-                                            Inactive users cannot log in to the system
-                                        </small>
-                                    </div>
+               
+                            <!-- Role and Settings -->               
+                            <div class="col-md-6"> 
+                                <!-- Role Selection Dropdown -->
+                                <div class="mb-3">
+                                    <label for="Role" class="form-label">Role</label>
+                                    <select id="Role" name="Role" class="form-select" required>
+                                        <option value="" disabled selected>Select a role</option>
+                                        @foreach (var role in availableRoles)
+                                        {
+                                            <option value="@role">@role</option>
+                                        }
+                                    </select>
+                                    <small id="role-help-text" class="form-text text-muted role-description">Select a role to see permissions</small>
                                 </div>
-                            </div>
 
-                            <div class="col-md-6">
-                                <div class="form-section">
-                                    <h6 class="form-section-title">
-                                        <i class="fas fa-palette"></i> Preferences
-                                    </h6>
-                                    
-                                    <div class="mb-3">
-                                        <label asp-for="Theme" class="form-label">Default Theme</label>
-                                        <select asp-for="Theme" class="form-select">
-                                            @foreach (var theme in availableThemes)
-                                            {
-                                                <option value="@theme">@(theme.Substring(0, 1).ToUpper() + theme.Substring(1))</option>
-                                            }
-                                        </select>
-                                        <span asp-validation-for="Theme" class="text-danger small"></span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Submit Buttons -->
-                        <div class="form-actions">
+                            <!-- Submit Buttons -->
+                            <div class="form-actions">
                             <button type="submit" class="btn btn-primary">
                                 <i class="fas fa-save"></i> Create User
                             </button>
-                            <a asp-action="Index" class="btn btn-outline-secondary">
+                            <a asp-action="Index" class="btn btn-outline-secondary cancel-btn">
                                 <i class="fas fa-times"></i> Cancel
                             </a>
                         </div>
+
+
+
+
+
+
                     </form>
                 </div>
             </div>
         </div>
     </div>
 </div>
+
+
 
 @section Scripts {
     <script>
@@ -199,10 +155,9 @@
         });
 
         // Password toggle
-        document.querySelector('.toggle-password').addEventListener('click', function() {
+        document.querySelector('.password-group .toggle-password').addEventListener('click', function() {
             const passwordInput = document.getElementById('Password');
             const icon = this.querySelector('i');
-            
             if (passwordInput.type === 'password') {
                 passwordInput.type = 'text';
                 icon.classList.remove('fa-eye');
@@ -263,30 +218,48 @@
 
         // Username availability check
         let usernameTimeout;
-        document.getElementById('UserName').addEventListener('input', function() {
+        const usernameInput = document.getElementById('UserName');
+        const usernameIcon = document.querySelector('.username-availability-icon');
+        const usernameTooltip = document.querySelector('.username-tooltip');
+        let usernameAvailable = null;
+        usernameInput.addEventListener('input', function() {
             const username = this.value.trim();
-            const feedback = document.querySelector('.username-availability-feedback');
-            
             clearTimeout(usernameTimeout);
-            
+            usernameIcon.innerHTML = '';
+            usernameIcon.className = 'username-availability-icon';
+            usernameTooltip.style.display = 'none';
+            usernameAvailable = null;
             if (username.length >= 3) {
                 usernameTimeout = setTimeout(async () => {
                     try {
                         const response = await fetch(`/Users/CheckUsername?username=${encodeURIComponent(username)}`);
                         const isAvailable = await response.json();
-                        
+                        usernameAvailable = isAvailable;
                         if (isAvailable) {
-                            feedback.innerHTML = '<small class="text-success"><i class="fas fa-check"></i> Username is available</small>';
+                            usernameIcon.innerHTML = '<i class="fas fa-check text-success"></i>';
                         } else {
-                            feedback.innerHTML = '<small class="text-danger"><i class="fas fa-times"></i> Username is already taken</small>';
+                            usernameIcon.innerHTML = '<i class="fas fa-times text-danger"></i>';
+                            usernameIcon.setAttribute('data-tooltip', 'Username is already taken');
                         }
                     } catch (error) {
-                        feedback.innerHTML = '<small class="text-muted">Unable to check availability</small>';
+                        usernameIcon.innerHTML = '';
                     }
                 }, 500);
-            } else {
-                feedback.innerHTML = '';
             }
+        });
+        // Tooltip gösterme
+        usernameIcon.addEventListener('mouseenter', function(e) {
+            if (usernameAvailable === false) {
+                usernameTooltip.textContent = 'Username is already taken';
+                usernameTooltip.style.display = 'block';
+                const rect = usernameIcon.getBoundingClientRect();
+                usernameTooltip.style.position = 'absolute';
+                usernameTooltip.style.left = (usernameIcon.offsetLeft + 24) + 'px';
+                usernameTooltip.style.top = (usernameIcon.offsetTop - 8) + 'px';
+            }
+        });
+        usernameIcon.addEventListener('mouseleave', function(e) {
+            usernameTooltip.style.display = 'none';
         });
 
         // Email availability check
@@ -319,6 +292,121 @@
     </script>
     
     <style>
+    .custom-block-row {
+        display: flex;
+        justify-content: center;
+        gap: 2rem;
+        flex-wrap: wrap;
+    }
+    .block {
+        /* Gerekirse ek stil ekleyebilirsiniz */
+    }
+    .username-group, .password-group {
+        position: relative;
+    }
+    
+    /* Input with icon container */
+    .input-with-icon {
+        position: relative;
+        display: flex;
+        align-items: center;
+    }
+    
+    .input-with-icon .form-control {
+        flex: 1;
+        padding-right: 45px; /* İkon için sağdan boşluk */
+    }
+    
+    /* Username availability icon */
+    .username-availability-icon {
+        position: absolute;
+        right: 15px;
+        top: 50%;
+        transform: translateY(-50%);
+        min-width: 20px;
+        min-height: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        font-size: 1.1rem;
+        z-index: 10;
+    }
+    
+    /* Password toggle button */
+    .toggle-password {
+        position: absolute;
+        right: 15px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #6c757d !important;
+        background: none !important;
+        border: none !important;
+        font-size: 1.1rem;
+        cursor: pointer;
+        z-index: 10;
+        min-width: 20px;
+        min-height: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    
+    .toggle-password:hover {
+        color: #495057 !important;
+    }
+    
+    .toggle-password:focus {
+        outline: none;
+        box-shadow: none;
+    }
+    
+    .username-tooltip {
+        display: none;
+        position: absolute;
+        right: -120px;
+        top: 50%;
+        transform: translateY(-50%);
+        background: #dc3545;
+        color: #fff;
+        padding: 6px 12px;
+        border-radius: 4px;
+        font-size: 0.85rem;
+        white-space: nowrap;
+        z-index: 100;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    }
+    
+    .username-tooltip:before {
+        content: '';
+        position: absolute;
+        left: -6px;
+        top: 50%;
+        transform: translateY(-50%);
+        border: 6px solid transparent;
+        border-right-color: #dc3545;
+    }
+    
+    .user-info-narrow {
+        max-width: 700px;
+        margin-left: auto;
+        margin-right: auto;
+        transition: none !important;
+    }
+    .user-info-narrow:hover {
+        /* Hoverda yukarı-aşağı hareketi engellemek için transition kaldırıldı */
+        transform: none !important;
+    }
+    .cancel-btn {
+        background-color: #dc3545 !important;
+        color: #fff !important;
+        border-color: #dc3545 !important;
+    }
+    .cancel-btn:hover, .cancel-btn:focus {
+        background-color: #b52a37 !important;
+        color: #fff !important;
+        border-color: #b52a37 !important;
+    }
         .page-header {
             margin-bottom: 2rem;
         }
@@ -391,7 +479,16 @@
             color: var(--text-secondary);
         }
         
-        @@media (max-width: 768px) {            
+        /* Mobile responsive styles */
+        .mobile-responsive {
+            display: none;
+        }
+        
+       @{<text>media</text>} (max-width: 768px) {</text>}
+            .mobile-responsive {
+                display: block;
+            }
+            
             .form-actions {
                 justify-content: stretch;
             }
@@ -399,6 +496,6 @@
             .form-actions .btn {
                 flex: 1;
             }
-        }
+        
     </style>
-} 
+}
