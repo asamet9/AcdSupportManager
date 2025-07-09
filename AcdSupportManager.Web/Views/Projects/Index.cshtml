@@ -368,6 +368,7 @@
                     });
                 })
                 .fail(function() {
+                    toastr.options = { closeButton: true, progressBar: true, positionClass: 'toast-top-right', timeOut: 5000 };
                     toastr.error('Failed to load projects');
                 });
         }
@@ -567,11 +568,13 @@
             const notes = document.getElementById('notesInput').value;
 
             if (!projectId) {
+                toastr.options = { closeButton: true, progressBar: true, positionClass: 'toast-top-right', timeOut: 5000 };
                 toastr.error('Please select a project');
                 return;
             }
 
             if (selectedFiles.length === 0) {
+                toastr.options = { closeButton: true, progressBar: true, positionClass: 'toast-top-right', timeOut: 5000 };
                 toastr.error('Please select at least one file');
                 return;
             }
@@ -596,6 +599,7 @@
             if (index >= selectedFiles.length) {
                 // All files uploaded successfully
                 $('#uploadModal').modal('hide');
+                toastr.options = { closeButton: true, progressBar: true, positionClass: 'toast-top-right', timeOut: 4000 };
                 toastr.success('All files uploaded successfully!');
                 setTimeout(() => {
                     location.reload();
@@ -629,12 +633,14 @@
                     // Upload next file
                     uploadFilesSequentially(index + 1, projectId, version, notes);
                 } else {
+                    toastr.options = { closeButton: true, progressBar: true, positionClass: 'toast-top-right', timeOut: 5000 };
                     toastr.error(`Failed to upload ${file.name}`);
                     resetUploadForm();
                 }
             });
 
             xhr.addEventListener('error', () => {
+                toastr.options = { closeButton: true, progressBar: true, positionClass: 'toast-top-right', timeOut: 5000 };
                 toastr.error(`Error uploading ${file.name}`);
                 resetUploadForm();
             });
@@ -667,13 +673,16 @@
                     },
                     success: function(response) {
                         if (response.success) {
+                            toastr.options = { closeButton: true, progressBar: true, positionClass: 'toast-top-right', timeOut: 4000 };
                             toastr.success(response.message);
                             location.reload();
                         } else {
+                            toastr.options = { closeButton: true, progressBar: true, positionClass: 'toast-top-right', timeOut: 5000 };
                             toastr.error(response.message);
                         }
                     },
                     error: function() {
+                        toastr.options = { closeButton: true, progressBar: true, positionClass: 'toast-top-right', timeOut: 5000 };
                         toastr.error('Failed to delete file');
                     }
                 });

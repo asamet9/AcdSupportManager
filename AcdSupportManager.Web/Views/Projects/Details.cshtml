@@ -295,6 +295,7 @@
             const notes = document.getElementById('notesInput').value;
 
             if (!version || selectedFiles.length === 0) {
+                toastr.options = { closeButton: true, progressBar: true, positionClass: 'toast-top-right', timeOut: 4000 };
                 toastr.error('Please fill all required fields and select files');
                 return;
             }
@@ -313,6 +314,7 @@
             if (index >= selectedFiles.length) {
                 // All files uploaded successfully
                 $('#uploadModal').modal('hide');
+                toastr.options = { closeButton: true, progressBar: true, positionClass: 'toast-top-right', timeOut: 4000 };
                 toastr.success('All files uploaded successfully!');
                 setTimeout(() => {
                     loadProjectFiles();
@@ -347,12 +349,14 @@
                     // Upload next file
                     uploadFilesSequentially(index + 1, projectId, version, notes);
                 } else {
+                    toastr.options = { closeButton: true, progressBar: true, positionClass: 'toast-top-right', timeOut: 5000 };
                     toastr.error(`Failed to upload ${file.name}`);
                     resetUploadForm();
                 }
             });
 
             xhr.addEventListener('error', () => {
+                toastr.options = { closeButton: true, progressBar: true, positionClass: 'toast-top-right', timeOut: 5000 };
                 toastr.error(`Error uploading ${file.name}`);
                 resetUploadForm();
             });
@@ -383,13 +387,16 @@
                     },
                     success: function(response) {
                         if (response.success) {
+                            toastr.options = { closeButton: true, progressBar: true, positionClass: 'toast-top-right', timeOut: 4000 };
                             toastr.success(response.message);
                             loadProjectFiles();
                         } else {
+                            toastr.options = { closeButton: true, progressBar: true, positionClass: 'toast-top-right', timeOut: 5000 };
                             toastr.error(response.message);
                         }
                     },
                     error: function() {
+                        toastr.options = { closeButton: true, progressBar: true, positionClass: 'toast-top-right', timeOut: 5000 };
                         toastr.error('Failed to delete file');
                     }
                 });

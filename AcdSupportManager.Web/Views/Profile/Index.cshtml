@@ -19,22 +19,6 @@
         </div>
     </div>
 
-    @if (TempData["SuccessMessage"] != null)
-    {
-        <div class="alert alert-success alert-dismissible fade show" role="alert">
-            <i class="fas fa-check-circle"></i> @TempData["SuccessMessage"]
-            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-        </div>
-    }
-
-    @if (TempData["ErrorMessage"] != null)
-    {
-        <div class="alert alert-danger alert-dismissible fade show" role="alert">
-            <i class="fas fa-exclamation-circle"></i> @TempData["ErrorMessage"]
-            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-        </div>
-    }
-
     <div class="row">
         <div class="col-xl-4 col-lg-5">
             <div style="display: flex; flex-wrap: wrap; gap: 20px;">
@@ -269,13 +253,13 @@
 
         .inline-cards {
             display: inline-flex;
-            gap: 20px; /* aralarýnda boþluk */
+            gap: 20px; /* aralarï¿½nda boï¿½luk */
             width: 100%;
         }
 
             .inline-cards > div {
-                flex: 1; /* eþit geniþlik */
-                min-width: 0; /* taþmayý önler */
+                flex: 1; /* eï¿½it geniï¿½lik */
+                min-width: 0; /* taï¿½mayï¿½ ï¿½nler */
             }
 
         .btn:hover{

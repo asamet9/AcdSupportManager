@@ -102,11 +102,11 @@
         z-index: 2 !important;
         position: relative;
         background: #1E293B !important; /* Arka plan rengi */
-        border-radius: 1.5rem !important; /* Yuvarlak köþe */
-        padding: 0.25em 1em !important; /* Ýç boþluk */
-        box-shadow: 0 1px 6px rgba(0,0,0,0.04) !important; /* Hafif gölge */
+        border-radius: 1.5rem !important; /* Yuvarlak kï¿½ï¿½e */
+        padding: 0.25em 1em !important; /* ï¿½ï¿½ boï¿½luk */
+        box-shadow: 0 1px 6px rgba(0,0,0,0.04) !important; /* Hafif gï¿½lge */
         display: inline-block !important;
-        border: 1px solid #eee !important; /* Ýsteðe baðlý: hafif kenarlýk */
+        border: 1px solid #eee !important; /* ï¿½steï¿½e baï¿½lï¿½: hafif kenarlï¿½k */
     }
 
 .auth-footer {
@@ -338,4 +338,58 @@
 .btn-outline-success,
 .btn-outline-warning {
     color: white !important;
+}
+
+/* Custom Toastr Style - Unified for all notifications */
+#toast-container > .toast {
+    background: #22223b !important;
+    color: #fff !important;
+    border-radius: 0.75rem !important;
+    box-shadow: 0 8px 32px 0 rgba(60,60,90,0.18), 0 1.5px 6px 0 rgba(60,60,90,0.08);
+    font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+    font-size: 1rem;
+    padding: 1rem 1.5rem !important;
+    border: none !important;
+    opacity: 0.98 !important;
+}
+#toast-container > .toast-success {
+    background: linear-gradient(90deg, #22c55e 0%, #16a34a 100%) !important;
+    color: #fff !important;
+}
+#toast-container > .toast-error {
+    background: linear-gradient(90deg, #ef4444 0%, #b91c1c 100%) !important;
+    color: #fff !important;
+}
+#toast-container > .toast-info {
+    background: linear-gradient(90deg, #3b82f6 0%, #1d4ed8 100%) !important;
+    color: #fff !important;
+}
+#toast-container > .toast-warning {
+    background: linear-gradient(90deg, #f59e42 0%, #d97706 100%) !important;
+    color: #fff !important;
+}
+#toast-container > .toast {
+    box-shadow: 0 8px 32px 0 rgba(60,60,90,0.18), 0 1.5px 6px 0 rgba(60,60,90,0.08) !important;
+    border-radius: 0.75rem !important;
+    border: none !important;
+    padding: 1rem 1.5rem !important;
+    font-size: 1rem !important;
+    font-family: 'Inter', 'Segoe UI', Arial, sans-serif !important;
+}
+#toast-container > .toast .toast-message {
+    font-weight: 500;
+    letter-spacing: 0.01em;
+}
+#toast-container > .toast .toast-close-button {
+    color: #fff !important;
+    opacity: 0.8;
+    font-size: 1.2rem;
+    right: 0.75rem;
+    top: 0.75rem;
+}
+#toast-container {
+    top: 1.5rem !important;
+    right: 1.5rem !important;
+    left: auto !important;
+    z-index: 9999 !important;
 }

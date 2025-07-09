@@ -20,27 +20,10 @@
         </div>
     </div>
 
-    @if (TempData["SuccessMessage"] != null)
-    {
-        <div class="alert alert-success alert-dismissible fade show" role="alert">
-            <i class="fas fa-check-circle"></i> @TempData["SuccessMessage"]
-            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-        </div>
-    }
-
-    @if (TempData["ErrorMessage"] != null)
-    {
-        <div class="alert alert-danger alert-dismissible fade show" role="alert">
-            <i class="fas fa-exclamation-circle"></i> @TempData["ErrorMessage"]
-            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-        </div>
-    }
-
     <!-- User Statistics Cards -->
     <div class="row mb-4">
         <div class="col-md-3">
-            
-            <div class="stats-card stats-primary">
+            <div class="stats-card stats-primary filter-card" data-filter="all">
                 <div class="stats-icon">
                     <i class="fas fa-users"></i>
                 </div>
@@ -48,13 +31,10 @@
                     <h3>@Model.Count()</h3>
                     <p>Total Users</p>
                 </div>
-                </div>
-            
-        
+            </div>
         </div>
         <div class="col-md-3">
-           
-            <div class="stats-card stats-success">
+            <div class="stats-card stats-success filter-card" data-filter="active">
                 <div class="stats-icon">
                     <i class="fas fa-user-check"></i>
                 </div>
@@ -65,8 +45,7 @@
             </div>
         </div>
         <div class="col-md-3">
-           
-            <div class="stats-card stats-warning">
+            <div class="stats-card stats-warning filter-card" data-filter="admin">
                 <div class="stats-icon">
                     <i class="fas fa-user-shield"></i>
                 </div>
@@ -77,7 +56,7 @@
             </div>
         </div>
         <div class="col-md-3">
-            <div class="stats-card stats-info">
+            <div class="stats-card stats-info filter-card" data-filter="developer">
                 <div class="stats-icon">
                     <i class="fas fa-user-cog"></i>
                 </div>
@@ -113,7 +92,10 @@
                         <tbody>
                             @foreach (var user in Model.OrderBy(u => u.FullName))
                             {
-                                <tr>
+                                <tr class="user-row" 
+                                    data-role="@user.Role.ToLower()" 
+                                    data-status="@(user.IsActive ? "active" : "inactive")"
+                                    data-filter="all @user.Role.ToLower() @(user.IsActive ? "active" : "inactive")">
                                     <td>
                                         <div class="user-info">
                                             <div class="user-avatar-small">
@@ -371,6 +353,30 @@
             box-shadow: var(--box-shadow-lg);
         }
 
+        .filter-card {
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .filter-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--box-shadow-lg);
+        }
+
+        .filter-card.active {
+            transform: translateY(-2px);
+            box-shadow: var(--box-shadow-lg);
+            border: 2px solid var(--primary-color);
+        }
+
+        .user-row {
+            transition: all 0.3s ease;
+        }
+
+        .user-row.hidden {
+            display: none !important;
+        }
+
         .stats-icon {
             width: 3rem;
             height: 3rem;
@@ -503,5 +509,173 @@
             color: var(--text-secondary);
             margin-bottom: 1.5rem;
         }
+
+        .role-dropdown {
+            border: 1px solid var(--border-color);
+            background: var(--card-bg);
+            color: var(--text-primary);
+        }
+
+        .role-dropdown:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 0.2rem rgba(99, 102, 241, 0.25);
+        }
     </style>
+
+    <script>
+        $(document).ready(function() {
+            // Initialize filter functionality
+            initializeFilters();
+            
+            // Handle role dropdown changes
+            $('.role-dropdown').on('change', function() {
+                var dropdown = $(this);
+                var userId = dropdown.data('user-id');
+                var newRole = dropdown.val();
+                var currentRole = dropdown.data('current-role');
+                
+                // Don't update if role hasn't changed
+                if (newRole === currentRole) {
+                    return;
+                }
+
+                // Show confirmation dialog
+                if (!confirm(`Are you sure you want to change this user's role from "${currentRole}" to "${newRole}"?`)) {
+                    // Reset to original value
+                    dropdown.val(currentRole);
+                    return;
+                }
+
+                // Disable dropdown during update
+                dropdown.prop('disabled', true);
+                
+                // Get anti-forgery token
+                var token = $('input[name="__RequestVerificationToken"]').val();
+
+                // Send AJAX request
+                $.ajax({
+                    url: '@Url.Action("UpdateRole", "Users")',
+                    type: 'POST',
+                    data: {
+                        userId: userId,
+                        newRole: newRole,
+                        __RequestVerificationToken: token
+                    },
+                    success: function(response) {
+                        if (response.success) {
+                            // Update the data attribute
+                            dropdown.data('current-role', newRole);
+                            
+                            // Update statistics if they exist
+                            updateUserStatistics();
+                        } else {
+                            // Show error message
+                            alert('Error: ' + response.message);
+                            
+                            // Reset to original value
+                            dropdown.val(currentRole);
+                        }
+                    },
+                    error: function() {
+                        // Show error message
+                        alert('An error occurred while updating the user role.');
+                        
+                        // Reset to original value
+                        dropdown.val(currentRole);
+                    },
+                    complete: function() {
+                        // Re-enable dropdown
+                        dropdown.prop('disabled', false);
+                    }
+                });
+            });
+
+            // Function to update user statistics
+            function updateUserStatistics() {
+                // This function can be expanded to update the statistics cards
+                // For now, we'll just reload the page to get updated statistics
+                setTimeout(function() {
+                    location.reload();
+                }, 1000);
+            }
+
+            // Initialize filter functionality
+            function initializeFilters() {
+                // Set default active filter
+                $('.filter-card[data-filter="all"]').addClass('active');
+                
+                // Handle filter card clicks
+                $('.filter-card').on('click', function() {
+                    var filter = $(this).data('filter');
+                    applyFilter(filter);
+                });
+            }
+
+            // Apply filter to table
+            function applyFilter(filter) {
+                // Remove active class from all filter cards
+                $('.filter-card').removeClass('active');
+                
+                // Add active class to clicked card
+                $('.filter-card[data-filter="' + filter + '"]').addClass('active');
+                
+                // Show/hide table rows based on filter
+                $('.user-row').each(function() {
+                    var row = $(this);
+                    var rowFilters = row.data('filter').split(' ');
+                    
+                    if (filter === 'all' || rowFilters.includes(filter)) {
+                        row.removeClass('hidden');
+                    } else {
+                        row.addClass('hidden');
+                    }
+                });
+                
+                // Update table header to show current filter
+                updateTableHeader(filter);
+            }
+
+            // Update table header to show current filter
+            function updateTableHeader(filter) {
+                var header = $('.card-title');
+                var filterNames = {
+                    'all': 'All Users',
+                    'active': 'Active Users',
+                    'admin': 'Administrators',
+                    'developer': 'Developers'
+                };
+                
+                header.text('System Users - ' + filterNames[filter]);
+            }
+        });
+    </script>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <script>
+            $(function() {
+                toastr.options = {
+                    "closeButton": true,
+                    "progressBar": true,
+                    "positionClass": "toast-top-right",
+                    "timeOut": "4000"
+                };
+                toastr.success('@TempData["SuccessMessage"]');
+            });
+        </script>
+    }
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <script>
+            $(function() {
+                toastr.options = {
+                    "closeButton": true,
+                    "progressBar": true,
+                    "positionClass": "toast-top-right",
+                    "timeOut": "5000"
+                };
+                toastr.error('@TempData["ErrorMessage"]');
+            });
+        </script>
+    }
 } 

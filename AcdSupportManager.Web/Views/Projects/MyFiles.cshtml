@@ -303,13 +303,31 @@
                     },
                     success: function(response) {
                         if (response.success) {
+                            toastr.options = {
+                                "closeButton": true,
+                                "progressBar": true,
+                                "positionClass": "toast-top-right",
+                                "timeOut": "4000"
+                            };
                             toastr.success(response.message);
                             location.reload();
                         } else {
+                            toastr.options = {
+                                "closeButton": true,
+                                "progressBar": true,
+                                "positionClass": "toast-top-right",
+                                "timeOut": "5000"
+                            };
                             toastr.error(response.message);
                         }
                     },
                     error: function() {
+                        toastr.options = {
+                            "closeButton": true,
+                            "progressBar": true,
+                            "positionClass": "toast-top-right",
+                            "timeOut": "5000"
+                        };
                         toastr.error('Failed to delete file');
                     }
                 });
