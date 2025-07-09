@@ -1,0 +1,19 @@
+@inject Microsoft.AspNetCore.Mvc.Localization.IViewLocalizer Localizer
+<li>
+    <a class="dropdown-item" href="#">@Localizer["Profile"]</a>
+    <a class="dropdown-item" href="#">@Localizer["Settings"]</a>
+    <form id="lang-tr-form" asp-controller="Account" asp-action="SetLanguage" method="post" style="display:inline;">
+        <input type="hidden" name="culture" value="tr" />
+        <input type="hidden" name="returnUrl" value="@Context.Request.Path" />
+        <button type="submit" class="dropdown-item">
+            <i class="bi bi-globe"></i> @Localizer["Turkish"]
+        </button>
+    </form>
+    <form id="lang-en-form" asp-controller="Account" asp-action="SetLanguage" method="post" style="display:inline;">
+        <input type="hidden" name="culture" value="en" />
+        <input type="hidden" name="returnUrl" value="@Context.Request.Path" />
+        <button type="submit" class="dropdown-item">
+            <i class="bi bi-globe"></i> @Localizer["English"]
+        </button>
+    </form>
+</li> 

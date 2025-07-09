@@ -36,221 +36,247 @@
     }
 
     <div class="row">
-        <!-- Profile Card -->
         <div class="col-xl-4 col-lg-5">
-            <div class="profile-card">
-                <div class="profile-header">
-                    <div class="profile-avatar">
-                        @Model.FullName.Substring(0, 1).ToUpper()
-                    </div>
-                    <div class="profile-info">
-                        <h3 class="profile-name">@Model.FullName</h3>
-                        <p class="profile-username">@@@Model.UserName</p>
-                        <div class="profile-role">
-                            @if (Model.Role == "Admin")
-                            {
-                                <span class="badge bg-danger">
-                                    <i class="fas fa-crown"></i> Administrator
-                                </span>
-                            }
-                            else if (Model.Role == "Developer")
-                            {
-                                <span class="badge bg-warning">
-                                    <i class="fas fa-code"></i> Developer
-                                </span>
-                            }
-                            else
-                            {
-                                <span class="badge bg-secondary">
-                                    <i class="fas fa-user"></i> User
-                                </span>
-                            }
+            <div style="display: flex; flex-wrap: wrap; gap: 20px;">
+
+                <!-- Profile Card -->
+                <div class="profile-card" style="flex: 1 1 45%; min-width: 300px;">
+                    <div class="profile-header">
+                        <div class="profile-avatar">
+                            @Model.FullName.Substring(0, 1).ToUpper()
                         </div>
+                        <div class="profile-info">
+                            <h3 class="profile-name">@Model.FullName</h3>
+                            <p class="profile-username">@@@Model.UserName</p>
+                            <div class="profile-role">
+                                @if (Model.Role == "Admin")
+                                {
+                                    <span class="badge bg-danger">
+                                        <i class="fas fa-crown"></i> Administrator
+                                    </span>
+                                }
+                                else if (Model.Role == "Developer")
+                                {
+                                    <span class="badge bg-warning">
+                                        <i class="fas fa-code"></i> Developer
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-secondary">
+                                        <i class="fas fa-user"></i> User
+                                    </span>
+                                }
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="profile-details">
+                        <div class="detail-item">
+                            <div class="detail-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div class="detail-content">
+                                <label>Email Address</label>
+                                <span>@Model.Email</span>
+                            </div>
+                        </div>
+
+                        <div class="detail-item">
+                            <div class="detail-icon">
+                                <i class="fas fa-calendar"></i>
+                            </div>
+                            <div class="detail-content">
+                                <label>Member Since</label>
+                                <span>@Model.CreatedAt.ToString("MMMM dd, yyyy")</span>
+                            </div>
+                        </div>
+
+                        <div class="detail-item">
+                            <div class="detail-icon">
+                                <i class="fas fa-palette"></i>
+                            </div>
+                            <div class="detail-content">
+                                <label>Current Theme</label>
+                                <span class="theme-indicator theme-@Model.Theme">
+                                    @(Model.Theme.Substring(0, 1).ToUpper() + Model.Theme.Substring(1))
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="profile-actions">
+                        <a asp-action="Settings" class="btn btn-primary btn-block">
+                            <i class="fas fa-cog"></i> Account Settings
+                        </a>
                     </div>
                 </div>
-                
-                <div class="profile-details">
-                    <div class="detail-item">
-                        <div class="detail-icon">
-                            <i class="fas fa-envelope"></i>
-                        </div>
-                        <div class="detail-content">
-                            <label>Email Address</label>
-                            <span>@Model.Email</span>
+
+            
+                <!-- Account Information -->
+                <div class="card" style="flex: 1 1 45%; min-width: 300px;">
+                    <div class="card-header">
+                        <h5 class="card-title mb-0">
+                            <i class="fas fa-info-circle text-primary"></i> Account Information
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="info-group">
+                                    <h6>Personal Details</h6>
+                                    <div class="info-item">
+                                        <strong>Full Name:</strong>
+                                        <span>@Model.FullName</span>
+                                    </div>
+                                    <div class="info-item">
+                                        <strong>Username:</strong>
+                                        <span>@Model.UserName</span>
+                                    </div>
+                                    <div class="info-item">
+                                        <strong>Email:</strong>
+                                        <span>@Model.Email</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="info-group">
+                                    <h6>Account Status</h6>
+                                    <div class="info-item">
+                                        <strong>Role:</strong>
+                                        <span class="role-badge role-@Model.Role.ToLower()">@Model.Role</span>
+                                    </div>
+                                    <div class="info-item">
+                                        <strong>Account Created:</strong>
+                                        <span>@Model.CreatedAt.ToString("MMM dd, yyyy")</span>
+                                    </div>
+                                    <div class="info-item">
+                                        <strong>Days Active:</strong>
+                                        <span>@((DateTime.Now - Model.CreatedAt).Days) days</span>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                     </div>
-                    
-                    <div class="detail-item">
-                        <div class="detail-icon">
-                            <i class="fas fa-calendar"></i>
-                        </div>
-                        <div class="detail-content">
-                            <label>Member Since</label>
-                            <span>@Model.CreatedAt.ToString("MMMM dd, yyyy")</span>
-                        </div>
-                    </div>
-                    
-                    <div class="detail-item">
-                        <div class="detail-icon">
-                            <i class="fas fa-palette"></i>
-                        </div>
-                        <div class="detail-content">
-                            <label>Current Theme</label>
-                            <span class="theme-indicator theme-@Model.Theme">
-                                @(Model.Theme.Substring(0, 1).ToUpper() + Model.Theme.Substring(1))
-                            </span>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="profile-actions">
-                    <a asp-action="Settings" class="btn btn-primary btn-block">
-                        <i class="fas fa-cog"></i> Account Settings
-                    </a>
                 </div>
             </div>
         </div>
+
         
         <!-- Statistics and Activity -->
         <div class="col-xl-8 col-lg-7">
-            <!-- Activity Statistics -->
-            <div class="row mb-4">
-                <div class="col-md-6" id="_col-md-6">
-                    <div class="stats-card stats-primary">
-                        <div class="stats-icon">
-                            <i class="fas fa-upload"></i>
-                        </div>
-                        <div class="stats-content">
-                            <h3>@Model.TotalUploads</h3>
-                            <p>Files Uploaded</p>
-                            <small class="text-muted">Total files you've uploaded to the system</small>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-6" id="_col-md-6">
-                    <div class="stats-card stats-info">
-                        <div class="stats-icon">
-                            <i class="fas fa-database"></i>
-                        </div>
-                        <div class="stats-content">
-                            <h3>@((Model.TotalUploadSize / (1024.0 * 1024.0)).ToString("F1")) MB</h3>
-                            <p>Total Upload Size</p>
-                            <small class="text-muted">Combined size of all your uploads</small>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            
-            <!-- Account Information -->
-            <div class="card mb-4">
-                <div class="card-header">
-                    <h5 class="card-title mb-0">
-                        <i class="fas fa-info-circle text-primary"></i> Account Information
-                    </h5>
-                </div>
-                <div class="card-body">
-                    <div class="row">
-                        <div class="col-md-6">
-                            <div class="info-group">
-                                <h6>Personal Details</h6>
-                                <div class="info-item">
-                                    <strong>Full Name:</strong>
-                                    <span>@Model.FullName</span>
-                                </div>
-                                <div class="info-item">
-                                    <strong>Username:</strong>
-                                    <span>@Model.UserName</span>
-                                </div>
-                                <div class="info-item">
-                                    <strong>Email:</strong>
-                                    <span>@Model.Email</span>
-                                </div>
+            <div style="display: flex; gap: 20px; flex-wrap: wrap;">
+
+
+                <!-- Activity Statistics -->
+                <div class="row mb-4" style="flex: 1 1 45%; min-width: 300px; margin: 0;">
+                    <div class="col-md-6" id="_col-md-6" style="padding-left:0; padding-right:10px;">
+                        <div class="stats-card stats-primary">
+                            <div class="stats-icon">
+                                <i class="fas fa-upload"></i>
+                            </div>
+                            <div class="stats-content">
+                                <h3>@Model.TotalUploads</h3>
+                                <p>Files Uploaded</p>
+                                <small class="text-muted">Total files you've uploaded to the system</small>
                             </div>
                         </div>
-                        <div class="col-md-6">
-                            <div class="info-group">
-                                <h6>Account Status</h6>
-                                <div class="info-item">
-                                    <strong>Role:</strong>
-                                    <span class="role-badge role-@Model.Role.ToLower()">@Model.Role</span>
-                                </div>
-                                <div class="info-item">
-                                    <strong>Account Created:</strong>
-                                    <span>@Model.CreatedAt.ToString("MMM dd, yyyy")</span>
-                                </div>
-                                <div class="info-item">
-                                    <strong>Days Active:</strong>
-                                    <span>@((DateTime.Now - Model.CreatedAt).Days) days</span>
-                                </div>
+                    </div>
+                    <div class="col-md-6" id="_col-md-6" style="padding-left:10px; padding-right:0;">
+                        <div class="stats-card stats-info">
+                            <div class="stats-icon">
+                                <i class="fas fa-database"></i>
+                            </div>
+                            <div class="stats-content">
+                                <h3>@((Model.TotalUploadSize / (1024.0 * 1024.0)).ToString("F1")) MB</h3>
+                                <p>Total Upload Size</p>
+                                <small class="text-muted">Combined size of all your uploads</small>
                             </div>
                         </div>
                     </div>
                 </div>
-            </div>
-            
-            <!-- Recent Activity -->
-            <div class="card">
-                <div class="card-header">
-                    <h5 class="card-title mb-0">
-                        <i class="fas fa-clock text-primary"></i> Quick Actions
-                    </h5>
-                </div>
-                <div class="card-body">
-                    <div class="quick-actions">
-                        @if (User.IsInRole("Developer") || User.IsInRole("Admin"))
-                        {
-                            <a href="@Url.Action("Index", "Projects")" class="quick-action-item">
-                                <div class="action-icon bg-primary">
-                                    <i class="fas fa-folder-open"></i>
+
+
+
+                <!-- Quick Actions -->
+                <div class="card" style="flex: 1 1 45%; min-width: 300px;">
+                    <div class="card-header">
+                        <h5 class="card-title mb-0">
+                            <i class="fas fa-clock text-primary"></i> Quick Actions
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="quick-actions">
+                            @if (User.IsInRole("Developer") || User.IsInRole("Admin"))
+                            {
+                                <a href="@Url.Action("Index", "Projects")" class="quick-action-item">
+                                    <div class="action-icon bg-primary">
+                                        <i class="fas fa-folder-open"></i>
+                                    </div>
+                                    <div class="action-content">
+                                        <h6>My Projects</h6>
+                                        <p>See the projects you're working on and the files uploaded to them.</p>
+                                    </div>
+                                </a>
+
+                                <a href="@Url.Action("Upload", "Deployment")" class="quick-action-item">
+                                    <div class="action-icon bg-success">
+                                        <i class="fas fa-upload"></i>
+                                    </div>
+                                    <div class="action-content">
+                                        <h6>Uploaded files</h6>
+                                        <p>See all the files you have uploaded to the system so far.</p>
+                                    </div>
+                                </a>
+                            }
+
+                            <a href="@Url.Action("Settings", "Profile")" class="quick-action-item">
+                                <div class="action-icon bg-warning">
+                                    <i class="fas fa-cog"></i>
                                 </div>
                                 <div class="action-content">
-                                    <h6>My Projects</h6>
-                                    <p>See the projects you're working on and the files uploaded to them.</p>
+                                    <h6>Account Settings</h6>
+                                    <p>Update preferences and change password</p>
                                 </div>
                             </a>
-                            
-                            <a href="@Url.Action("Upload", "Deployment")" class="quick-action-item">
-                                <div class="action-icon bg-success">
-                                    <i class="fas fa-upload"></i>
-                                </div>
-                                <div class="action-content">
-                                    <h6>Uploaded files</h6>
-                                    <p>See all the files you have uploaded to the system so far.</p>
-                                </div>
-                            </a>
-                        }
-                        
-                        <a href="@Url.Action("Settings", "Profile")" class="quick-action-item">
-                            <div class="action-icon bg-warning">
-                                <i class="fas fa-cog"></i>
-                            </div>
-                            <div class="action-content">
-                                <h6>Account Settings</h6>
-                                <p>Update preferences and change password</p>
-                            </div>
-                        </a>
-                        
-                        @if (User.IsInRole("Admin"))
-                        {
-                            <a href="@Url.Action("Index", "Users")" class="quick-action-item">
-                                <div class="action-icon bg-danger">
-                                    <i class="fas fa-users"></i>
-                                </div>
-                                <div class="action-content">
-                                    <h6>User Management</h6>
-                                    <p>Manage system users and permissions</p>
-                                </div>
-                            </a>
-                        }
+
+                            @if (User.IsInRole("Admin"))
+                            {
+                                <a href="@Url.Action("Index", "Users")" class="quick-action-item">
+                                    <div class="action-icon bg-danger">
+                                        <i class="fas fa-users"></i>
+                                    </div>
+                                    <div class="action-content">
+                                        <h6>User Management</h6>
+                                        <p>Manage system users and permissions</p>
+                                    </div>
+                                </a>
+                            }
+                        </div>
                     </div>
                 </div>
+
             </div>
+        </div>
+
         </div>
     </div>
 </div>
 
 @section Scripts {
     <style>
+
+
+        .inline-cards {
+            display: inline-flex;
+            gap: 20px; /* aralarýnda boþluk */
+            width: 100%;
+        }
+
+            .inline-cards > div {
+                flex: 1; /* eþit geniþlik */
+                min-width: 0; /* taþmayý önler */
+            }
 
         .btn:hover{
 
