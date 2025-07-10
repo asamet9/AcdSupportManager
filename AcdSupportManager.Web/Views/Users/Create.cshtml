@@ -14,7 +14,7 @@
                 <p class="page-subtitle">Add a new user to the system</p>
             </div>
             <div class="page-actions">
-                <a asp-action="Index" class="btn btn-outline-secondary">
+                <a asp-action="Index" class="btn btn-outline-secondary btn-back-to-projects">
                     <i class="fas fa-arrow-left"></i> Back to Users
                 </a>
             </div>
@@ -497,5 +497,18 @@
                 flex: 1;
             }
         
+    </style>
+    <style>
+    .btn-back-to-projects {
+        transition: background 0.2s, color 0.2s;
+        border: 1px solid #6c757d !important;
+        background: transparent !important;
+        color: #6c757d !important;
+    }
+    .btn-back-to-projects:hover, .btn-back-to-projects:focus {
+        background-color: #6f42c1 !important;
+        color: #fff !important;
+        border-color: #6f42c1 !important;
+    }
     </style>
 }

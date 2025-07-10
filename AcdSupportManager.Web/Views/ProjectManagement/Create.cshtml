@@ -10,7 +10,7 @@
         <p>Add a new project to the system</p>
     </div>
     <div class="page-actions">
-        <a asp-action="Index" class="btn btn-secondary">
+        <a asp-action="Index" class="btn btn-secondary btn-back-to-projects">
             <i class="fas fa-arrow-left"></i>
             Back to Projects
         </a>
@@ -23,35 +23,35 @@
             <form asp-action="Create" method="post">
                 <div asp-validation-summary="ModelOnly" class="text-danger"></div>
                 
-                <div class="form-group">
-                    <label asp-for="Name" class="form-label">
+                <div class="form-group d-flex align-items-center justify-content-start">
+                    <label asp-for="Name" class="form-label me-3 mb-0 text-start" style="min-width: 140px; text-align: left; margin-left: 0;">
                         <i class="fas fa-project-diagram"></i>
                         Project Name
                     </label>
-                    <div class="input-container">
-                        <input asp-for="Name" class="form-control form-control-centered" placeholder="Enter project name..." />
+                    <div class="input-container flex-grow-1 justify-content-start" style="justify-content: flex-start !important;">
+                        <input asp-for="Name" class="form-control form-control-centered text-start" placeholder="Enter project name..." style="margin-left: 0;" />
                     </div>
-                    <span asp-validation-for="Name" class="text-danger"></span>
                 </div>
+                <span asp-validation-for="Name" class="text-danger text-start" style="text-align: left !important;"></span>
                 
-                <div class="form-group">
-                    <label asp-for="Description" class="form-label">
+                <div class="form-group d-flex align-items-center justify-content-start">
+                    <label asp-for="Description" class="form-label me-3 mb-0 text-start" style="min-width: 140px; text-align: left; margin-left: 0;">
                         <i class="fas fa-align-left"></i>
                         Description
                     </label>
-                    <div class="input-container">
-                        <textarea asp-for="Description" class="form-control form-control-centered" rows="4" placeholder="Enter project description (optional)..."></textarea>
+                    <div class="input-container flex-grow-1 justify-content-start" style="justify-content: flex-start !important;">
+                        <textarea asp-for="Description" class="form-control form-control-centered text-start" rows="4" placeholder="Enter project description (optional)..." style="margin-left: 0;"></textarea>
                     </div>
-                    <span asp-validation-for="Description" class="text-danger"></span>
                 </div>
+                <span asp-validation-for="Description" class="text-danger text-start" style="text-align: left !important;"></span>
                 
                 <div class="form-actions-container">
-                    <div class="form-actions d-flex justify-content-end gap-2 mt-4 pt-3 border-top">
+                    <div class="form-actions d-flex justify-content-start gap-2 mt-4 pt-3 border-top align-items-center" style="border-top: 1px solid #dee2e6; max-width: 60%; width: 100%; margin-left: 0;">
                         <button type="submit" class="btn btn-primary">
                             <i class="fas fa-save"></i>
                             Create Project
                         </button>
-                        <a asp-action="Index" class="btn btn-secondary">
+                        <a asp-action="Index" class="btn btn-secondary btn-cancel">
                             <i class="fas fa-times"></i>
                             Cancel
                         </a>
@@ -65,13 +65,13 @@
 <style>
     .input-container {
         display: flex;
-        justify-content: center;
+        justify-content: flex-start;
         width: 100%;
     }
     
     .form-control-centered {
         max-width: 60%;
-        margin: 0 auto;
+        margin: 0;
     }
     
     .form-group {
@@ -81,9 +81,10 @@
     
     .form-label {
         display: block;
-        text-align: center;
+        text-align: left;
         margin-bottom: 0.75rem;
         font-weight: 500;
+        margin-left: 0;
     }
     
     .form-label i {
@@ -93,18 +94,20 @@
     
     .form-actions-container {
         display: flex;
-        justify-content: center;
+        justify-content: flex-start;
         width: 100%;
     }
     
     .form-actions {
         max-width: 60%;
         width: 100%;
+        margin-left: 0;
+        justify-content: flex-start !important;
     }
     
     .text-danger {
         display: block;
-        text-align: center;
+        text-align: left;
         margin-top: 0.5rem;
         font-size: 0.875rem;
     }
@@ -161,6 +164,24 @@
             flex: 0 0 100%;
             max-width: 100%;
         }
+    }
+    .btn-cancel {
+        background-color: #dc3545 !important;
+        color: #fff !important;
+        border-color: #dc3545 !important;
+    }
+    .btn-cancel:hover, .btn-cancel:focus {
+        background-color: #b52a37 !important;
+        border-color: #b52a37 !important;
+        color: #fff !important;
+    }
+    .btn-back-to-projects {
+        transition: background 0.2s, color 0.2s;
+    }
+    .btn-back-to-projects:hover, .btn-back-to-projects:focus {
+        background-color: #6f42c1 !important;
+        color: #fff !important;
+        border-color: #6f42c1 !important;
     }
 </style>
 
