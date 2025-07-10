@@ -123,6 +123,7 @@
                     @foreach (var file in Model)
                     {
                         <tr class="file-row" 
+                            data-file-id="@file.Id"
                             data-project="@file.ProjectName" 
                             data-project-id="@file.ProjectId" 
                             data-file-size-bytes="@file.FileSizeInBytes"
@@ -309,6 +310,9 @@
     </div>
 </div>
 
+<!-- Notification Container -->
+<div id="notification-container" style="position: fixed; top: 1.5rem; right: 1.5rem; z-index: 1080; min-width: 240px;"></div>
+
 @functions {
     private string GetFileIcon(string fileName)
     {
@@ -368,8 +372,7 @@
                     });
                 })
                 .fail(function() {
-                    toastr.options = { closeButton: true, progressBar: true, positionClass: 'toast-top-right', timeOut: 5000 };
-                    toastr.error('Failed to load projects');
+                    showNotification('error', 'Failed to load projects');
                 });
         }
 
@@ -508,9 +511,11 @@
                 handleFiles(e.target.files);
             });
 
-            // Form submit
-            $('#uploadForm').on('submit', function(e) {
+            // Form submit - ÇAKIŞMAYI ENGELLE
+            $('#uploadForm').off('submit').on('submit', function(e) {
                 e.preventDefault();
+                if (window.uploadInProgress) return; // Yükleme devam ediyorsa tekrar başlatma
+                window.uploadInProgress = true;
                 uploadFiles();
             });
         }
@@ -568,14 +573,14 @@
             const notes = document.getElementById('notesInput').value;
 
             if (!projectId) {
-                toastr.options = { closeButton: true, progressBar: true, positionClass: 'toast-top-right', timeOut: 5000 };
-                toastr.error('Please select a project');
+                showNotification('error', 'Please select a project');
+                window.uploadInProgress = false;
                 return;
             }
 
             if (selectedFiles.length === 0) {
-                toastr.options = { closeButton: true, progressBar: true, positionClass: 'toast-top-right', timeOut: 5000 };
-                toastr.error('Please select at least one file');
+                showNotification('error', 'Please select at least one file');
+                window.uploadInProgress = false;
                 return;
             }
 
@@ -587,27 +592,27 @@
 
             const uploadBtn = document.getElementById('uploadBtn');
             const uploadProgress = document.getElementById('uploadProgress');
-            
             uploadBtn.disabled = true;
             uploadProgress.style.display = 'block';
 
-            // Upload files sequentially
-            uploadFilesSequentially(0, projectId, version, notes);
+            // selectedFiles dizisinin kopyasını kullan
+            const filesToUpload = selectedFiles.slice();
+            uploadFilesSequentially(0, projectId, version, notes, filesToUpload);
         }
 
-        function uploadFilesSequentially(index, projectId, version, notes) {
-            if (index >= selectedFiles.length) {
+        function uploadFilesSequentially(index, projectId, version, notes, filesToUpload) {
+            if (index >= filesToUpload.length) {
                 // All files uploaded successfully
                 $('#uploadModal').modal('hide');
-                toastr.options = { closeButton: true, progressBar: true, positionClass: 'toast-top-right', timeOut: 4000 };
-                toastr.success('All files uploaded successfully!');
+                showNotification('success', 'All files uploaded successfully!');
                 setTimeout(() => {
+                    window.uploadInProgress = false;
                     location.reload();
                 }, 1000);
                 return;
             }
 
-            const file = selectedFiles[index];
+            const file = filesToUpload[index];
             const formData = new FormData();
             formData.append('File', file);
             formData.append('ProjectId', projectId);
@@ -622,7 +627,6 @@
                     const percentComplete = (e.loaded / e.total) * 100;
                     const progressBar = document.querySelector('.progress-bar');
                     const progressText = document.querySelector('.progress-text');
-                    
                     progressBar.style.width = percentComplete + '%';
                     progressText.textContent = `Uploading ${file.name} (${Math.round(percentComplete)}%)`;
                 }
@@ -631,17 +635,17 @@
             xhr.addEventListener('load', () => {
                 if (xhr.status === 200) {
                     // Upload next file
-                    uploadFilesSequentially(index + 1, projectId, version, notes);
+                    uploadFilesSequentially(index + 1, projectId, version, notes, filesToUpload);
                 } else {
-                    toastr.options = { closeButton: true, progressBar: true, positionClass: 'toast-top-right', timeOut: 5000 };
-                    toastr.error(`Failed to upload ${file.name}`);
+                    showNotification('error', `Failed to upload ${file.name}`);
+                    window.uploadInProgress = false;
                     resetUploadForm();
                 }
             });
 
             xhr.addEventListener('error', () => {
-                toastr.options = { closeButton: true, progressBar: true, positionClass: 'toast-top-right', timeOut: 5000 };
-                toastr.error(`Error uploading ${file.name}`);
+                showNotification('error', `Error uploading ${file.name}`);
+                window.uploadInProgress = false;
                 resetUploadForm();
             });
 
@@ -657,6 +661,7 @@
             displayFilePreview();
             document.getElementById('projectSelect').value = '';
             document.getElementById('notesInput').value = '';
+            window.uploadInProgress = false;
         }
 
         function downloadFile(fileId) {
@@ -673,19 +678,46 @@
                     },
                     success: function(response) {
                         if (response.success) {
-                            toastr.options = { closeButton: true, progressBar: true, positionClass: 'toast-top-right', timeOut: 4000 };
-                            toastr.success(response.message);
-                            location.reload();
+                            showNotification('success', response.message || 'File deleted successfully!');
+
+                            const row = $('.file-row[data-file-id="' + fileId + '"]');
+                            row.fadeOut(300, function () {
+                                row.remove();
+
+                                if (typeof updateFileStats === 'function') updateFileStats();
+
+                                if ($('.file-row').length === 0) {
+                                    $('.files-table-container').remove();
+                                    $('.files-stats').remove();
+                                    $('.empty-state').show();
+                                }
+                            });
                         } else {
-                            toastr.options = { closeButton: true, progressBar: true, positionClass: 'toast-top-right', timeOut: 5000 };
-                            toastr.error(response.message);
+                            showNotification('error', response.message || 'Delete failed!');
                         }
                     },
                     error: function() {
-                        toastr.options = { closeButton: true, progressBar: true, positionClass: 'toast-top-right', timeOut: 5000 };
-                        toastr.error('Failed to delete file');
+                        showNotification('error', 'Failed to delete file');
                     }
                 });
+            }
+        }
+
+        // Bildirim fonksiyonu (Toastr.js ile)
+        function showNotification(type, message) {
+            if (typeof toastr !== 'undefined') {
+                toastr[type](message);
+            } else {
+                // Fallback: Bootstrap toast veya alert
+                const notification = document.createElement('div');
+                notification.className = 'alert alert-' + (type === 'success' ? 'success' : (type === 'error' ? 'danger' : 'info'));
+                notification.style.position = 'fixed';
+                notification.style.top = '1.5rem';
+                notification.style.right = '1.5rem';
+                notification.style.zIndex = 1080;
+                notification.innerHTML = `<i class="fas fa-info-circle me-2"></i> ${message}`;
+                document.body.appendChild(notification);
+                setTimeout(() => notification.remove(), 2500);
             }
         }
     </script>

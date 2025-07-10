@@ -29,7 +29,12 @@
                         Project Name
                     </label>
                     <div class="input-container flex-grow-1 justify-content-start" style="justify-content: flex-start !important;">
-                        <input asp-for="Name" class="form-control form-control-centered text-start" placeholder="Enter project name..." style="margin-left: 0;" />
+                        <div class="input-with-icon">
+                            <input asp-for="Name" class="form-control form-control-centered text-start" placeholder="Enter project name..." style="margin-left: 0;" autocomplete="off" />
+                            <span class="projectname-availability-icon"></span>
+                        </div>
+                        <!-- Tooltip için boş alan -->
+                        <div class="projectname-tooltip"></div>
                     </div>
                 </div>
                 <span asp-validation-for="Name" class="text-danger text-start" style="text-align: left !important;"></span>
@@ -40,7 +45,7 @@
                         Description
                     </label>
                     <div class="input-container flex-grow-1 justify-content-start" style="justify-content: flex-start !important;">
-                        <textarea asp-for="Description" class="form-control form-control-centered text-start" rows="4" placeholder="Enter project description (optional)..." style="margin-left: 0;"></textarea>
+                        <textarea asp-for="Description" class="form-control form-control-centered text-start" rows="4" placeholder="Enter project description (optional)..." style="max-width: 75%;"></textarea>
                     </div>
                 </div>
                 <span asp-validation-for="Description" class="text-danger text-start" style="text-align: left !important;"></span>
@@ -70,7 +75,7 @@
     }
     
     .form-control-centered {
-        max-width: 60%;
+        max-width: 80%;
         margin: 0;
     }
     
@@ -99,7 +104,7 @@
     }
     
     .form-actions {
-        max-width: 60%;
+        max-width: 80%;
         width: 100%;
         margin-left: 0;
         justify-content: flex-start !important;
@@ -143,11 +148,11 @@
     
     @{<text>media (max-width: 768px) {</text>}
         .form-control-centered {
-            max-width: 90%;
+            max-width: 95%;
         }
         
         .form-actions {
-            max-width: 90%;
+            max-width: 95%;
         }
         
         .page-header {
@@ -183,8 +188,158 @@
         color: #fff !important;
         border-color: #6f42c1 !important;
     }
+
+    /* Project name availability styles */
+    .input-with-icon {
+        position: relative;
+        display: flex;
+        align-items: center;
+    }
+    
+    .input-with-icon .form-control {
+        flex: 1;
+        padding-right: 45px; /* İkon için sağdan boşluk */
+    }
+    
+    /* Project name availability icon */
+    .projectname-availability-icon {
+        position: absolute;
+        right: 10px;
+        top: 50%;
+        transform: translateY(-50%);
+        min-width: 24px;
+        min-height: 24px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        font-size: 1.3rem;
+        z-index: 10;
+        background: transparent;
+        border: none;
+        pointer-events: auto;
+    }
+    
+    .projectname-tooltip {
+        display: none;
+        position: absolute;
+        right: -110px;
+        top: 50%;
+        transform: translateY(-50%);
+        background: #dc3545;
+        color: #fff;
+        padding: 6px 10px;
+        border-radius: 4px;
+        font-size: 0.75rem;
+        white-space: normal;
+        z-index: 100;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+        min-width: 120px;
+        max-width: 200px;
+        line-height: 1.3;
+        text-align: center;
+        word-wrap: break-word;
+    }
+    
+    .projectname-tooltip.warning {
+        background: #ffc107;
+        color: #000;
+    }
+    
+    .projectname-tooltip.success {
+        background: #198754;
+        color: #fff;
+    }
+    
+    .projectname-tooltip:before {
+        content: '';
+        position: absolute;
+        left: -6px;
+        top: 50%;
+        transform: translateY(-50%);
+        border: 6px solid transparent;
+        border-right-color: #dc3545;
+    }
+    
+    .projectname-tooltip.warning:before {
+        border-right-color: #ffc107;
+    }
+    
+    .projectname-tooltip.success:before {
+        border-right-color: #198754;
+    }
 </style>
 
 @section Scripts {
     @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    
+    <script>
+        // Project name availability check
+        let projectNameTimeout;
+        const projectNameInput = document.getElementById('Name');
+        const projectNameIcon = document.querySelector('.projectname-availability-icon');
+        const projectNameTooltip = document.querySelector('.projectname-tooltip');
+        let projectNameAvailable = null;
+        
+        projectNameInput.addEventListener('input', function() {
+            const projectName = this.value.trim();
+            clearTimeout(projectNameTimeout);
+            projectNameIcon.innerHTML = '';
+            projectNameIcon.className = 'projectname-availability-icon';
+            projectNameTooltip.style.display = 'none';
+            projectNameAvailable = null;
+            
+            if (projectName.length >= 3) {
+                projectNameTimeout = setTimeout(async () => {
+                    try {
+                        const response = await fetch(`/ProjectManagement/CheckProjectName?name=${encodeURIComponent(projectName)}`);
+                        const result = await response.json();
+                        projectNameAvailable = result.available;
+                        
+                        if (result.available) {
+                            projectNameIcon.innerHTML = '<i class="fas fa-check text-success"></i>';
+                            projectNameIcon.setAttribute('data-tooltip', 'This name is available');
+                        } else if (result.status === 'inactive') {
+                            projectNameIcon.innerHTML = '<i class="fas fa-exclamation-triangle text-warning"></i>';
+                            projectNameIcon.setAttribute('data-tooltip', 'This name belongs to a deactivated project. Are you sure you want to create it?');
+                        } else {
+                            projectNameIcon.innerHTML = '<i class="fas fa-times text-danger" style="font-size: 1.3rem;"></i>';
+                            projectNameIcon.setAttribute('data-tooltip', 'A project with this name already exists');
+                        }
+                    } catch (error) {
+                        projectNameIcon.innerHTML = '';
+                    }
+                }, 500);
+            }
+        });
+        
+        // Tooltip gösterme
+        projectNameIcon.addEventListener('mouseenter', function(e) {
+            const tooltipText = this.getAttribute('data-tooltip') || '';
+            if (tooltipText) {
+                projectNameTooltip.textContent = tooltipText;
+                projectNameTooltip.style.display = 'block';
+                
+                // Tooltip rengini ayarla
+                if (tooltipText.includes('deactivated')) {
+                    projectNameTooltip.classList.add('warning');
+                    projectNameTooltip.classList.remove('success');
+                } else if (tooltipText.includes('available')) {
+                    projectNameTooltip.classList.remove('warning');
+                    projectNameTooltip.classList.add('success');
+                } else {
+                    projectNameTooltip.classList.remove('warning', 'success');
+                }
+                
+                const rect = projectNameIcon.getBoundingClientRect();
+                projectNameTooltip.style.position = 'absolute';
+                projectNameTooltip.style.left = (projectNameIcon.offsetLeft + 24) + 'px';
+                projectNameTooltip.style.top = (projectNameIcon.offsetTop - 8) + 'px';
+            }
+        });
+        
+        projectNameIcon.addEventListener('mouseleave', function(e) {
+            projectNameTooltip.style.display = 'none';
+        });
+    </script>
 }

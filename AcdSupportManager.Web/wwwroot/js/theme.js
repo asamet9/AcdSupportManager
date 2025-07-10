@@ -5,14 +5,12 @@ class ThemeManager {
         this.init();
     }
 
-    init() {
-        // Load user's saved theme on page load
-        this.loadUserTheme();
-        
+    async init() {
+        // Load user's saved theme on page load (await)
+        await this.loadUserTheme();
         // Set up theme change listeners
         this.setupThemeListeners();
-        
-        // Apply theme to document
+        // Apply theme to document (kullanıcı teması yüklendikten sonra)
         this.applyTheme(this.currentTheme);
     }
 

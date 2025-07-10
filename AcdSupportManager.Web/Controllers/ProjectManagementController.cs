@@ -164,4 +164,30 @@ public class ProjectManagementController : Controller
 
         return RedirectToAction(nameof(Index));
     }
+
+    // GET: /ProjectManagement/CheckProjectName
+    [HttpGet]
+    public async Task<IActionResult> CheckProjectName(string name)
+    {
+        if (string.IsNullOrWhiteSpace(name))
+        {
+            return Json(new { available = true, status = "available" });
+        }
+
+        var project = await _projectService.GetProjectByNameAsync(name);
+        
+        if (project == null)
+        {
+            return Json(new { available = true, status = "available" });
+        }
+        
+        if (project.IsActive)
+        {
+            return Json(new { available = false, status = "active" });
+        }
+        else
+        {
+            return Json(new { available = false, status = "inactive" });
+        }
+    }
 } 
