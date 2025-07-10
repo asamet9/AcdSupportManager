@@ -95,18 +95,6 @@
                         }
                     </div>
                     
-                    <div class="theme-preview-controls" id="theme-preview-controls" style="display: none;">
-                        <div class="alert alert-info">
-                            <i class="fas fa-info-circle"></i>
-                            You are previewing a theme. 
-                            <button type="button" class="btn btn-sm btn-success" onclick="window.themePreviewer.applyPreview()">
-                                Keep This Theme
-                            </button>
-                            <button type="button" class="btn btn-sm btn-secondary" onclick="window.themePreviewer.cancelPreview()">
-                                Cancel
-                            </button>
-                        </div>
-                    </div>
                 </div>
             </div>
         </div>
@@ -212,6 +200,27 @@
 
 @section Scripts {
     <script>
+        // Toastr bildirim ayarları
+        if (typeof toastr !== 'undefined') {
+            toastr.options = {
+                "closeButton": false,
+                "debug": false,
+                "newestOnTop": true,
+                "progressBar": true,
+                "positionClass": "toast-top-right",
+                "preventDuplicates": true,
+                "onclick": null,
+                "showDuration": "200",
+                "hideDuration": "200",
+                "timeOut": "1500",
+                "extendedTimeOut": "800",
+                "showEasing": "swing",
+                "hideEasing": "linear",
+                "showMethod": "fadeIn",
+                "hideMethod": "fadeOut",
+                "tapToDismiss": true
+            };
+        }
         // Theme selection and preview
         function selectTheme(theme) {
             // Remove selection from all cards
@@ -244,7 +253,7 @@
                     if (result.success) {
                         // Update UI to reflect the change
                         updateThemeUI(theme);
-                        showNotification('Theme updated successfully!', 'success');
+                        // showNotification('Theme updated successfully!', 'success'); // ÇİFT BİLDİRİMİ ENGELLEMEK İÇİN KALDIRILDI
                     } else {
                         showNotification(result.message || 'Failed to update theme', 'error');
                     }

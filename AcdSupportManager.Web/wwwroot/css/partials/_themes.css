@@ -1,7 +1,9 @@
 /* Theme System - CSS Custom Properties */
-
 /* Default Theme */
 :root {
+    
+
+
     --primary-color: #6f42c1;
     --primary-hover: #5a2d91;
     --secondary-color: #6c757d;
@@ -87,6 +89,7 @@
 
 /* Colorful Theme */
 [data-theme="colorful"] {
+
     --primary-color: #ff6b6b;
     --primary-hover: #ee5a52;
     --secondary-color: #4ecdc4;
@@ -127,7 +130,7 @@
 
 /* Apply theme colors to elements */
 body {
-    background: var(--body-bg);
+    background: var(--body-bg) !important;
     color: var(--text-primary);
 }
 

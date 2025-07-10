@@ -20,7 +20,7 @@
                         <div class="file-meta">
                             <span>@file.FileSizeFormatted</span>
                             <span>•</span>
-                            <span>@file.UploadedAt.ToString("MMM dd, yyyy HH:mm")</span>
+                            <span>@file.UploadedAt.ToLocalTime().ToString("MMM dd, yyyy HH:mm")</span>
                             @if (!string.IsNullOrEmpty(file.UploadedByUserName))
                             {
                                 <span>•</span>

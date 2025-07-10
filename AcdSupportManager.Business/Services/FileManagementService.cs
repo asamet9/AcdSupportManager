@@ -49,6 +49,7 @@ public class FileManagementService : IFileManagementService
             throw new InvalidOperationException($"Project with ID {projectId} not found.");
         }
 
+        // --- Duplicate kontrolü kaldırıldı ---
         // Generate unique file name
         var fileName = await GenerateFileNameAsync(file.FileName, project.Name, version);
         var filePath = Path.Combine(_fileStoragePath, fileName);
@@ -125,7 +126,7 @@ public class FileManagementService : IFileManagementService
         var cleanVersion = string.Join("_", deployFile.Version.Split(Path.GetInvalidFileNameChars()));
         
         // Generate timestamp
-        var timestamp = DateTime.Now.ToString("yyyy-MM-dd_HHmmss");
+        var timestamp = DateTime.UtcNow.ToString("yyyy-MM-dd_HHmmss");
         var nameWithoutExtension = Path.GetFileNameWithoutExtension(deployFile.OriginalFileName);
         
         // Generate download filename
@@ -149,7 +150,6 @@ public class FileManagementService : IFileManagementService
         var fullPath = Path.Combine(_fileStoragePath, deployFile.FilePath);
         
         // Delete physical file
-        bool physicalFileDeleted = false;
         try
         {
             if (!File.Exists(fullPath))
@@ -176,7 +176,6 @@ public class FileManagementService : IFileManagementService
             if (File.Exists(fullPath))
             {
                 File.Delete(fullPath);
-                physicalFileDeleted = true;
             }
         }
         catch (Exception)
@@ -220,7 +219,7 @@ public class FileManagementService : IFileManagementService
         var cleanProjectName = string.Join("_", projectName.Split(Path.GetInvalidFileNameChars()));
         
         // Generate timestamp for uniqueness
-        var timestamp = DateTime.Now.ToString("yyyy-MM-dd_HHmmss");
+        var timestamp = DateTime.UtcNow.ToString("yyyy-MM-dd_HHmmss");
         
         // Get file extension (ensure it's a zip file for final storage)
         var nameWithoutExtension = Path.GetFileNameWithoutExtension(originalFileName);
@@ -278,7 +277,7 @@ public class FileManagementService : IFileManagementService
                     {
                         File.Delete(targetPath);
                     }
-                    catch (Exception ex)
+                    catch (Exception)
                     {
                         // Could not delete existing file, generate unique name
                         var directory = Path.GetDirectoryName(targetPath);
@@ -333,7 +332,7 @@ public class FileManagementService : IFileManagementService
                 {
                     File.Delete(targetPath);
                 }
-                catch (Exception ex)
+                catch (Exception)
                 {
                     // Could not delete existing file, generate unique name
                     var directory = Path.GetDirectoryName(targetPath);

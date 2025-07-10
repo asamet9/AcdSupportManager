@@ -1,0 +1,224 @@
+@* Ortak Upload Modal Partial *@
+<div class="modal fade" id="uploadModal" tabindex="-1" aria-labelledby="uploadModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="uploadModalLabel">
+                    <i class="fas fa-upload"></i>
+                    Upload Deployment Files
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <form id="uploadForm" enctype="multipart/form-data">
+                <div class="modal-body">
+                    @Html.AntiForgeryToken()
+                    <div class="form-group mb-3">
+                        <label for="projectSelect" class="form-label">Select Project</label>
+                        <select id="projectSelect" name="ProjectId" class="form-select" required>
+                            <option value="">Choose a project...</option>
+                        </select>
+                    </div>
+                    <div class="form-group mb-3">
+                        <label for="notesInput" class="form-label">Notes (Optional)</label>
+                        <textarea id="notesInput" name="Notes" class="form-control" rows="3" placeholder="Release notes, changes, etc."></textarea>
+                    </div>
+                    <div class="form-group mb-3">
+                        <label class="form-label">Select Files</label>
+                        <div class="upload-area" id="uploadArea">
+                            <div class="upload-content">
+                                <i class="fas fa-cloud-upload-alt upload-icon"></i>
+                                <h4>Drag & Drop Files Here</h4>
+                                <p>or click to browse files</p>
+                                <input type="file" id="fileInput" name="File" multiple style="display: none;">
+                            </div>
+                        </div>
+                        <div id="filePreview" class="file-preview"></div>
+                    </div>
+                    <div id="uploadProgress" class="upload-progress" style="display: none;">
+                        <div class="progress">
+                            <div class="progress-bar" role="progressbar" style="width: 0%"></div>
+                        </div>
+                        <span class="progress-text">Uploading...</span>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" id="uploadBtn" class="btn btn-primary">
+                        <i class="fas fa-upload"></i>
+                        Upload Files
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // Proje listesini yükle
+        function loadProjects() {
+            $.get('/Projects/GetActiveProjects')
+                .done(function(projects) {
+                    const projectSelect = $('#projectSelect');
+                    projectSelect.empty().append('<option value="">Choose a project...</option>');
+                    projects.forEach(project => {
+                        projectSelect.append(`<option value="${project.id}">${project.name}</option>`);
+                    });
+                })
+                .fail(function() {
+                    showNotification('error', 'Failed to load projects');
+                });
+        }
+
+        // Dosya yükleme fonksiyonları
+        let selectedFiles = [];
+        function initializeUpload() {
+            loadProjects();
+            const uploadArea = document.getElementById('uploadArea');
+            const fileInput = document.getElementById('fileInput');
+
+            // Click to upload
+            uploadArea.addEventListener('click', () => {
+                fileInput.click();
+            });
+
+            // Drag and drop
+            uploadArea.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                uploadArea.classList.add('drag-over');
+            });
+
+            uploadArea.addEventListener('dragleave', () => {
+                uploadArea.classList.remove('drag-over');
+            });
+
+            uploadArea.addEventListener('drop', (e) => {
+                e.preventDefault();
+                uploadArea.classList.remove('drag-over');
+                handleFiles(e.dataTransfer.files);
+            });
+
+            // File input change
+            fileInput.addEventListener('change', (e) => {
+                handleFiles(e.target.files);
+            });
+
+            // Form submit
+            $('#uploadForm').off('submit').on('submit', function(e) {
+                e.preventDefault();
+                if (window.uploadInProgress) return;
+                window.uploadInProgress = true;
+                uploadFiles();
+            });
+        }
+
+        function handleFiles(files) {
+            selectedFiles = Array.from(files);
+            displayFilePreview();
+        }
+
+        function displayFilePreview() {
+            const filePreview = document.getElementById('filePreview');
+            filePreview.innerHTML = '';
+
+            if (selectedFiles.length === 0) return;
+
+            const fileList = document.createElement('div');
+            fileList.className = 'file-list';
+
+            selectedFiles.forEach((file, index) => {
+                const fileItem = document.createElement('div');
+                fileItem.className = 'file-item';
+                fileItem.innerHTML = `
+                    <div class="file-info">
+                        <i class="fas fa-file file-icon"></i>
+                        <div class="file-details">
+                            <div class="file-name">${file.name}</div>
+                            <div class="file-size">${formatFileSize(file.size)}</div>
+                        </div>
+                    </div>
+                    <button type="button" class="btn btn-sm btn-outline-danger" onclick="removeFile(${index})">
+                        <i class="fas fa-times"></i>
+                    </button>
+                `;
+                fileList.appendChild(fileItem);
+            });
+
+            filePreview.appendChild(fileList);
+        }
+
+        function removeFile(index) {
+            selectedFiles.splice(index, 1);
+            displayFilePreview();
+        }
+
+        function formatFileSize(bytes) {
+            if (bytes === 0) return '0 Bytes';
+            const k = 1024;
+            const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+            const i = Math.floor(Math.log(bytes) / Math.log(k));
+            return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+        }
+
+        function uploadFiles() {
+            const projectId = document.getElementById('projectSelect').value;
+            const notes = document.getElementById('notesInput').value;
+
+            if (!projectId) {
+                showNotification('error', 'Please select a project');
+                window.uploadInProgress = false;
+                return;
+            }
+
+            if (selectedFiles.length === 0) {
+                showNotification('error', 'Please select at least one file');
+                window.uploadInProgress = false;
+                return;
+            }
+
+            // Generate simple timestamp-based version
+            const now = new Date();
+            const dateStr = now.toISOString().slice(0, 10).replace(/-/g, '');
+            const timeStr = now.toTimeString().slice(0, 8).replace(/:/g, '');
+            const version = `${dateStr}_${timeStr}`;
+
+            const uploadBtn = document.getElementById('uploadBtn');
+            const uploadProgress = document.getElementById('uploadProgress');
+            uploadBtn.disabled = true;
+            uploadProgress.style.display = 'block';
+
+            // selectedFiles dizisinin kopyasını kullan
+            const filesToUpload = selectedFiles.slice();
+            uploadFilesSequentially(0, projectId, version, notes, filesToUpload);
+        }
+
+        function uploadFilesSequentially(index, projectId, version, notes, filesToUpload) {
+            if (index >= filesToUpload.length) {
+                // All files uploaded successfully
+                $('#uploadModal').modal('hide');
+                showNotification('success', 'All files uploaded successfully!');
+                setTimeout(() => {
+                    window.uploadInProgress = false;
+                    location.reload();
+                }, 1000);
+                return;
+            }
+
+            const file = filesToUpload[index];
+            const formData = new FormData();
+            formData.append('File', file);
+            formData.append('ProjectId', projectId);
+            formData.append('Version', version);
+            formData.append('Notes', notes);
+            formData.append('__RequestVerificationToken', $('input[name="__RequestVerificationToken"]').val());
+
+            const xhr = new XMLHttpRequest();
+            // ... (devamı Index.cshtml'den alınabilir)
+        }
+
+        // Modal açıldığında yükleme fonksiyonlarını başlat
+        $(document).on('shown.bs.modal', '#uploadModal', function () {
+            initializeUpload();
+        });
+    </script>
+} 

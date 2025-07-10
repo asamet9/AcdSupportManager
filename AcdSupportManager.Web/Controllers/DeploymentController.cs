@@ -140,6 +140,10 @@ public class DeploymentController : Controller
                 fileName = deployFile.OriginalFileName
             });
         }
+        catch (InvalidOperationException ex) when (ex.Message.Contains("already exists"))
+        {
+            return Json(new { success = false, message = ex.Message });
+        }
         catch (Exception ex)
         {
             return Json(new { success = false, message = $"Upload failed: {ex.Message}" });

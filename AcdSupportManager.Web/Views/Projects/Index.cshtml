@@ -158,8 +158,8 @@
                             </td>
                             <td>
                                 <div class="date-info">
-                                    <div class="upload-date">@file.UploadedAt.ToString("MMM dd, yyyy")</div>
-                                    <div class="upload-time">@file.UploadedAt.ToString("HH:mm")</div>
+                                    <div class="upload-date">@file.UploadedAt.ToLocalTime().ToString("MMM dd, yyyy")</div>
+                                    <div class="upload-time">@file.UploadedAt.ToLocalTime().ToString("HH:mm")</div>
                                 </div>
                             </td>
                             <td>

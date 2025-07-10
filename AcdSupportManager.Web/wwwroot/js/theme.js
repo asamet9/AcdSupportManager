@@ -22,16 +22,15 @@ class ThemeManager {
                     const data = await response.json();
                     this.currentTheme = data.theme || 'default';
                 } else {
-                    // Fallback to localStorage for non-authenticated users
-                    this.currentTheme = localStorage.getItem('theme') || 'default';
+                    this.currentTheme = 'default';
                 }
             } else {
-                // Use localStorage for non-authenticated users
-                this.currentTheme = localStorage.getItem('theme') || 'default';
+                // Giriş yoksa her zaman default tema uygula
+                this.currentTheme = 'default';
             }
         } catch (error) {
             console.warn('Failed to load user theme, using default:', error);
-            this.currentTheme = localStorage.getItem('theme') || 'default';
+            this.currentTheme = 'default';
         }
     }
 
@@ -116,7 +115,7 @@ class ThemeManager {
         if (theme !== 'default') {
             document.documentElement.setAttribute('data-theme', theme);
         }
-        
+        console.log('Theme applied:', theme, 'HTML attribute:', document.documentElement.getAttribute('data-theme'));
         // Trigger custom event for other components that might need to react
         window.dispatchEvent(new CustomEvent('themeChanged', { 
             detail: { theme: theme } 
