@@ -21,22 +21,28 @@ public class CustomersController : Controller
     public async Task<IActionResult> Index(int? customerId)
     {
         var customers = await _customerService.GetAllCustomersAsync();
+        customers = customers.Where(c => c.IsActive).ToList();
         int selectedId = customerId ?? 0;
 
         IEnumerable<DocumentFile> documentFiles;
         if (selectedId > 0)
         {
-            // Sadece seçili müşterinin kartı ve dosyaları
+            // Sadece seçili müşterinin kartı ve dosyaları (aktif müşteri kontrolü)
             customers = customers.Where(c => c.Id == selectedId).ToList();
-            documentFiles = await _documentFileService.GetFilesByCustomerIdAsync(selectedId);
+            if (customers.Any())
+                documentFiles = await _documentFileService.GetFilesByCustomerIdAsync(selectedId);
+            else
+                documentFiles = new List<DocumentFile>();
         }
         else
         {
-            // Tüm müşteriler ve tüm dosyalar
-            documentFiles = await _documentFileService.GetAllFilesAsync();
+            // Sadece aktif müşterilere ait tüm dosyalar
+            var allFiles = await _documentFileService.GetAllFilesAsync();
+            var activeCustomerIds = customers.Select(c => c.Id).ToList();
+            documentFiles = allFiles.Where(f => activeCustomerIds.Contains(f.CustomerId));
         }
 
-        ViewBag.Customers = await _customerService.GetAllCustomersAsync(); // Dropdown için her zaman tüm müşteriler
+        ViewBag.Customers = customers; // Dropdown için sadece aktif müşteriler
         ViewBag.SelectedCustomerId = selectedId;
         ViewBag.DocumentFiles = documentFiles;
         ViewBag.CanDelete = User.IsInRole("Admin");

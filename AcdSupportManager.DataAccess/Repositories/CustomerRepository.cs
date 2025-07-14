@@ -18,7 +18,6 @@ namespace AcdSupportManager.DataAccess.Repositories
             const string sql =  @"
                 SELECT Id, Company, CustomersName, IsActive, CreatedAt, Representative, PhoneNumber
                 FROM Customers 
-                WHERE IsActive = 1
                 ORDER BY CustomersName, Company";
 
             return await ExecuteReaderAsync(sql, MapCustomer);
@@ -29,7 +28,7 @@ namespace AcdSupportManager.DataAccess.Repositories
         {
             const string sql = @"     SELECT Id, Company, CustomersName, IsActive, CreatedAt, Representative, PhoneNumber
         FROM Customers
-        WHERE Id = @Id AND IsActive = 1";
+        WHERE Id = @Id";
 
         var customers = await ExecuteReaderAsync(sql, MapCustomer, new SqlParameter("@Id", id));
         return customers.FirstOrDefault();
