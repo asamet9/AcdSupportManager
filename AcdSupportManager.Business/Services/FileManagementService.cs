@@ -148,7 +148,6 @@ public class FileManagementService : IFileManagementService
 
         // Build full path - FilePath should contain just the filename
         var fullPath = Path.Combine(_fileStoragePath, deployFile.FilePath);
-        
         // Delete physical file
         try
         {
@@ -180,11 +179,11 @@ public class FileManagementService : IFileManagementService
         }
         catch (Exception)
         {
-            // Log error but continue with database deletion
+            // Log error but continue with database soft delete
         }
 
-        // Delete from database
-        var result = await _deployFileRepository.DeleteAsync(fileId);
+        // Soft delete from database
+        var result = await _deployFileRepository.DeleteAsync(fileId); // Artık soft delete
         return result;
     }
 

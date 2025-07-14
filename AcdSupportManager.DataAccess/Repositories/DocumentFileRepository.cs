@@ -35,7 +35,7 @@ public class DocumentFileRepository : BaseRepository, IDocumentFileRepository
             FROM DocumentFiles df
             LEFT JOIN Customers c ON df.CustomerId = c.Id
             LEFT JOIN Users u ON df.UploadedByUserId = u.Id
-            WHERE df.CustomerId = @CustomerId
+            WHERE df.CustomerId = @CustomerId AND df.IsDeleted = 0
             ORDER BY df.UploadedAt DESC";
 
         return await ExecuteReaderAsync(sql, MapDocumentFile,
@@ -65,7 +65,7 @@ public class DocumentFileRepository : BaseRepository, IDocumentFileRepository
             FROM DocumentFiles df
             LEFT JOIN Customers c ON df.CustomerId = c.Id
             LEFT JOIN Users u ON df.UploadedByUserId = u.Id
-            WHERE df.Id = @Id";
+            WHERE df.Id = @Id AND df.IsDeleted = 0";
 
         return await ExecuteReaderSingleAsync(sql, MapDocumentFile, new SqlParameter("@Id", fileId));
     }
@@ -92,7 +92,7 @@ public class DocumentFileRepository : BaseRepository, IDocumentFileRepository
     public async Task<bool> DeleteFileAsync(int fileId)
     {
 
-        const string sql = @"DELETE FROM DocumentFiles WHERE Id = @Id";
+        const string sql = @"UPDATE DocumentFiles SET IsDeleted = 1 WHERE Id = @Id";
 
         var rowsAffected = await ExecuteNonQueryAsync(sql,new SqlParameter("@Id",fileId));
 
@@ -133,6 +133,7 @@ public class DocumentFileRepository : BaseRepository, IDocumentFileRepository
             FROM DocumentFiles df
             LEFT JOIN Customers c ON df.CustomerId = c.Id
             LEFT JOIN Users u ON df.UploadedByUserId = u.Id
+            WHERE df.IsDeleted = 0
             ORDER BY df.UploadedAt DESC";
 
         return await ExecuteReaderAsync(sql, MapDocumentFile);

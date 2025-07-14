@@ -28,3 +28,5 @@ GO
 
 PRINT 'Theme support setup completed successfully.';
 GO 
+
+ALTER TABLE DeployFiles ADD IsDeleted BIT NOT NULL DEFAULT 0; 

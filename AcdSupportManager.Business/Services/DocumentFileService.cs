@@ -96,9 +96,29 @@ public class DocumentFileService : IDocumentFileService
         return (stream, file.FileName, contentType);
     }
 
-    public Task<bool> DeleteFileAsync(int fileId)
+    public async Task<bool> DeleteFileAsync(int fileId)
     {
-        return _documentFileRepository.DeleteFileAsync(fileId);
+        // Soft delete + fiziksel dosya silme
+        var file = await _documentFileRepository.GetFileByIdAsync(fileId);
+        if (file == null)
+            return false;
+
+        // Fiziksel dosya silme
+        var storageRoot = _documentStoragePath;
+        var customerFolder = Path.Combine(storageRoot, $"Customer_{file.CustomerId}");
+        var fullPath = Path.Combine(customerFolder, file.FilePath);
+        try
+        {
+            if (System.IO.File.Exists(fullPath))
+                System.IO.File.Delete(fullPath);
+        }
+        catch (Exception)
+        {
+            // Log error but continue with database soft delete
+        }
+
+        // Soft delete from database
+        return await _documentFileRepository.DeleteFileAsync(fileId);
     }
 
     public Task<bool> FileExistsAsync(int fileId)

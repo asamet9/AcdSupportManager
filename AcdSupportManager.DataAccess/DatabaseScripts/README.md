@@ -75,3 +75,8 @@ Bu klasördeki SQL scriptleri sırasıyla çalıştırılmalıdır. Aşağıdaki
 - **Connection Error**: SQL Server çalışıyor mu? Port 1433 açık mı?
 - **Permission Error**: Windows Authentication kullanıyor musunuz?
 - **Already Exists**: Script'ler tekrar çalıştırılabilir, existing check'ler var 
+
+## 2024-XX-XX: Soft Delete Desteği
+- DeployFiles ve DocumentFiles tablolarına IsDeleted (bit, default 0) sütunu eklendi.
+- Silme işlemleri artık satırı silmek yerine IsDeleted=1 yapıyor.
+- Tüm sorgular IsDeleted=0 filtresiyle güncellendi. 

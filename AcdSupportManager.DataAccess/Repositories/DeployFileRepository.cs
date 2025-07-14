@@ -19,6 +19,7 @@ public class DeployFileRepository : BaseRepository, IDeployFileRepository
             FROM DeployFiles df
             LEFT JOIN Projects p ON df.ProjectId = p.Id
             LEFT JOIN Users u ON df.UploadedByUserId = u.Id
+            WHERE df.IsDeleted = 0
             ORDER BY df.UploadedAt DESC";
 
         using var connection = _connectionFactory.CreateConnection();
@@ -45,7 +46,7 @@ public class DeployFileRepository : BaseRepository, IDeployFileRepository
             FROM DeployFiles df
             LEFT JOIN Projects p ON df.ProjectId = p.Id
             LEFT JOIN Users u ON df.UploadedByUserId = u.Id
-            WHERE df.ProjectId = @ProjectId
+            WHERE df.ProjectId = @ProjectId AND df.IsDeleted = 0
             ORDER BY df.UploadedAt DESC";
 
         using var connection = _connectionFactory.CreateConnection();
@@ -72,8 +73,7 @@ public class DeployFileRepository : BaseRepository, IDeployFileRepository
 FROM DeployFiles df
 LEFT JOIN Projects p ON df.ProjectId = p.Id
 LEFT JOIN Users u ON df.UploadedByUserId = u.Id
-WHERE df.UploadedByUserId = @UserId
-  AND p.IsActive = 1
+WHERE df.UploadedByUserId = @UserId AND p.IsActive = 1 AND df.IsDeleted = 0
 ORDER BY df.UploadedAt DESC";
 
         using var connection = _connectionFactory.CreateConnection();
@@ -101,7 +101,7 @@ ORDER BY df.UploadedAt DESC";
             FROM DeployFiles df
             LEFT JOIN Projects p ON df.ProjectId = p.Id
             LEFT JOIN Users u ON df.UploadedByUserId = u.Id
-            WHERE df.Id = @Id";
+            WHERE df.Id = @Id AND df.IsDeleted = 0";
 
         using var connection = _connectionFactory.CreateConnection();
         using var command = new SqlCommand(query, connection);
@@ -127,7 +127,7 @@ ORDER BY df.UploadedAt DESC";
             FROM DeployFiles df
             LEFT JOIN Projects p ON df.ProjectId = p.Id
             LEFT JOIN Users u ON df.UploadedByUserId = u.Id
-            WHERE df.ProjectId = @ProjectId
+            WHERE df.ProjectId = @ProjectId AND df.IsDeleted = 0
             ORDER BY df.UploadedAt DESC";
 
         using var connection = _connectionFactory.CreateConnection();
@@ -154,6 +154,7 @@ ORDER BY df.UploadedAt DESC";
             FROM DeployFiles df
             LEFT JOIN Projects p ON df.ProjectId = p.Id
             LEFT JOIN Users u ON df.UploadedByUserId = u.Id
+            WHERE df.IsDeleted = 0
             ORDER BY df.UploadedAt DESC";
 
         using var connection = _connectionFactory.CreateConnection();
@@ -181,7 +182,7 @@ ORDER BY df.UploadedAt DESC";
 FROM DeployFiles df
 LEFT JOIN Projects p ON df.ProjectId = p.Id
 LEFT JOIN Users u ON df.UploadedByUserId = u.Id
-WHERE p.IsActive = 1
+WHERE p.IsActive = 1 AND df.IsDeleted = 0
 ORDER BY df.UploadedAt DESC";
 
         using var connection = _connectionFactory.CreateConnection();
@@ -246,7 +247,7 @@ ORDER BY df.UploadedAt DESC";
 
     public async Task<bool> DeleteAsync(int id)
     {
-        const string query = "DELETE FROM DeployFiles WHERE Id = @Id";
+        const string query = "UPDATE DeployFiles SET IsDeleted = 1 WHERE Id = @Id";
 
         using var connection = _connectionFactory.CreateConnection();
         using var command = new SqlCommand(query, connection);

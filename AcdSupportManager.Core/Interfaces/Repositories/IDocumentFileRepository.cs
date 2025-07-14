@@ -7,7 +7,7 @@ public interface IDocumentFileRepository
     Task<IEnumerable<DocumentFile>> GetFilesByCustomerIdAsync(int customerId);  // Müşteriye ait tüm dosyaları getir
     Task<DocumentFile?> GetFileByIdAsync(int fileId);                           // Dosyayı ID ile getir
     Task<int> UploadFileAsync(DocumentFile file);                               // Dosya verisini kaydet
-    Task<bool> DeleteFileAsync(int fileId);                                     // Dosyayı veritabanından sil
+    Task<bool> DeleteFileAsync(int fileId); // Soft delete: IsDeleted=1
     Task<bool> FileExistsAsync(int fileId);                                     // Dosyanın varlığını kontrol et
     Task<IEnumerable<DocumentFile>> GetAllFilesAsync();
 }

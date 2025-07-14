@@ -1,6 +1,7 @@
 -- =============================================
--- Script: 07_CreateCustomerTables.sql
--- Description: Create Customers and CustomerFiles tables for customer management system
+-- Script: 07_CreateCustomerTables.sql (Merged with AddFileSizeToDocumentFiles)
+-- Description: Create Customers and DocumentFiles tables for customer management system
+--              Add FileSizeInBytes and IsDeleted columns to DocumentFiles
 -- =============================================
 
 USE AcdSupportManager;
@@ -17,11 +18,9 @@ BEGIN
         CreatedAt DATETIME2 NOT NULL DEFAULT GETUTCDATE(),
         Representative NVARCHAR(100) NULL,
         PhoneNumber NVARCHAR(20) NULL,
-        
         CONSTRAINT UK_Customers_Company UNIQUE (Company),
         CONSTRAINT UK_Customers_CustomersName UNIQUE (CustomersName)
     );
-    
     PRINT 'Customers table created successfully.';
 END
 ELSE
@@ -40,16 +39,44 @@ BEGIN
         UploadedAt DATETIME2 NOT NULL DEFAULT GETUTCDATE(),
         CustomerId INT NOT NULL,
         UploadedByUserId INT NOT NULL,
-        
+        FileSizeInBytes BIGINT NULL,
+        IsDeleted BIT NOT NULL DEFAULT 0,
         CONSTRAINT FK_DocumentFiles_CustomerId FOREIGN KEY (CustomerId) REFERENCES Customers(Id) ON DELETE CASCADE,
         CONSTRAINT FK_DocumentFiles_UploadedByUserId FOREIGN KEY (UploadedByUserId) REFERENCES Users(Id)
     );
-    
     PRINT 'DocumentFiles table created successfully.';
 END
 ELSE
 BEGIN
     PRINT 'DocumentFiles table already exists.';
+END
+GO
+
+-- Add FileSizeInBytes column if it doesn't exist (idempotent)
+IF NOT EXISTS (SELECT * FROM INFORMATION_SCHEMA.COLUMNS 
+               WHERE TABLE_NAME = 'DocumentFiles' AND COLUMN_NAME = 'FileSizeInBytes')
+BEGIN
+    ALTER TABLE DocumentFiles 
+    ADD FileSizeInBytes BIGINT NULL;
+    PRINT 'FileSizeInBytes column added to DocumentFiles table';
+END
+ELSE
+BEGIN
+    PRINT 'FileSizeInBytes column already exists in DocumentFiles table';
+END
+GO
+
+-- Add IsDeleted column if it doesn't exist (idempotent)
+IF NOT EXISTS (SELECT * FROM INFORMATION_SCHEMA.COLUMNS 
+               WHERE TABLE_NAME = 'DocumentFiles' AND COLUMN_NAME = 'IsDeleted')
+BEGIN
+    ALTER TABLE DocumentFiles 
+    ADD IsDeleted BIT NOT NULL DEFAULT 0;
+    PRINT 'IsDeleted column added to DocumentFiles table';
+END
+ELSE
+BEGIN
+    PRINT 'IsDeleted column already exists in DocumentFiles table';
 END
 GO
 
@@ -62,7 +89,6 @@ BEGIN
     ('Delta Sistemler', 'Delta Sistemler', 'Mehmet Kaya', '+90 232 555 0303', GETUTCDATE()),
     ('Omega Çözümler', 'Omega Çözümler', 'Ayşe Özkan', '+90 224 555 0404', GETUTCDATE()),
     ('Beta Teknoloji', 'Beta Teknoloji', 'Ali Çelik', '+90 242 555 0505', GETUTCDATE());
-    
     PRINT 'Sample customers inserted successfully.';
 END
 ELSE

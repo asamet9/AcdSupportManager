@@ -11,7 +11,7 @@ PRINT 'Starting cleanup of dummy/sample data...';
 -- First delete all deploy files (they have foreign key constraints)
 IF EXISTS (SELECT 1 FROM DeployFiles)
 BEGIN
-    DELETE FROM DeployFiles;
+    UPDATE DeployFiles SET IsDeleted = 1;
     PRINT 'All deployment files deleted.';
 END
 ELSE
@@ -37,6 +37,11 @@ END
 -- Reset identity on Projects
 DBCC CHECKIDENT ('Projects', RESEED, 0);
 PRINT 'Projects identity reset to 0.';
+
+-- Dummy DeployFiles silme
+UPDATE DeployFiles SET IsDeleted = 1;
+-- Dummy DocumentFiles silme
+UPDATE DocumentFiles SET IsDeleted = 1;
 
 PRINT 'Database cleanup completed successfully!';
 PRINT 'You can now create new projects from the admin panel.';
