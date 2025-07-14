@@ -1,0 +1,406 @@
+﻿@{
+    var customers = (IEnumerable<AcdSupportManager.Core.Entities.Customer>)ViewBag.Customers;
+    var selectedCustomerId = (int)ViewBag.SelectedCustomerId;
+    var documentFiles = (IEnumerable<AcdSupportManager.Core.Entities.DocumentFile>)ViewBag.DocumentFiles;
+}
+
+<style>
+    .customer-cards-container {
+        display: flex;
+        /* flex-wrap: wrap; */
+        flex-wrap: nowrap;
+        gap: 1rem;
+        margin-bottom: 2rem;
+        overflow-x: auto;
+        padding-bottom: 0.5rem;
+    }
+    .customer-card-inline {
+        display: inline-block;
+        width: 260px;
+        min-width: 200px;
+        max-width: 100%;
+        margin: 0;
+        vertical-align: top;
+        transition: box-shadow 0.2s, border-color 0.2s;
+        flex: 0 0 auto;
+    }
+    .customer-card-inline:hover {
+        border: 2px solid #0d6efd !important;
+        box-shadow: 0 0 0 0.15rem rgba(13,110,253,.15);
+    }
+    /* .customer-card-inline.border-primary { border: 2px solid #0d6efd !important; box-shadow: 0 0 0 0.15rem rgba(13,110,253,.15); } */
+    @@media (max-width: 600px) {
+        .customer-card-inline {
+            width: 100%;
+        }
+    }
+</style>
+
+<div class="page-header">
+    <div class="page-header-content">
+        <h1 class="page-title">
+            <i class="fas fa-users"></i>
+            Customers
+        </h1>
+        <p class="page-description">Manage and track all customer documents</p>
+    </div>
+    <div class="page-actions d-flex align-items-center gap-2">
+       
+        <select id="customerFilterDropdown" class="form-select ms-2" style="width: 240px;">
+            <option value="">All Customers</option>
+            @foreach (var customer in customers)
+            {
+                if (customer.Id == selectedCustomerId)
+                {
+                    <option value="@customer.Id" selected="selected">@customer.Company - @customer.CustomersName</option>
+                }
+                else
+                {
+                    <option value="@customer.Id">@customer.Company - @customer.CustomersName</option>
+                }
+            }
+        </select>
+        <div class="search-box ms-2" style="width: 260px; position: relative;">
+            <input type="text" id="fileSearch" placeholder="Search files..." class="form-control" autocomplete="off">
+            <i class="fas fa-search search-icon" style="position: absolute; right: 12px; top: 50%; transform: translateY(-50%); color: #aaa;"></i>
+        </div> 
+        
+        <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#uploadModal">
+            <i class="fas fa-upload"></i>
+            Upload Document
+        </button>
+    </div>
+</div>
+
+<!-- Müşteri kartları -->
+<div class="customer-cards-container">
+    @foreach (var customer in customers)
+    {
+        <div class="card customer-card-inline">
+            <div class="card-body d-flex flex-column align-items-start position-relative">
+                <div class="d-flex align-items-center mb-2">
+                    <i class="fas fa-building" style="color: orange; font-size: 1.5rem; margin-right: 0.5rem;"></i>
+                    <h5 class="card-title mb-0">@customer.Company</h5>
+                </div>
+                <p class="card-text mb-1"><strong>Representative:</strong> @customer.Representative</p>
+                <p class="card-text mb-1"><strong>Phone:</strong> @customer.PhoneNumber</p>
+            </div>
+        </div>
+    }
+</div>
+
+<!-- Seçili müşterinin dosyaları -->
+
+@if (documentFiles.Any())
+{
+     <h4 class="mt-4">Document Files</h4>
+    <table class="table files-table">
+        <thead>
+            <tr>
+                <th><i class="fas fa-file-alt"></i> File</th>
+                <th><i class="fas fa-user"></i> Uploaded By</th>
+                <th><i class="fas fa-calendar"></i> Upload Date</th>
+                <th><i class="fas fa-weight"></i> Size</th>
+                <th><i class="fas fa-cog"></i> Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach(var file in documentFiles)
+            {
+                <tr class="file-row"
+                    data-file-id="@file.Id"
+                    data-customer="@file.CustomerName"
+                    data-file-size-bytes="@file.FileSizeInBytes"
+                    data-file-name="@file.FileName"
+                    data-uploadedby="@file.UploadedByUserName">
+                    <td class="file-info-cell">
+                        <div class="file-info">
+                            <i class="fas fa-file file-type-icon"></i>
+                            <div class="file-details">
+                                <div class="file-name">@file.FileName</div>
+                            </div>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="user-info">
+                            <i class="fas fa-user-circle text-primary"></i>
+                            <span>@file.UploadedByUserName</span>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="date-info">
+                            <div class="upload-date">@file.UploadedAt.ToString("dd.MM.yyyy")</div>
+                            <div class="upload-time">@file.UploadedAt.ToString("HH:mm")</div>
+                        </div>
+                    </td>
+                    <td>
+                        <span class="file-size">@(file.FileSizeFormatted ?? (file.FileSizeInBytes != null ? (file.FileSizeInBytes / 1024) + " KB" : "-"))</span>
+                    </td>
+                    <td>
+                        <div class="action-buttons">
+                            <a href="@Url.Action("DownloadFile", "Customers", new { fileId = file.Id })"
+                               class="btn btn-sm btn-outline-primary"
+                               title="Download File">
+                                <i class="fas fa-download"></i>
+                            </a>
+                            @if (ViewBag.CanDelete == true)
+                            {
+                                <button type="button" class="btn btn-sm btn-outline-danger ms-1" title="Delete" onclick="deleteFile(@file.Id, '@file.FileName')">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            }
+                        </div>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <p class="mt-4 text-muted">No document files found for this customer.</p>
+}
+<!-- Upload Modal -->
+<div class="modal fade" id="uploadModal" tabindex="-1" aria-labelledby="uploadModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="uploadModalLabel">
+                    <i class="fas fa-upload"></i>
+                    Upload Document
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <form id="uploadForm" enctype="multipart/form-data">
+                <div class="modal-body">
+                    @Html.AntiForgeryToken()
+                    
+                    <div class="form-group mb-3">
+                        <label for="customerSelect" class="form-label">Select Customer</label>
+                        <select id="customerSelect" name="customerId" class="form-select" required>
+                            <option value="">Select a customer...</option>
+                            @foreach (var customer in customers)
+                            {
+                                if (customer.Id == selectedCustomerId)
+                                {
+                                    <option value="@customer.Id" selected>
+                                        @customer.Company - @customer.CustomersName
+                                    </option>
+                                }
+                                else
+                                {
+                                    <option value="@customer.Id">
+                                        @customer.Company - @customer.CustomersName
+                                    </option>
+                                }
+                            }
+                        </select>
+                    </div>
+
+                    <div class="form-group mb-3">
+                        <label class="form-label">Select File</label>
+                        <div class="upload-area" id="uploadArea">
+                            <div class="upload-content">
+                                <i class="fas fa-cloud-upload-alt upload-icon"></i>
+                                <h4>Drag & Drop Files Here</h4>
+                                <p>or click to browse files</p>
+                                <input type="file" id="fileInput" name="File" multiple style="display: none;">
+                            </div>
+                        </div>
+                        <div id="filePreview" class="file-preview file-list"></div>
+                    </div>
+
+                    <div id="uploadProgress" class="upload-progress" style="display: none;">
+                        <div class="progress">
+                            <div class="progress-bar" role="progressbar" style="width: 0%"></div>
+                        </div>
+                        <span class="progress-text">Uploading...</span>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" id="uploadBtn" class="btn btn-primary">
+                        <i class="fas fa-upload"></i>
+                        Upload
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // Sürükle-bırak ve tıklama ile dosya seçimi
+        const uploadArea = document.getElementById('uploadArea');
+        const fileInput = document.getElementById('fileInput');
+        const filePreview = document.getElementById('filePreview');
+        const uploadForm = document.getElementById('uploadForm');
+        const uploadProgress = document.getElementById('uploadProgress');
+        const progressBar = uploadProgress ? uploadProgress.querySelector('.progress-bar') : null;
+        const progressText = uploadProgress ? uploadProgress.querySelector('.progress-text') : null;
+        const uploadModal = document.getElementById('uploadModal');
+
+        if (uploadArea && fileInput) {
+            uploadArea.addEventListener('click', function () {
+                fileInput.click();
+            });
+
+            uploadArea.addEventListener('dragover', function (e) {
+                e.preventDefault();
+                uploadArea.classList.add('dragover');
+            });
+            uploadArea.addEventListener('dragleave', function (e) {
+                e.preventDefault();
+                uploadArea.classList.remove('dragover');
+            });
+            uploadArea.addEventListener('drop', function (e) {
+                e.preventDefault();
+                uploadArea.classList.remove('dragover');
+                fileInput.files = e.dataTransfer.files;
+                showFilePreview();
+            });
+            fileInput.addEventListener('change', showFilePreview);
+        }
+
+        function getFileIcon(extension) {
+            switch (extension) {
+                case '.pdf': return 'fa-file-pdf';
+                case '.doc':
+                case '.docx': return 'fa-file-word';
+                case '.xls':
+                case '.xlsx': return 'fa-file-excel';
+                case '.zip':
+                case '.rar': return 'fa-file-archive';
+                case '.txt': return 'fa-file-alt';
+                default: return 'fa-file';
+            }
+        }
+
+        function showFilePreview() {
+            if (!filePreview) return;
+            filePreview.innerHTML = '';
+            const files = fileInput.files;
+            if (files.length > 0) {
+                for (let i = 0; i < files.length; i++) {
+                    const file = files[i];
+                    const ext = file.name.substring(file.name.lastIndexOf('.')).toLowerCase();
+                    const icon = getFileIcon(ext);
+                    const div = document.createElement('div');
+                    div.className = 'file-item d-flex align-items-center justify-content-between';
+                    div.innerHTML = `
+                        <div class='file-info d-flex align-items-center'>
+                            <i class='fas ${icon} file-icon'></i>
+                            <div class='file-details ms-2'>
+                                <div class='file-name'>${file.name}</div>
+                                <div class='file-size'>${(file.size / 1024).toFixed(1)} KB</div>
+                            </div>
+                        </div>
+                        <button type='button' class='btn btn-sm btn-danger ms-2' title='Remove' onclick='removeSelectedFile(${i})'>
+                            <i class='fas fa-times'></i>
+                        </button>
+                    `;
+                    filePreview.appendChild(div);
+                }
+            }
+        }
+
+        // Dosya önizlemeden kaldırma fonksiyonu
+        function removeSelectedFile(index) {
+            const dt = new DataTransfer();
+            const files = fileInput.files;
+            for (let i = 0; i < files.length; i++) {
+                if (i !== index) {
+                    dt.items.add(files[i]);
+                }
+            }
+            fileInput.files = dt.files;
+            showFilePreview();
+        }
+
+        if (uploadForm) {
+            uploadForm.addEventListener('submit', function (e) {
+                e.preventDefault();
+                const formData = new FormData(uploadForm);
+                uploadProgress.style.display = 'block';
+                progressBar.style.width = '0%';
+                progressText.textContent = 'Uploading...';
+                fetch('@Url.Action("UploadFile", "Customers")', {
+                    method: 'POST',
+                    body: formData
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        progressBar.style.width = '100%';
+                        progressText.textContent = 'Upload complete!';
+                        // Modalı jQuery ile kapat (Projects/Index.cshtml ile aynı)
+                        $('#uploadModal').modal('hide');
+                        // Tabloyu yenile
+                        setTimeout(() => { window.location.reload(); }, 500);
+                    } else {
+                        progressBar.style.width = '0%';
+                        progressText.textContent = data.message || 'Upload failed.';
+                    }
+                })
+                .catch(() => {
+                    progressBar.style.width = '0%';
+                    progressText.textContent = 'An error occurred during upload.';
+                })
+                .finally(() => {
+                    setTimeout(() => {
+                        uploadProgress.style.display = 'none';
+                        progressBar.style.width = '0%';
+                        progressText.textContent = 'Uploading...';
+                    }, 2000);
+                });
+            });
+        }
+
+        function deleteFile(fileId, fileName) {
+            if (!confirm(`Are you sure you want to delete "${fileName}"?`)) return;
+            fetch('@Url.Action("DeleteFile", "Customers")' + `?fileId=${fileId}`, {
+                method: 'POST',
+                headers: {
+                    'RequestVerificationToken': document.querySelector('input[name="__RequestVerificationToken"]').value
+                }
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    // Satırı tablodan kaldır
+                    const row = document.querySelector(`tr[data-file-id='${fileId}']`);
+                    if (row) row.remove();
+                } else {
+                    alert(data.message || 'Deletion failed.');
+                }
+            })
+            .catch(() => {
+                alert('An error occurred during deletion.');
+            });
+        }
+
+        document.getElementById('customerFilterDropdown')?.addEventListener('change', function() {
+            var selectedId = this.value;
+            var url = '@Url.Action("Index", "Customers")';
+            if (selectedId) {
+                window.location.href = url + '?customerId=' + selectedId;
+            } else {
+                window.location.href = url;
+            }
+        });
+
+        document.getElementById('fileSearch')?.addEventListener('input', function() {
+            const searchTerm = this.value.toLowerCase();
+            const fileRows = document.querySelectorAll('.file-row');
+            fileRows.forEach(function(row) {
+                const fileName = row.querySelector('.file-name')?.textContent.toLowerCase() || '';
+                if (fileName.includes(searchTerm)) {
+                    row.style.display = '';
+                } else {
+                    row.style.display = 'none';
+                }
+            });
+        });
+    </script>
+}

@@ -12,7 +12,19 @@ using AcdSupportManager.DataAccess.Repositories;
 using AcdSupportManager.Business.Services;
 using Microsoft.AspNetCore.Server.Kestrel.Core;
 
+
 var builder = WebApplication.CreateBuilder(args);
+
+
+
+
+// Business Services
+builder.Services.AddScoped<ICustomerService, CustomerService>();
+builder.Services.AddScoped<IDocumentFileService, DocumentFileService>();
+
+// Repositories
+builder.Services.AddScoped<ICustomerRepository, CustomerRepository>();
+builder.Services.AddScoped<IDocumentFileRepository, DocumentFileRepository>();
 
 // Configure Kestrel server options for large file uploads
 builder.Services.Configure<KestrelServerOptions>(options =>
@@ -128,5 +140,6 @@ using (var scope = app.Services.CreateScope())
     var initializer = scope.ServiceProvider.GetRequiredService<AcdSupportManager.Web.Services.DatabaseInitializer>();
     await initializer.InitializeAsync();
 }
+
 
 app.Run(); 
