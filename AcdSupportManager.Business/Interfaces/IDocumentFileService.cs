@@ -12,4 +12,5 @@ public interface IDocumentFileService
     Task<(Stream Stream, string DownloadName, string ContentType)?> GetFileForDownloadAsync(int fileId);
     Task<bool> DeleteFileAsync(int fileId);
     Task<bool> FileExistsAsync(int fileId);
+    Task<IEnumerable<DocumentFile>> GetAllFilesAsync();
 }

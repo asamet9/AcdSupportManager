@@ -106,6 +106,11 @@ public class DocumentFileService : IDocumentFileService
         return _documentFileRepository.FileExistsAsync(fileId);
     }
 
+    public Task<IEnumerable<DocumentFile>> GetAllFilesAsync()
+    {
+        return _documentFileRepository.GetAllFilesAsync();
+    }
+
     private static string GetContentType(string fileName)
     {
         var extension = Path.GetExtension(fileName)?.ToLowerInvariant();

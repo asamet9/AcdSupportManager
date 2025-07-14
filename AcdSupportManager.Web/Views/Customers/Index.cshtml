@@ -13,6 +13,7 @@
         margin-bottom: 2rem;
         overflow-x: auto;
         padding-bottom: 0.5rem;
+        margin-top: 12px;
     }
     .customer-card-inline {
         display: inline-block;
@@ -25,8 +26,7 @@
         flex: 0 0 auto;
     }
     .customer-card-inline:hover {
-        border: 2px solid #0d6efd !important;
-        box-shadow: 0 0 0 0.15rem rgba(13,110,253,.15);
+        /* Hover efekti kaldırıldı */
     }
     /* .customer-card-inline.border-primary { border: 2px solid #0d6efd !important; box-shadow: 0 0 0 0.15rem rgba(13,110,253,.15); } */
     @@media (max-width: 600px) {
@@ -46,7 +46,7 @@
     </div>
     <div class="page-actions d-flex align-items-center gap-2">
        
-        <select id="customerFilterDropdown" class="form-select ms-2" style="width: 240px;">
+        <select id="customerFilterDropdown" class="form-select ms-2" style="width: 340px;">
             <option value="">All Customers</option>
             @foreach (var customer in customers)
             {
@@ -74,18 +74,40 @@
 
 <!-- Müşteri kartları -->
 <div class="customer-cards-container">
-    @foreach (var customer in customers)
+    @if (selectedCustomerId == 0)
     {
-        <div class="card customer-card-inline">
-            <div class="card-body d-flex flex-column align-items-start position-relative">
-                <div class="d-flex align-items-center mb-2">
-                    <i class="fas fa-building" style="color: orange; font-size: 1.5rem; margin-right: 0.5rem;"></i>
-                    <h5 class="card-title mb-0">@customer.Company</h5>
+        // All Customers seçiliyse tüm kartları göster
+        foreach (var customer in customers)
+        {
+            <div class="card customer-card-inline" data-customer-id="@customer.Id">
+                <div class="card-body d-flex flex-column align-items-start position-relative">
+                    <div class="d-flex align-items-center mb-2">
+                        <i class="fas fa-building" style="color: orange; font-size: 1.5rem; margin-right: 0.5rem;"></i>
+                        <h5 class="card-title mb-0">@customer.Company</h5>
+                    </div>
+                    <p class="card-text mb-1"><strong>Representative:</strong> @customer.Representative</p>
+                    <p class="card-text mb-1"><strong>Phone:</strong> @customer.PhoneNumber</p>
                 </div>
-                <p class="card-text mb-1"><strong>Representative:</strong> @customer.Representative</p>
-                <p class="card-text mb-1"><strong>Phone:</strong> @customer.PhoneNumber</p>
             </div>
-        </div>
+        }
+    }
+    else
+    {
+        // Sadece seçili müşteri kartını göster
+        var selectedCustomer = customers.FirstOrDefault(c => c.Id == selectedCustomerId);
+        if (selectedCustomer != null)
+        {
+            <div class="card customer-card-inline" data-customer-id="@selectedCustomer.Id">
+                <div class="card-body d-flex flex-column align-items-start position-relative">
+                    <div class="d-flex align-items-center mb-2">
+                        <i class="fas fa-building" style="color: orange; font-size: 1.5rem; margin-right: 0.5rem;"></i>
+                        <h5 class="card-title mb-0">@selectedCustomer.Company</h5>
+                    </div>
+                    <p class="card-text mb-1"><strong>Representative:</strong> @selectedCustomer.Representative</p>
+                    <p class="card-text mb-1"><strong>Phone:</strong> @selectedCustomer.PhoneNumber</p>
+                </div>
+            </div>
+        }
     }
 </div>
 
@@ -95,12 +117,13 @@
 {
      <h4 class="mt-4">Document Files</h4>
     <table class="table files-table">
-        <thead>
+        <thead class="table-light" style="position: sticky; top: 75px; z-index: 2;">
             <tr>
                 <th><i class="fas fa-file-alt"></i> File</th>
                 <th><i class="fas fa-user"></i> Uploaded By</th>
                 <th><i class="fas fa-calendar"></i> Upload Date</th>
                 <th><i class="fas fa-weight"></i> Size</th>
+                <th><i class="fas fa-building"></i> Customer</th>
                 <th><i class="fas fa-cog"></i> Actions</th>
             </tr>
         </thead>
@@ -110,6 +133,7 @@
                 <tr class="file-row"
                     data-file-id="@file.Id"
                     data-customer="@file.CustomerName"
+                    data-customer-id="@file.CustomerId"
                     data-file-size-bytes="@file.FileSizeInBytes"
                     data-file-name="@file.FileName"
                     data-uploadedby="@file.UploadedByUserName">
@@ -135,6 +159,9 @@
                     </td>
                     <td>
                         <span class="file-size">@(file.FileSizeFormatted ?? (file.FileSizeInBytes != null ? (file.FileSizeInBytes / 1024) + " KB" : "-"))</span>
+                    </td>
+                    <td>
+                        <span class="file-customer">@file.CustomerName</span>
                     </td>
                     <td>
                         <div class="action-buttons">
@@ -321,7 +348,17 @@ else
         if (uploadForm) {
             uploadForm.addEventListener('submit', function (e) {
                 e.preventDefault();
+                e.stopImmediatePropagation();
                 const formData = new FormData(uploadForm);
+                const fileInput = document.getElementById('fileInput');
+                if (!fileInput || !fileInput.files || fileInput.files.length === 0) {
+                    if (typeof toastr !== 'undefined') {
+                        toastr.error('Please select a file to upload');
+                    } else {
+                        alert('Please select a file to upload');
+                    }
+                    return;
+                }
                 uploadProgress.style.display = 'block';
                 progressBar.style.width = '0%';
                 progressText.textContent = 'Uploading...';
@@ -390,12 +427,97 @@ else
             }
         });
 
+        // Müşteri kartına tıklayınca dropdown'da o müşteri seçilsin
+        document.querySelectorAll('.customer-card-inline').forEach(function(card) {
+            card.addEventListener('click', function() {
+                var customerId = card.getAttribute('data-customer-id');
+                var dropdown = document.getElementById('customerFilterDropdown');
+                if (dropdown && customerId) {
+                    dropdown.value = customerId;
+                    var event = new Event('change', { bubbles: true });
+                    dropdown.dispatchEvent(event);
+                }
+            });
+        });
+
+        // Gelişmiş arama: hem müşteri kartlarını hem dosya satırlarını filtrele
         document.getElementById('fileSearch')?.addEventListener('input', function() {
-            const searchTerm = this.value.toLowerCase();
+            const searchTerm = this.value.trim().toLowerCase();
             const fileRows = document.querySelectorAll('.file-row');
+            const customerCards = document.querySelectorAll('.customer-card-inline');
+            let matchedCustomerIds = new Set();
+            let matchedFileCustomerIds = new Set();
+            let matchedFileIds = new Set();
+
+            // 1. Dosya adında arama ve eşleşen customerId'leri topla
             fileRows.forEach(function(row) {
                 const fileName = row.querySelector('.file-name')?.textContent.toLowerCase() || '';
-                if (fileName.includes(searchTerm)) {
+                const customerId = row.getAttribute('data-customer-id');
+                if (fileName.includes(searchTerm) && searchTerm.length > 0) {
+                    matchedFileCustomerIds.add(customerId);
+                    matchedFileIds.add(row.getAttribute('data-file-id'));
+                }
+            });
+
+            // 2. Müşteri adında arama (kartlar ve dosyalar)
+            customerCards.forEach(function(card) {
+                const company = card.querySelector('.card-title')?.textContent.toLowerCase() || '';
+                const representative = card.querySelector('.card-text')?.textContent.toLowerCase() || '';
+                const cardCustomerId = card.getAttribute('data-customer-id');
+                if ((company.includes(searchTerm) || representative.includes(searchTerm)) && searchTerm.length > 0) {
+                    matchedCustomerIds.add(cardCustomerId);
+                }
+            });
+
+            // 3. Kartları filtrele
+            customerCards.forEach(function(card) {
+                const cardCustomerId = card.getAttribute('data-customer-id');
+                // Dosya adıyla arama varsa sadece o dosyanın customer'ı göster
+                if (matchedFileCustomerIds.size > 0 && searchTerm.length > 0) {
+                    if (matchedFileCustomerIds.has(cardCustomerId)) {
+                        card.style.display = '';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                }
+                // Müşteri adıyla arama varsa sadece o müşteri göster
+                else if (matchedCustomerIds.size > 0 && searchTerm.length > 0) {
+                    if (matchedCustomerIds.has(cardCustomerId)) {
+                        card.style.display = '';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                }
+                // Hiçbir şey yazılmadıysa hepsini göster
+                else if (searchTerm.length === 0) {
+                    card.style.display = '';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+
+            // 4. Dosya satırlarını filtrele
+            fileRows.forEach(function(row) {
+                const fileName = row.querySelector('.file-name')?.textContent.toLowerCase() || '';
+                const customerId = row.getAttribute('data-customer-id');
+                // Dosya adıyla arama varsa sadece o dosya gösterilsin
+                if (matchedFileIds.size > 0 && searchTerm.length > 0) {
+                    if (matchedFileIds.has(row.getAttribute('data-file-id'))) {
+                        row.style.display = '';
+                    } else {
+                        row.style.display = 'none';
+                    }
+                }
+                // Müşteri adıyla arama varsa sadece o müşterinin dosyaları gösterilsin
+                else if (matchedCustomerIds.size > 0 && searchTerm.length > 0) {
+                    if (matchedCustomerIds.has(customerId)) {
+                        row.style.display = '';
+                    } else {
+                        row.style.display = 'none';
+                    }
+                }
+                // Hiçbir şey yazılmadıysa hepsini göster
+                else if (searchTerm.length === 0) {
                     row.style.display = '';
                 } else {
                     row.style.display = 'none';

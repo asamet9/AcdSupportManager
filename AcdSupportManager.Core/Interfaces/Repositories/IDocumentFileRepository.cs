@@ -9,4 +9,5 @@ public interface IDocumentFileRepository
     Task<int> UploadFileAsync(DocumentFile file);                               // Dosya verisini kaydet
     Task<bool> DeleteFileAsync(int fileId);                                     // Dosyayı veritabanından sil
     Task<bool> FileExistsAsync(int fileId);                                     // Dosyanın varlığını kontrol et
+    Task<IEnumerable<DocumentFile>> GetAllFilesAsync();
 }

@@ -110,6 +110,34 @@ public class DocumentFileRepository : BaseRepository, IDocumentFileRepository
         return count > 0;
     }
 
+    public async Task<IEnumerable<DocumentFile>> GetAllFilesAsync()
+    {
+        const string sql = @"
+            SELECT 
+                df.Id, 
+                df.FileName, 
+                df.FilePath, 
+                df.UploadedAt, 
+                df.CustomerId, 
+                df.UploadedByUserId,
+                c.CustomersName as CustomerName,
+                u.Username as UploadedByUserName,
+                df.FileSizeInBytes,
+                CASE 
+                    WHEN df.FileSizeInBytes IS NULL THEN NULL
+                    WHEN df.FileSizeInBytes < 1024 THEN CAST(df.FileSizeInBytes AS VARCHAR) + ' B'
+                    WHEN df.FileSizeInBytes < 1024 * 1024 THEN FORMAT(df.FileSizeInBytes / 1024.0, 'N2') + ' KB'
+                    WHEN df.FileSizeInBytes < 1024 * 1024 * 1024 THEN FORMAT(df.FileSizeInBytes / (1024.0 * 1024.0), 'N2') + ' MB'
+                    ELSE FORMAT(df.FileSizeInBytes / (1024.0 * 1024.0 * 1024.0), 'N2') + ' GB'
+                END as FileSizeFormatted
+            FROM DocumentFiles df
+            LEFT JOIN Customers c ON df.CustomerId = c.Id
+            LEFT JOIN Users u ON df.UploadedByUserId = u.Id
+            ORDER BY df.UploadedAt DESC";
+
+        return await ExecuteReaderAsync(sql, MapDocumentFile);
+    }
+
    private static DocumentFile MapDocumentFile(SqlDataReader reader)
    {
        return new DocumentFile
