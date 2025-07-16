@@ -9,121 +9,121 @@ build_property.EnforceExtendedAnalyzerRules =
 build_property._SupportedPlatformList = Linux,macOS,Windows
 build_property.RootNamespace = AcdSupportManager.Web
 build_property.RootNamespace = AcdSupportManager.Web
-build_property.ProjectDir = c:\repos\AcdSupportManager\AcdSupportManager.Web\
+build_property.ProjectDir = C:\repos\AcdSupportManager\AcdSupportManager.Web\
 build_property.EnableComHosting = 
 build_property.EnableGeneratedComInterfaceComImportInterop = 
 build_property.RazorLangVersion = 8.0
 build_property.SupportLocalizedComponentNames = 
 build_property.GenerateRazorMetadataSourceChecksumAttributes = 
-build_property.MSBuildProjectDirectory = c:\repos\AcdSupportManager\AcdSupportManager.Web
+build_property.MSBuildProjectDirectory = C:\repos\AcdSupportManager\AcdSupportManager.Web
 build_property._RazorSourceGeneratorDebug = 
 build_property.EffectiveAnalysisLevelStyle = 8.0
 build_property.EnableCodeStyleSeverity = 
 
-[c:/repos/AcdSupportManager/AcdSupportManager.Web/Views/Account/AccessDenied.cshtml]
+[C:/repos/AcdSupportManager/AcdSupportManager.Web/Views/Account/AccessDenied.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWNjb3VudFxBY2Nlc3NEZW5pZWQuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[c:/repos/AcdSupportManager/AcdSupportManager.Web/Views/Account/Login.cshtml]
+[C:/repos/AcdSupportManager/AcdSupportManager.Web/Views/Account/Login.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWNjb3VudFxMb2dpbi5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[c:/repos/AcdSupportManager/AcdSupportManager.Web/Views/Account/Register.cshtml]
+[C:/repos/AcdSupportManager/AcdSupportManager.Web/Views/Account/Register.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWNjb3VudFxSZWdpc3Rlci5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[c:/repos/AcdSupportManager/AcdSupportManager.Web/Views/CustomerManagement/Create.cshtml]
+[C:/repos/AcdSupportManager/AcdSupportManager.Web/Views/CustomerManagement/Create.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ3VzdG9tZXJNYW5hZ2VtZW50XENyZWF0ZS5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[c:/repos/AcdSupportManager/AcdSupportManager.Web/Views/CustomerManagement/Edit.cshtml]
+[C:/repos/AcdSupportManager/AcdSupportManager.Web/Views/CustomerManagement/Edit.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ3VzdG9tZXJNYW5hZ2VtZW50XEVkaXQuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[c:/repos/AcdSupportManager/AcdSupportManager.Web/Views/CustomerManagement/Index.cshtml]
+[C:/repos/AcdSupportManager/AcdSupportManager.Web/Views/CustomerManagement/Index.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ3VzdG9tZXJNYW5hZ2VtZW50XEluZGV4LmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[c:/repos/AcdSupportManager/AcdSupportManager.Web/Views/Customers/Index.cshtml]
+[C:/repos/AcdSupportManager/AcdSupportManager.Web/Views/Customers/Index.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ3VzdG9tZXJzXEluZGV4LmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[c:/repos/AcdSupportManager/AcdSupportManager.Web/Views/Home/Index.cshtml]
+[C:/repos/AcdSupportManager/AcdSupportManager.Web/Views/Home/Index.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxJbmRleC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[c:/repos/AcdSupportManager/AcdSupportManager.Web/Views/MenuManagement/Index.cshtml]
+[C:/repos/AcdSupportManager/AcdSupportManager.Web/Views/MenuManagement/Index.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTWVudU1hbmFnZW1lbnRcSW5kZXguY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[c:/repos/AcdSupportManager/AcdSupportManager.Web/Views/Profile/Index.cshtml]
+[C:/repos/AcdSupportManager/AcdSupportManager.Web/Views/Profile/Index.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUHJvZmlsZVxJbmRleC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[c:/repos/AcdSupportManager/AcdSupportManager.Web/Views/Profile/Settings.cshtml]
+[C:/repos/AcdSupportManager/AcdSupportManager.Web/Views/Profile/Settings.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUHJvZmlsZVxTZXR0aW5ncy5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[c:/repos/AcdSupportManager/AcdSupportManager.Web/Views/ProjectManagement/Create.cshtml]
+[C:/repos/AcdSupportManager/AcdSupportManager.Web/Views/ProjectManagement/Create.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUHJvamVjdE1hbmFnZW1lbnRcQ3JlYXRlLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[c:/repos/AcdSupportManager/AcdSupportManager.Web/Views/ProjectManagement/Edit.cshtml]
+[C:/repos/AcdSupportManager/AcdSupportManager.Web/Views/ProjectManagement/Edit.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUHJvamVjdE1hbmFnZW1lbnRcRWRpdC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[c:/repos/AcdSupportManager/AcdSupportManager.Web/Views/ProjectManagement/Index.cshtml]
+[C:/repos/AcdSupportManager/AcdSupportManager.Web/Views/ProjectManagement/Index.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUHJvamVjdE1hbmFnZW1lbnRcSW5kZXguY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[c:/repos/AcdSupportManager/AcdSupportManager.Web/Views/Projects/Details.cshtml]
+[C:/repos/AcdSupportManager/AcdSupportManager.Web/Views/Projects/Details.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUHJvamVjdHNcRGV0YWlscy5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[c:/repos/AcdSupportManager/AcdSupportManager.Web/Views/Projects/Files.cshtml]
+[C:/repos/AcdSupportManager/AcdSupportManager.Web/Views/Projects/Files.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUHJvamVjdHNcRmlsZXMuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[c:/repos/AcdSupportManager/AcdSupportManager.Web/Views/Projects/Index.cshtml]
+[C:/repos/AcdSupportManager/AcdSupportManager.Web/Views/Projects/Index.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUHJvamVjdHNcSW5kZXguY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[c:/repos/AcdSupportManager/AcdSupportManager.Web/Views/Projects/MyFiles.cshtml]
+[C:/repos/AcdSupportManager/AcdSupportManager.Web/Views/Projects/MyFiles.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUHJvamVjdHNcTXlGaWxlcy5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[c:/repos/AcdSupportManager/AcdSupportManager.Web/Views/Shared/Components/NavigationMenu/Default.cshtml]
+[C:/repos/AcdSupportManager/AcdSupportManager.Web/Views/Shared/Components/NavigationMenu/Default.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXENvbXBvbmVudHNcTmF2aWdhdGlvbk1lbnVcRGVmYXVsdC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[c:/repos/AcdSupportManager/AcdSupportManager.Web/Views/Shared/Error.cshtml]
+[C:/repos/AcdSupportManager/AcdSupportManager.Web/Views/Shared/Error.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXEVycm9yLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[c:/repos/AcdSupportManager/AcdSupportManager.Web/Views/Shared/_Layout.cshtml]
+[C:/repos/AcdSupportManager/AcdSupportManager.Web/Views/Shared/_Layout.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9MYXlvdXQuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[c:/repos/AcdSupportManager/AcdSupportManager.Web/Views/Shared/_UploadModal.cshtml]
+[C:/repos/AcdSupportManager/AcdSupportManager.Web/Views/Shared/_UploadModal.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9VcGxvYWRNb2RhbC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[c:/repos/AcdSupportManager/AcdSupportManager.Web/Views/Shared/_ValidationScriptsPartial.cshtml]
+[C:/repos/AcdSupportManager/AcdSupportManager.Web/Views/Shared/_ValidationScriptsPartial.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9WYWxpZGF0aW9uU2NyaXB0c1BhcnRpYWwuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[c:/repos/AcdSupportManager/AcdSupportManager.Web/Views/Users/Create.cshtml]
+[C:/repos/AcdSupportManager/AcdSupportManager.Web/Views/Users/Create.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVXNlcnNcQ3JlYXRlLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[c:/repos/AcdSupportManager/AcdSupportManager.Web/Views/Users/Index.cshtml]
+[C:/repos/AcdSupportManager/AcdSupportManager.Web/Views/Users/Index.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVXNlcnNcSW5kZXguY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[c:/repos/AcdSupportManager/AcdSupportManager.Web/Views/_ViewImports.cshtml]
+[C:/repos/AcdSupportManager/AcdSupportManager.Web/Views/_ViewImports.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcX1ZpZXdJbXBvcnRzLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[c:/repos/AcdSupportManager/AcdSupportManager.Web/Views/_ViewStart.cshtml]
+[C:/repos/AcdSupportManager/AcdSupportManager.Web/Views/_ViewStart.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcX1ZpZXdTdGFydC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
