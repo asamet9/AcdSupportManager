@@ -77,3 +77,19 @@ BEGIN
     )
 END
 GO 
+
+-- Create Customers table
+IF NOT EXISTS (SELECT * FROM sysobjects WHERE name='Customers' AND xtype='U')
+BEGIN
+    CREATE TABLE [dbo].[Customers](
+        [Id] [int] IDENTITY(1,1) NOT NULL,
+        [Company] [nvarchar](255) NOT NULL,
+        [CustomersName] [nvarchar](255) NOT NULL,
+        [IsActive] [bit] NOT NULL,
+        [CreatedAt] [datetime] NOT NULL,
+        [Representative] [nvarchar](255) NULL,
+        [PhoneNumber] [nvarchar](50) NULL,
+        CONSTRAINT [PK_Customers] PRIMARY KEY CLUSTERED ([Id] ASC)
+    )
+END
+GO 

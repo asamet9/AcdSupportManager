@@ -5,10 +5,13 @@ Bu klasördeki SQL scriptleri sırasıyla çalıştırılmalıdır. Aşağıdaki
 ## 🔢 Çalıştırma Sırası
 
 ### 1. **01_CreateDatabase.sql**
-- **Amaç**: AcdSupportManager database'ini ve Users tablosunu oluşturur
+- **Amaç**: AcdSupportManager database'ini, Users, Customers ve DocumentFiles tablolarını oluşturur
 - **İçerik**: 
   - Database oluşturma
   - Users tablosu (Id, UserName, Email, PasswordHash, FullName, CreatedAt, IsActive, Role)
+  - Customers tablosu (Id, Company, CustomersName, IsActive, CreatedAt, Representative, PhoneNumber)
+  - DocumentFiles tablosu (Id, FileName, FilePath, UploadedAt, CustomerId, UploadedByUserId, FileSizeInBytes, IsDeleted)
+  - DeployFiles tablosu
   - Default kullanıcılar (admin, developer, user) ekleme
 - **Çalıştırma**: 
   ```sql
@@ -27,12 +30,12 @@ Bu klasördeki SQL scriptleri sırasıyla çalıştırılmalıdır. Aşağıdaki
   ```
 
 ### 3. **03_CreateMenusTable.sql**
-- **Amaç**: Menus tablosunu oluşturur ve yeni menü yapısını ekler
+- **Amaç**: Menus tablosunu oluşturur ve güncel menü yapısını ekler
 - **İçerik**:
   - Menus tablosu (Controller/Action kolonlarıyla)
-  - Yeni menü yapısı: Home, Projects, Customers, Definitions
+  - Güncel menü yapısı: Home, Projects, Customers, Definitions ve alt menüler (Users, Menus, Projects Management, Customers Management)
   - Role-based erişim kuralları
-  - Performance için index'ler
+  - Performans için index'ler
 - **Çalıştırma**:
   ```sql
   sqlcmd -S localhost -d AcdSupportManager -E -i "03_CreateMenusTable.sql"
@@ -47,8 +50,8 @@ Bu klasördeki SQL scriptleri sırasıyla çalıştırılmalıdır. Aşağıdaki
 - **Definitions** (Admin)
   - Users (Admin)
   - Menus (Admin)
-  - Projects (Admin)
-  - Customers (Admin)
+  - Projects Management (Admin)
+  - Customers Management (Admin)
 
 ### Role Erişimleri:
 - **User**: Sadece Home
@@ -69,6 +72,7 @@ Bu klasördeki SQL scriptleri sırasıyla çalıştırılmalıdır. Aşağıdaki
 2. **Database Bağlantısı**: SQL Server'ın localhost'ta çalıştığından emin olun
 3. **Yetki**: Çalıştıran kullanıcının database oluşturma yetkisi olmalı
 4. **Test Etme**: Her script sonrası test edin
+5. **07_CreateCustomerTables.sql**: Artık kullanılmıyor ve klasörden kaldırıldı.
 
 ## 🔧 Sorun Giderme
 
