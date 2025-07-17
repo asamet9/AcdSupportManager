@@ -12,8 +12,9 @@
                 <h1><i class="fas fa-users text-primary"></i> User Management</h1>
                 <p class="page-subtitle">Manage system users, roles, and permissions</p>
             </div>
-            <div class="page-actions">
-                <a asp-action="Create" class="btn btn-primary">
+            <div class="page-actions d-flex align-items-center flex-row gap-2 flex-nowrap" style="flex-wrap:nowrap !important;">
+                <input type="text" id="userSearchInput" class="form-control" style="max-width: 260px; min-width: 180px; flex:0 1 auto;" placeholder="Search users..." />
+                <a asp-action="Create" class="btn btn-primary" style="white-space:nowrap; min-width: 170px; font-size: 1.08rem; font-weight: 500;">
                     <i class="fas fa-user-plus"></i> Add New User
                 </a>
             </div>
@@ -194,10 +195,6 @@
                                     </td>
                                     <td>
                                         <div class="action-buttons">
-                                            <a asp-action="Details" asp-route-id="@user.Id" 
-                                               class="btn btn-sm btn-outline-primary" title="View Details">
-                                                <i class="fas fa-eye"></i>
-                                            </a>
                                             <a asp-action="Edit" asp-route-id="@user.Id" 
                                                class="btn btn-sm btn-outline-warning" title="Edit User">
                                                 <i class="fas fa-edit"></i>
@@ -647,6 +644,22 @@
                 
                 header.text('System Users - ' + filterNames[filter]);
             }
+
+            // User search filter
+            $('#userSearchInput').on('input', function() {
+                var search = $(this).val().toLowerCase();
+                $('.user-row').each(function() {
+                    var row = $(this);
+                    var name = row.find('.user-name').text().toLowerCase();
+                    var username = row.find('.username').text().toLowerCase();
+                    var email = row.find('.contact-info span').text().toLowerCase();
+                    if (name.includes(search) || username.includes(search) || email.includes(search)) {
+                        row.removeClass('hidden');
+                    } else {
+                        row.addClass('hidden');
+                    }
+                });
+            });
         });
     </script>
 

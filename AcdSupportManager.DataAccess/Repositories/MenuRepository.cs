@@ -132,6 +132,9 @@ public class MenuRepository : BaseRepository, IMenuRepository
 
     public async Task<bool> UpdateAsync(Menu menu)
     {
+
+
+
         const string query = @"
             UPDATE Menus 
             SET Name = @Name, Description = @Description, Icon = @Icon, Url = @Url, 

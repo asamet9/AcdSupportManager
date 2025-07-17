@@ -22,7 +22,7 @@ public class MenuService : IMenuService
 
     public async Task<IEnumerable<MenuDto>> GetAllMenusAsync()
     {
-        var menus = await _menuRepository.GetActiveMenusAsync();
+        var menus = await _menuRepository.GetAllAsync(); // Tüm menüler (aktif+inaktif)
         return menus.Select(ConvertToMenuDto);
     }
 

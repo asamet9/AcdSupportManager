@@ -59,7 +59,7 @@
                         <tbody>
                             @foreach (var menu in Model.OrderBy(m => m.Order))
                             {
-                                <tr>
+                                <tr class="@(menu.IsActive ? "" : "inactive-menu-row")">
                                     <td>
                                         <i class="@menu.Icon"></i> @menu.Name
                                         @if (!string.IsNullOrEmpty(menu.Description))
@@ -139,7 +139,7 @@
             padding-right: 33px;
             vertical-align: middle;
             padding-block: 10px;
-            border-bottom: 0.2px dashed #e0e0e0; /* ?? Alt çizgi (silik gri) */
+            border-bottom: 0.2px dashed #e0e0e0; /* ?? Alt ï¿½izgi (silik gri) */
         }
 
         .action-buttons > * {
@@ -192,6 +192,11 @@
         .empty-state p {
             color: var(--text-secondary);
             margin-bottom: 1.5rem;
+        }
+        .inactive-menu-row {
+            background: #bd2f2f !important;
+            color: #ffffff !important;
+            font-style: italic;
         }
     </style>
 } 

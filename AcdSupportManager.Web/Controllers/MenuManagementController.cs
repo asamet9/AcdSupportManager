@@ -162,6 +162,8 @@ public class MenuManagementController : Controller
                 return View(model);
             }
 
+            model.Url = "/" + model.Controller + "/" + model.Action;
+
             var success = await _menuService.UpdateMenuAsync(model);
             if (success)
             {
