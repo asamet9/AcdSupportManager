@@ -48,7 +48,7 @@
        
         <select id="customerFilterDropdown" class="form-select ms-2" style="width: 340px;">
             <option value="">All Customers</option>
-            @foreach (var customer in customers)
+            @foreach (var customer in (IEnumerable<AcdSupportManager.Core.Entities.Customer>)ViewBag.AllCustomers)
             {
                 if (customer.Id == selectedCustomerId)
                 {
@@ -258,6 +258,18 @@ else
 
 @section Scripts {
     <script>
+        // Toastr global ayarları
+        toastr.options = {
+            closeButton: true,
+            progressBar: true,
+            positionClass: 'toast-top-right',
+            timeOut: 1900,
+            newestOnTop: true,
+            preventDuplicates: true,
+            hideDuration: 300,
+            showDuration: 300
+        };
+
         // Sürükle-bırak ve tıklama ile dosya seçimi
         const uploadArea = document.getElementById('uploadArea');
         const fileInput = document.getElementById('fileInput');
@@ -345,6 +357,17 @@ else
             showFilePreview();
         }
 
+        // Bildirim fonksiyonu (sadece toastr)
+        function showNotification(type, message) {
+            if (typeof toastr !== 'undefined') {
+                toastr.clear(); // Önceki notification'ları hemen kapat
+                setTimeout(function() {
+                    toastr[type](message);
+                }, 10); // Kısa bir gecikme ile yeni toastı göster
+            }
+        }
+
+        // --- Dosya yükleme sonrası toast ---
         if (uploadForm) {
             uploadForm.addEventListener('submit', function (e) {
                 e.preventDefault();
@@ -352,12 +375,17 @@ else
                 const formData = new FormData(uploadForm);
                 const fileInput = document.getElementById('fileInput');
                 if (!fileInput || !fileInput.files || fileInput.files.length === 0) {
-                    if (typeof toastr !== 'undefined') {
-                        toastr.error('Please select a file to upload');
-                    } else {
-                        alert('Please select a file to upload');
-                    }
+                    showNotification('error', 'Please select a file to upload');
                     return;
+                }
+                // Önizlemeye izin verilmeyen dosya kontrolü
+                const allowedExtensions = ['.pdf', '.doc', '.docx', '.xls', '.xlsx', '.txt', '.zip', '.rar'];
+                for (let i = 0; i < fileInput.files.length; i++) {
+                    const ext = fileInput.files[i].name.substring(fileInput.files[i].name.lastIndexOf('.')).toLowerCase();
+                    if (!allowedExtensions.includes(ext)) {
+                        showNotification('error', 'This file type is not allowed for upload or preview.');
+                        return;
+                    }
                 }
                 uploadProgress.style.display = 'block';
                 progressBar.style.width = '0%';
@@ -371,18 +399,19 @@ else
                     if (data.success) {
                         progressBar.style.width = '100%';
                         progressText.textContent = 'Upload complete!';
-                        // Modalı jQuery ile kapat (Projects/Index.cshtml ile aynı)
                         $('#uploadModal').modal('hide');
-                        // Tabloyu yenile
-                        setTimeout(() => { window.location.reload(); }, 500);
+                        showNotification('success', 'File uploaded successfully!');
+                        setTimeout(() => { window.location.reload(); },2000);
                     } else {
                         progressBar.style.width = '0%';
                         progressText.textContent = data.message || 'Upload failed.';
+                        showNotification('error', data.message || 'Upload failed.');
                     }
                 })
                 .catch(() => {
                     progressBar.style.width = '0%';
                     progressText.textContent = 'An error occurred during upload.';
+                    showNotification('error', 'An error occurred during upload.');
                 })
                 .finally(() => {
                     setTimeout(() => {
@@ -394,6 +423,7 @@ else
             });
         }
 
+        // --- Dosya silme sonrası toast ---
         function deleteFile(fileId, fileName) {
             if (!confirm(`Are you sure you want to delete "${fileName}"?`)) return;
             fetch('@Url.Action("DeleteFile", "Customers")' + `?fileId=${fileId}`, {
@@ -408,12 +438,13 @@ else
                     // Satırı tablodan kaldır
                     const row = document.querySelector(`tr[data-file-id='${fileId}']`);
                     if (row) row.remove();
+                    showNotification('success', 'File deleted successfully!');
                 } else {
-                    alert(data.message || 'Deletion failed.');
+                    showNotification('error', data.message || 'Deletion failed.');
                 }
             })
             .catch(() => {
-                alert('An error occurred during deletion.');
+                showNotification('error', 'An error occurred during deletion.');
             });
         }
 

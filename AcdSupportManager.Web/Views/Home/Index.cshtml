@@ -2,64 +2,98 @@
     ViewData["Title"] = "Dashboard";
 }
 
-<!-- Main Dashboard Container -->
+
+
 <div class="dashboard-container">
+<!-- Kullanıcı rolü etiketi: sayfanın üstünde, ortalanmış şekilde -->
+<div class="role-badge-container" style="display: flex; justify-content: center; margin-bottom: 32px;">
+    @if (User.IsInRole("Admin"))
+    {
+        <div class="role-badge admin fade-badge" id="roleBadge">
+            ADMIN ACCESS: FULL PROJECT MANAGEMENT CAPABILITIES
+        </div>
+    }
+    else if (User.IsInRole("Developer"))
+    {
+        <div class="role-badge developer fade-badge" id="roleBadge">
+            DEVELOPER ACCESS: UPLOAD AND MANAGE FILES
+        </div>
+    }
+    else if (User.Identity!.IsAuthenticated)
+    {
+        <div class="role-badge user fade-badge" id="roleBadge">
+            USER ACCESS: VIEW ONLY
+        </div>
+    }
+</div>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        var badge = document.getElementById('roleBadge');
+        if (badge) {
+            setTimeout(function() {
+                badge.style.transition = 'opacity 1.2s';
+                badge.style.opacity = '0';
+                setTimeout(function() {
+                    badge.style.display = 'none';
+                }, 1200);
+            }, 2500);
+        }
+    });
+</script>
+<style>
+    .fade-badge {
+        opacity: 1;
+        transition: opacity 1.2s;
+    }
+</style>
+<!-- Main Dashboard Container -->
+
     <!-- Dashboard Cards -->
     <div class="dashboard-cards">
         <!-- Projects Card - Herkese gösterilir -->
         <div class="dashboard-card">
             <div class="card-header">
                 <div class="card-icon projects">
-                    <i class="fas fa-folder-open"></i>
+                    <i class="fas fa-clock"></i>
                 </div>
-                <h3 class="card-title">Projects</h3>
+                <h3 class="card-title">Quick Actions</h3>
             </div>
-            <p class="card-description">Manage your deployment files, upload new versions, and organize your project resources efficiently.</p>
             <div class="card-actions">
-                <a href="@Url.Action("Index", "Projects")" class="btn btn-outline">
-                    <i class="fas fa-eye"></i>
-                    View All
-                </a>
-                @if (User.IsInRole("Developer") || User.IsInRole("Admin"))
-                {
-                    <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#uploadModal">
-                        <i class="fas fa-upload"></i>
-                        Upload Files
-                    </button>
-                }
-                else if (User.Identity!.IsAuthenticated)
-                {
-                    <button type="button" class="btn btn-outline" disabled title="Upload permission required">
-                        <i class="fas fa-lock"></i>
-                        Upload Files
-                    </button>
-                }
-                else
-                {
-                    <a href="@Url.Action("Login", "Account")" class="btn btn-outline">
-                        <i class="fas fa-sign-in-alt"></i>
-                        Login to Upload
+                <div class="quick-actions" style="display: grid; gap: 1rem; justify-content: center; align-items: center;">
+                    @if (User.Identity!.IsAuthenticated && !(User.IsInRole("Developer") || User.IsInRole("Admin")))
+                    {
+                        <button type="button" class="btn btn-outline btn-block" style="font-size: 1.1rem; padding: 1.25rem; display: flex; align-items: center; justify-content: center; gap: 0.75rem; min-width: 400px; width: 100%;" disabled title="Upload permission required">
+                            <i class="fas fa-lock"></i>
+                            Upload Files
+                        </button>
+                    }
+                    else if (User.Identity!.IsAuthenticated)
+                    {
+                        <button type="button" class="btn btn-primary btn-block" style="font-size: 1.1rem; padding: 1.25rem; display: flex; align-items: center; justify-content: center; gap: 0.75rem; min-width: 400px; width: 100%;" data-bs-toggle="modal" data-bs-target="#uploadModal">
+                            <i class="fas fa-upload"></i>
+                            Upload Files
+                        </button>
+                    }
+                    <a href="@Url.Action("MyFiles", "Projects")" class="btn btn-success btn-block" style="font-size: 1.1rem; padding: 1.25rem; display: flex; align-items: center; justify-content: center; gap: 0.75rem; min-width: 400px; width: 100%;">
+                        <i class="fas fa-folder-open"></i>
+                        My Uploads
                     </a>
-                }
+                    @if (User.IsInRole("Admin"))
+                    {
+                        <a href="@Url.Action("Index", "Users")" class="btn btn-mor btn-block" style="font-size: 1.1rem; padding: 1.25rem; display: flex; align-items: center; justify-content: center; gap: 0.75rem;">
+                            <i class="fas fa-users"></i>
+                            Users
+                        </a>
+                    }                
+                    @if (!User.Identity!.IsAuthenticated)
+                    {
+                        <a href="@Url.Action("Login", "Account")" class="btn btn-outline btn-block" style="font-size: 1.1rem; padding: 1.25rem; display: flex; align-items: center; justify-content: center; gap: 0.75rem; min-width: 400px; width: 100%;">
+                            <i class="fas fa-sign-in-alt"></i>
+                            Login to Upload
+                        </a>
+                    }
+                </div>
             </div>
-            @if (User.IsInRole("Admin"))
-            {
-                <div class="role-badge admin">
-                    ADMIN ACCESS: FULL PROJECT MANAGEMENT CAPABILITIES
-                </div>
-            }
-            else if (User.IsInRole("Developer"))
-            {
-                <div class="role-badge developer">
-                    DEVELOPER ACCESS: UPLOAD AND MANAGE FILES
-                </div>
-            }
-            else if (User.Identity!.IsAuthenticated)
-            {
-                <div class="role-badge user">
-                    USER ACCESS: VIEW ONLY
-                </div>
-            }
         </div>
 
         <!-- Notifications Card -->
@@ -90,6 +124,8 @@
         </div>
     </div>
 </div>
+
+<!-- Dashboard Container Başlangıcı -->
 
 @if (User.IsInRole("Developer") || User.IsInRole("Admin"))
 {
@@ -522,4 +558,57 @@
         color: white;
     }
     
+    /* Quick Actions butonları için tam genişlik ve şeffaflık */
+    .quick-actions .btn-block {
+        width: 100%;
+        background: transparent;
+        border-width: 2px;
+        transition: background 0.2s, color 0.2s, border-color 0.2s;
+        padding-top: 1.5rem;
+        padding-bottom: 1.5rem;
+        font-size: 1.25rem;
+    }
+    .quick-actions .btn-primary.btn-block {
+        border-color: #0d6efd;
+        color: #0d6efd;
+    }
+    .quick-actions .btn-success.btn-block {
+        border-color: #198754;
+        color: #198754;
+    }
+    .quick-actions .btn-mor.btn-block {
+        border-color: #6F42C1;
+        color: #6F42C1;
+        background: transparent;
+    }
+    .quick-actions .btn-mor.btn-block:hover {
+        background: #6F42C1;
+        color: #fff;
+        border-color: #6F42C1;
+    }
+    .quick-actions .btn-outline.btn-block {
+        border-color: #6c757d;
+        color: #6c757d;
+        background: transparent;
+    }
+    .quick-actions .btn-outline.btn-block:hover {
+        background: #6c757d;
+        color: #fff;
+        border-color: #6c757d;
+    }
+    .quick-actions .btn-primary.btn-block:hover {
+        background: #0d6efd;
+        color: #fff;
+        border-color: #0d6efd;
+    }
+    .quick-actions .btn-success.btn-block:hover {
+        background: #198754;
+        color: #fff;
+        border-color: #198754;
+    }
+    .quick-actions .btn-block:disabled,
+    .quick-actions .btn-block[disabled] {
+        opacity: 0.6;
+        pointer-events: none;
+    }
 </style> 
