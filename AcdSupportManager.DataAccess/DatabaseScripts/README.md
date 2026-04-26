@@ -84,3 +84,5 @@ Bu klasördeki SQL scriptleri sırasıyla çalıştırılmalıdır. Aşağıdaki
 - DeployFiles ve DocumentFiles tablolarına IsDeleted (bit, default 0) sütunu eklendi.
 - Silme işlemleri artık satırı silmek yerine IsDeleted=1 yapıyor.
 - Tüm sorgular IsDeleted=0 filtresiyle güncellendi. 
+
+tamamlandı...
