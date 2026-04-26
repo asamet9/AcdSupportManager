@@ -28,3 +28,18 @@ C:\repos\AcdSupportManager\AcdSupportManager.Business\obj\Debug\net8.0\AcdSuppor
 C:\repos\AcdSupportManager\AcdSupportManager.Business\obj\Debug\net8.0\refint\AcdSupportManager.Business.dll
 C:\repos\AcdSupportManager\AcdSupportManager.Business\obj\Debug\net8.0\AcdSupportManager.Business.pdb
 C:\repos\AcdSupportManager\AcdSupportManager.Business\obj\Debug\net8.0\ref\AcdSupportManager.Business.dll
+C:\Users\Ali Samet\Desktop\Kişisel\Akademik Dosyalar\staj 2025\AcdSupportManager\AcdSupportManager.Business\bin\Debug\net8.0\AcdSupportManager.Business.deps.json
+C:\Users\Ali Samet\Desktop\Kişisel\Akademik Dosyalar\staj 2025\AcdSupportManager\AcdSupportManager.Business\bin\Debug\net8.0\AcdSupportManager.Business.dll
+C:\Users\Ali Samet\Desktop\Kişisel\Akademik Dosyalar\staj 2025\AcdSupportManager\AcdSupportManager.Business\bin\Debug\net8.0\AcdSupportManager.Business.pdb
+C:\Users\Ali Samet\Desktop\Kişisel\Akademik Dosyalar\staj 2025\AcdSupportManager\AcdSupportManager.Business\bin\Debug\net8.0\AcdSupportManager.Core.dll
+C:\Users\Ali Samet\Desktop\Kişisel\Akademik Dosyalar\staj 2025\AcdSupportManager\AcdSupportManager.Business\bin\Debug\net8.0\AcdSupportManager.Core.pdb
+C:\Users\Ali Samet\Desktop\Kişisel\Akademik Dosyalar\staj 2025\AcdSupportManager\AcdSupportManager.Business\obj\Debug\net8.0\AcdSupportManager.Business.csproj.AssemblyReference.cache
+C:\Users\Ali Samet\Desktop\Kişisel\Akademik Dosyalar\staj 2025\AcdSupportManager\AcdSupportManager.Business\obj\Debug\net8.0\AcdSupportManager.Business.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Ali Samet\Desktop\Kişisel\Akademik Dosyalar\staj 2025\AcdSupportManager\AcdSupportManager.Business\obj\Debug\net8.0\AcdSupportManager.Business.AssemblyInfoInputs.cache
+C:\Users\Ali Samet\Desktop\Kişisel\Akademik Dosyalar\staj 2025\AcdSupportManager\AcdSupportManager.Business\obj\Debug\net8.0\AcdSupportManager.Business.AssemblyInfo.cs
+C:\Users\Ali Samet\Desktop\Kişisel\Akademik Dosyalar\staj 2025\AcdSupportManager\AcdSupportManager.Business\obj\Debug\net8.0\AcdSupportManager.Business.csproj.CoreCompileInputs.cache
+C:\Users\Ali Samet\Desktop\Kişisel\Akademik Dosyalar\staj 2025\AcdSupportManager\AcdSupportManager.Business\obj\Debug\net8.0\AcdSuppo.A6670DC0.Up2Date
+C:\Users\Ali Samet\Desktop\Kişisel\Akademik Dosyalar\staj 2025\AcdSupportManager\AcdSupportManager.Business\obj\Debug\net8.0\AcdSupportManager.Business.dll
+C:\Users\Ali Samet\Desktop\Kişisel\Akademik Dosyalar\staj 2025\AcdSupportManager\AcdSupportManager.Business\obj\Debug\net8.0\refint\AcdSupportManager.Business.dll
+C:\Users\Ali Samet\Desktop\Kişisel\Akademik Dosyalar\staj 2025\AcdSupportManager\AcdSupportManager.Business\obj\Debug\net8.0\AcdSupportManager.Business.pdb
+C:\Users\Ali Samet\Desktop\Kişisel\Akademik Dosyalar\staj 2025\AcdSupportManager\AcdSupportManager.Business\obj\Debug\net8.0\ref\AcdSupportManager.Business.dll

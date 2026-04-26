@@ -337,6 +337,14 @@
         $(document).ready(function() {
             loadProjects();
             initializeUpload();
+            // Search bar için filtreleme
+            $('#fileSearch').on('input', function() {
+                const searchTerm = $(this).val().toLowerCase();
+                $('.file-row').each(function() {
+                    const fileName = $(this).find('.file-name').text().toLowerCase();
+                    $(this).toggle(fileName.includes(searchTerm));
+                });
+            });
         });
         function loadProjects() {
             $.get('/Projects/GetActiveProjects')

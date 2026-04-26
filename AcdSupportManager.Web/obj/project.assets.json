@@ -2279,11 +2279,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\repos\\AcdSupportManager\\AcdSupportManager.Web\\AcdSupportManager.Web.csproj",
+      "projectUniqueName": "C:\\Users\\Ali Samet\\Desktop\\Kişisel\\Akademik Dosyalar\\staj 2025\\AcdSupportManager\\AcdSupportManager.Web\\AcdSupportManager.Web.csproj",
       "projectName": "AcdSupportManager.Web",
-      "projectPath": "C:\\repos\\AcdSupportManager\\AcdSupportManager.Web\\AcdSupportManager.Web.csproj",
+      "projectPath": "C:\\Users\\Ali Samet\\Desktop\\Kişisel\\Akademik Dosyalar\\staj 2025\\AcdSupportManager\\AcdSupportManager.Web\\AcdSupportManager.Web.csproj",
       "packagesPath": "C:\\Users\\Ali Samet\\.nuget\\packages\\",
-      "outputPath": "C:\\repos\\AcdSupportManager\\AcdSupportManager.Web\\obj\\",
+      "outputPath": "C:\\Users\\Ali Samet\\Desktop\\Kişisel\\Akademik Dosyalar\\staj 2025\\AcdSupportManager\\AcdSupportManager.Web\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
         "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
@@ -2304,14 +2304,14 @@
         "net8.0": {
           "targetAlias": "net8.0",
           "projectReferences": {
-            "C:\\repos\\AcdSupportManager\\AcdSupportManager.Business\\AcdSupportManager.Business.csproj": {
-              "projectPath": "C:\\repos\\AcdSupportManager\\AcdSupportManager.Business\\AcdSupportManager.Business.csproj"
+            "C:\\Users\\Ali Samet\\Desktop\\Kişisel\\Akademik Dosyalar\\staj 2025\\AcdSupportManager\\AcdSupportManager.Business\\AcdSupportManager.Business.csproj": {
+              "projectPath": "C:\\Users\\Ali Samet\\Desktop\\Kişisel\\Akademik Dosyalar\\staj 2025\\AcdSupportManager\\AcdSupportManager.Business\\AcdSupportManager.Business.csproj"
             },
-            "C:\\repos\\AcdSupportManager\\AcdSupportManager.Core\\AcdSupportManager.Core.csproj": {
-              "projectPath": "C:\\repos\\AcdSupportManager\\AcdSupportManager.Core\\AcdSupportManager.Core.csproj"
+            "C:\\Users\\Ali Samet\\Desktop\\Kişisel\\Akademik Dosyalar\\staj 2025\\AcdSupportManager\\AcdSupportManager.Core\\AcdSupportManager.Core.csproj": {
+              "projectPath": "C:\\Users\\Ali Samet\\Desktop\\Kişisel\\Akademik Dosyalar\\staj 2025\\AcdSupportManager\\AcdSupportManager.Core\\AcdSupportManager.Core.csproj"
             },
-            "C:\\repos\\AcdSupportManager\\AcdSupportManager.DataAccess\\AcdSupportManager.DataAccess.csproj": {
-              "projectPath": "C:\\repos\\AcdSupportManager\\AcdSupportManager.DataAccess\\AcdSupportManager.DataAccess.csproj"
+            "C:\\Users\\Ali Samet\\Desktop\\Kişisel\\Akademik Dosyalar\\staj 2025\\AcdSupportManager\\AcdSupportManager.DataAccess\\AcdSupportManager.DataAccess.csproj": {
+              "projectPath": "C:\\Users\\Ali Samet\\Desktop\\Kişisel\\Akademik Dosyalar\\staj 2025\\AcdSupportManager\\AcdSupportManager.DataAccess\\AcdSupportManager.DataAccess.csproj"
             }
           }
         }
@@ -2356,7 +2356,7 @@
             "privateAssets": "all"
           }
         },
-        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.302/PortableRuntimeIdentifierGraph.json"
+        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.313/PortableRuntimeIdentifierGraph.json"
       }
     }
   }

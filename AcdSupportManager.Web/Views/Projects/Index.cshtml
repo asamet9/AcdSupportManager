@@ -15,7 +15,7 @@
     <div class="page-actions d-flex align-items-center gap-2">
         <!-- YENİ: Search bar -->
         <div class="search-box me-2" style="min-width: 260px;">
-            <input type="text" id="fileSearch" placeholder="Dosya adı ile ara..." class="form-control">
+            <input type="text" id="fileSearch" placeholder="Search by file name..." class="form-control">
             <i class="fas fa-search search-icon"></i>
         </div>
         @if (ViewBag.CanUpload)
@@ -390,19 +390,13 @@
                     }
                 }
                 
-                // Search filter
+                // Search filter (SADECE DOSYA ADI)
                 if (showRow && searchTerm) {
                     const fileName = row.find('.file-name').text().toLowerCase();
-                    const version = row.find('.version-badge').text().toLowerCase();
-                    const notes = (row.data('notes') || '').toLowerCase();
-                    const project = row.find('.project-name').text().toLowerCase();
-                    
-                    if (!fileName.includes(searchTerm) && !version.includes(searchTerm) && 
-                        !notes.includes(searchTerm) && !project.includes(searchTerm)) {
+                    if (!fileName.includes(searchTerm)) {
                         showRow = false;
                     }
                 }
-                
                 row.toggle(showRow);
             });
             

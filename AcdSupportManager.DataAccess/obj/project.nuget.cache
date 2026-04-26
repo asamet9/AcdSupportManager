@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "dCJyR4iuQR0=",
+  "dgSpecHash": "7TXIDJ/0sjw=",
   "success": true,
-  "projectFilePath": "C:\\repos\\AcdSupportManager\\AcdSupportManager.DataAccess\\AcdSupportManager.DataAccess.csproj",
+  "projectFilePath": "C:\\Users\\Ali Samet\\Desktop\\Kişisel\\Akademik Dosyalar\\staj 2025\\AcdSupportManager\\AcdSupportManager.DataAccess\\AcdSupportManager.DataAccess.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\Ali Samet\\.nuget\\packages\\azure.core\\1.35.0\\azure.core.1.35.0.nupkg.sha512",
     "C:\\Users\\Ali Samet\\.nuget\\packages\\azure.identity\\1.10.3\\azure.identity.1.10.3.nupkg.sha512",

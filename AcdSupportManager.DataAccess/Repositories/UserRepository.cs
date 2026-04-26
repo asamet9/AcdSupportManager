@@ -97,7 +97,7 @@ public class UserRepository : BaseRepository, IUserRepository
 
     public async Task<bool> DeleteAsync(int id)
     {
-        const string sql = "UPDATE Users SET IsActive = 0 WHERE Id = @Id";
+        const string sql = "DELETE FROM Users WHERE Id = @Id";
 
         var rowsAffected = await ExecuteNonQueryAsync(sql,
             new SqlParameter("@Id", id));

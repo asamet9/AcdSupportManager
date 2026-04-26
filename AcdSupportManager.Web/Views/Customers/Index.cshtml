@@ -52,11 +52,11 @@
             {
                 if (customer.Id == selectedCustomerId)
                 {
-                    <option value="@customer.Id" selected="selected">@customer.Company - @customer.CustomersName</option>
+                    <option value="@customer.Id" selected="selected">@customer.Company</option>
                 }
                 else
                 {
-                    <option value="@customer.Id">@customer.Company - @customer.CustomersName</option>
+                    <option value="@customer.Id">@customer.Company</option>
                 }
             }
         </select>
@@ -161,7 +161,7 @@
                         <span class="file-size">@(file.FileSizeFormatted ?? (file.FileSizeInBytes != null ? (file.FileSizeInBytes / 1024) + " KB" : "-"))</span>
                     </td>
                     <td>
-                        <span class="file-customer">@file.CustomerName</span>
+                        <span class="file-customer">@file.Company</span>
                     </td>
                     <td>
                         <div class="action-buttons">
@@ -211,13 +211,13 @@ else
                                 if (customer.Id == selectedCustomerId)
                                 {
                                     <option value="@customer.Id" selected>
-                                        @customer.Company - @customer.CustomersName
+                                        @customer.Company
                                     </option>
                                 }
                                 else
                                 {
                                     <option value="@customer.Id">
-                                        @customer.Company - @customer.CustomersName
+                                        @customer.Company
                                     </option>
                                 }
                             }

@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "C:\\repos\\AcdSupportManager\\AcdSupportManager.Core\\AcdSupportManager.Core.csproj": {}
+    "C:\\Users\\Ali Samet\\Desktop\\Kişisel\\Akademik Dosyalar\\staj 2025\\AcdSupportManager\\AcdSupportManager.Core\\AcdSupportManager.Core.csproj": {}
   },
   "projects": {
-    "C:\\repos\\AcdSupportManager\\AcdSupportManager.Core\\AcdSupportManager.Core.csproj": {
+    "C:\\Users\\Ali Samet\\Desktop\\Kişisel\\Akademik Dosyalar\\staj 2025\\AcdSupportManager\\AcdSupportManager.Core\\AcdSupportManager.Core.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\repos\\AcdSupportManager\\AcdSupportManager.Core\\AcdSupportManager.Core.csproj",
+        "projectUniqueName": "C:\\Users\\Ali Samet\\Desktop\\Kişisel\\Akademik Dosyalar\\staj 2025\\AcdSupportManager\\AcdSupportManager.Core\\AcdSupportManager.Core.csproj",
         "projectName": "AcdSupportManager.Core",
-        "projectPath": "C:\\repos\\AcdSupportManager\\AcdSupportManager.Core\\AcdSupportManager.Core.csproj",
+        "projectPath": "C:\\Users\\Ali Samet\\Desktop\\Kişisel\\Akademik Dosyalar\\staj 2025\\AcdSupportManager\\AcdSupportManager.Core\\AcdSupportManager.Core.csproj",
         "packagesPath": "C:\\Users\\Ali Samet\\.nuget\\packages\\",
-        "outputPath": "C:\\repos\\AcdSupportManager\\AcdSupportManager.Core\\obj\\",
+        "outputPath": "C:\\Users\\Ali Samet\\Desktop\\Kişisel\\Akademik Dosyalar\\staj 2025\\AcdSupportManager\\AcdSupportManager.Core\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
@@ -65,7 +65,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.302/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.313/PortableRuntimeIdentifierGraph.json"
         }
       }
     }

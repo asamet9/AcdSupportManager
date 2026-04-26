@@ -23,6 +23,7 @@ public class DocumentFileRepository : BaseRepository, IDocumentFileRepository
                 df.CustomerId, 
                 df.UploadedByUserId,
                 c.CustomersName as CustomerName,
+                c.Company as Company,
                 u.Username as UploadedByUserName,
                 df.FileSizeInBytes,
                 CASE 
@@ -53,6 +54,7 @@ public class DocumentFileRepository : BaseRepository, IDocumentFileRepository
                 df.CustomerId, 
                 df.UploadedByUserId,
                 c.CustomersName as CustomerName,
+                c.Company as Company,
                 u.Username as UploadedByUserName,
                 df.FileSizeInBytes,
                 CASE 
@@ -121,6 +123,7 @@ public class DocumentFileRepository : BaseRepository, IDocumentFileRepository
                 df.CustomerId, 
                 df.UploadedByUserId,
                 c.CustomersName as CustomerName,
+                c.Company as Company,
                 u.Username as UploadedByUserName,
                 df.FileSizeInBytes,
                 CASE 
@@ -150,6 +153,7 @@ public class DocumentFileRepository : BaseRepository, IDocumentFileRepository
            CustomerId = reader.GetInt32(reader.GetOrdinal("CustomerId")),
            UploadedByUserId = reader.GetInt32(reader.GetOrdinal("UploadedByUserId")),
            CustomerName = reader.IsDBNull(reader.GetOrdinal("CustomerName")) ? string.Empty : reader.GetString(reader.GetOrdinal("CustomerName")),
+           Company = reader.IsDBNull(reader.GetOrdinal("Company")) ? string.Empty : reader.GetString(reader.GetOrdinal("Company")),
            UploadedByUserName = reader.IsDBNull(reader.GetOrdinal("UploadedByUserName")) ? string.Empty : reader.GetString(reader.GetOrdinal("UploadedByUserName")),
            FileSizeInBytes = reader.IsDBNull(reader.GetOrdinal("FileSizeInBytes")) ? null : reader.GetInt64(reader.GetOrdinal("FileSizeInBytes")),
            FileSizeFormatted = reader.IsDBNull(reader.GetOrdinal("FileSizeFormatted")) ? null : reader.GetString(reader.GetOrdinal("FileSizeFormatted"))

@@ -37,7 +37,7 @@ public class CustomerManagementController : Controller
         customer.CreatedAt = DateTime.Now;
         customer.IsActive = true;
         await _customerService.CreateCustomerAsync(customer);
-        TempData["SuccessMessage"] = "Müşteri başarıyla eklendi.";
+        TempData["SuccessMessage"] = "Customer added successfully.";
         return RedirectToAction(nameof(Index));
     }
 
@@ -47,7 +47,7 @@ public class CustomerManagementController : Controller
         var customer = await _customerService.GetCustomerByIdAsync(id);
         if (customer == null)
         {
-            TempData["ErrorMessage"] = "Müşteri bulunamadı.";
+            TempData["ErrorMessage"] = "Customer not found.";
             return RedirectToAction(nameof(Index));
         }
         return View(customer);
@@ -64,11 +64,11 @@ public class CustomerManagementController : Controller
         var result = await _customerService.UpdateCustomerAsync(customer);
         if (result)
         {
-            TempData["SuccessMessage"] = "Müşteri başarıyla güncellendi.";
+            TempData["SuccessMessage"] = "Customer updated successfully.";
         }
         else
         {
-            TempData["ErrorMessage"] = "Güncelleme sırasında hata oluştu.";
+            TempData["ErrorMessage"] = "An error occurred while updating.";
         }
         return RedirectToAction(nameof(Index));
     }
@@ -81,12 +81,12 @@ public class CustomerManagementController : Controller
         var customer = await _customerService.GetCustomerByIdAsync(id);
         if (customer == null)
         {
-            TempData["ErrorMessage"] = "Müşteri bulunamadı.";
+            TempData["ErrorMessage"] = "Customer not found.";
             return RedirectToAction(nameof(Index));
         }
         customer.IsActive = false;
         await _customerService.UpdateCustomerAsync(customer);
-        TempData["SuccessMessage"] = "Müşteri pasifleştirildi.";
+        TempData["SuccessMessage"] = "Customer deactivated.";
         return RedirectToAction(nameof(Index));
     }
 
@@ -98,12 +98,12 @@ public class CustomerManagementController : Controller
         var customer = await _customerService.GetCustomerByIdAsync(id);
         if (customer == null)
         {
-            TempData["ErrorMessage"] = "Müşteri bulunamadı.";
+            TempData["ErrorMessage"] = "Customer not found.";
             return RedirectToAction(nameof(Index));
         }
         customer.IsActive = true;
         await _customerService.UpdateCustomerAsync(customer);
-        TempData["SuccessMessage"] = "Müşteri aktifleştirildi.";
+        TempData["SuccessMessage"] = "Customer activated.";
         return RedirectToAction(nameof(Index));
     }
 }

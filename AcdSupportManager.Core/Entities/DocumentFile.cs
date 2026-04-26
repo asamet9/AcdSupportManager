@@ -25,5 +25,6 @@
         public string UploadedByUserName { get; set; } = string.Empty;
         public long? FileSizeInBytes { get; set; }
         public string? FileSizeFormatted { get; set; }
+        public string? Company { get; set; } // Dosyanın ait olduğu şirket adı
     }
 }

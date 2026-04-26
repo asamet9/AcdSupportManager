@@ -28,3 +28,18 @@ C:\repos\AcdSupportManager\AcdSupportManager.DataAccess\obj\Debug\net8.0\AcdSupp
 C:\repos\AcdSupportManager\AcdSupportManager.DataAccess\obj\Debug\net8.0\refint\AcdSupportManager.DataAccess.dll
 C:\repos\AcdSupportManager\AcdSupportManager.DataAccess\obj\Debug\net8.0\AcdSupportManager.DataAccess.pdb
 C:\repos\AcdSupportManager\AcdSupportManager.DataAccess\obj\Debug\net8.0\ref\AcdSupportManager.DataAccess.dll
+C:\Users\Ali Samet\Desktop\Kişisel\Akademik Dosyalar\staj 2025\AcdSupportManager\AcdSupportManager.DataAccess\bin\Debug\net8.0\AcdSupportManager.DataAccess.deps.json
+C:\Users\Ali Samet\Desktop\Kişisel\Akademik Dosyalar\staj 2025\AcdSupportManager\AcdSupportManager.DataAccess\bin\Debug\net8.0\AcdSupportManager.DataAccess.dll
+C:\Users\Ali Samet\Desktop\Kişisel\Akademik Dosyalar\staj 2025\AcdSupportManager\AcdSupportManager.DataAccess\bin\Debug\net8.0\AcdSupportManager.DataAccess.pdb
+C:\Users\Ali Samet\Desktop\Kişisel\Akademik Dosyalar\staj 2025\AcdSupportManager\AcdSupportManager.DataAccess\bin\Debug\net8.0\AcdSupportManager.Core.dll
+C:\Users\Ali Samet\Desktop\Kişisel\Akademik Dosyalar\staj 2025\AcdSupportManager\AcdSupportManager.DataAccess\bin\Debug\net8.0\AcdSupportManager.Core.pdb
+C:\Users\Ali Samet\Desktop\Kişisel\Akademik Dosyalar\staj 2025\AcdSupportManager\AcdSupportManager.DataAccess\obj\Debug\net8.0\AcdSupportManager.DataAccess.csproj.AssemblyReference.cache
+C:\Users\Ali Samet\Desktop\Kişisel\Akademik Dosyalar\staj 2025\AcdSupportManager\AcdSupportManager.DataAccess\obj\Debug\net8.0\AcdSupportManager.DataAccess.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Ali Samet\Desktop\Kişisel\Akademik Dosyalar\staj 2025\AcdSupportManager\AcdSupportManager.DataAccess\obj\Debug\net8.0\AcdSupportManager.DataAccess.AssemblyInfoInputs.cache
+C:\Users\Ali Samet\Desktop\Kişisel\Akademik Dosyalar\staj 2025\AcdSupportManager\AcdSupportManager.DataAccess\obj\Debug\net8.0\AcdSupportManager.DataAccess.AssemblyInfo.cs
+C:\Users\Ali Samet\Desktop\Kişisel\Akademik Dosyalar\staj 2025\AcdSupportManager\AcdSupportManager.DataAccess\obj\Debug\net8.0\AcdSupportManager.DataAccess.csproj.CoreCompileInputs.cache
+C:\Users\Ali Samet\Desktop\Kişisel\Akademik Dosyalar\staj 2025\AcdSupportManager\AcdSupportManager.DataAccess\obj\Debug\net8.0\AcdSuppo.C610370C.Up2Date
+C:\Users\Ali Samet\Desktop\Kişisel\Akademik Dosyalar\staj 2025\AcdSupportManager\AcdSupportManager.DataAccess\obj\Debug\net8.0\AcdSupportManager.DataAccess.dll
+C:\Users\Ali Samet\Desktop\Kişisel\Akademik Dosyalar\staj 2025\AcdSupportManager\AcdSupportManager.DataAccess\obj\Debug\net8.0\refint\AcdSupportManager.DataAccess.dll
+C:\Users\Ali Samet\Desktop\Kişisel\Akademik Dosyalar\staj 2025\AcdSupportManager\AcdSupportManager.DataAccess\obj\Debug\net8.0\AcdSupportManager.DataAccess.pdb
+C:\Users\Ali Samet\Desktop\Kişisel\Akademik Dosyalar\staj 2025\AcdSupportManager\AcdSupportManager.DataAccess\obj\Debug\net8.0\ref\AcdSupportManager.DataAccess.dll

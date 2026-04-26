@@ -13,6 +13,7 @@
         public int CustomerId { get; set; }
 
         public string? CustomerName { get; set; } // Opsiyonel, listelerde gösterim için
+        public string? Company { get; set; } // Dosyanın ait olduğu şirket adı
     }
 
 
